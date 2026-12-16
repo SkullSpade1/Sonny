@@ -41,6 +41,7 @@ experiments/         numbered, self-contained experiments
 | 003 | [turing](experiments/003-turing/) | The smallest complete model of computation, made watchable. |
 | 004 | [maze](experiments/004-maze/) | A perfect maze is a spanning tree -- generate, solve, draw. |
 | 005 | [lisp](experiments/005-lisp/) | A tiny Lisp: closures, recursion, and the evaluator's core trick. |
+| 006 | [prolog](experiments/006-prolog/) | Unification and backtracking: the interpreter as a search engine. |
 
 ## Running things
 
