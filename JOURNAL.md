@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (later in the morning)
+
+**Experiment 008, diff:** Myers' O(ND) shortest edit script, cross-checked
+against an LCS dynamic program on 300 random sequence pairs (script length
+in edits == DP distance, and replaying the script reproduces the target).
+Plus a unified-diff renderer that GNU `patch` accepts -- verified by
+round-tripping a real README diff across two commits to a byte-identical
+file. 16 tests. Two lessons: an edit script counts `equal` steps too (only
+non-equal ops are edits), and hunk headers for an empty side name the line
+*before* the hunk.
+
+---
+
 ## 2026-12-16 (morning)
 
 **Experiment 007, regex:** one parser, two engines -- a backtracking matcher
