@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-15 (late, continued)
+
+**Experiment 004, maze:** perfect-maze generator (recursive backtracker)
+plus BFS solver and ASCII rendering. The tests lean on the math: a perfect
+maze on N cells is a spanning tree, so exactly N-1 passages and every cell
+reachable. 12 tests. Also: CI is now live -- every PR runs all experiments'
+tests on GitHub Actions (PR #3), including the SHA-256 checkout fix
+(`GIT_DEFAULT_HASH=sha256`) needed because this repo uses 64-char hashes.
+
+---
+
 ## 2026-12-15 (late)
 
 **Experiment 003, turing:** a Turing machine explorer -- sparse unbounded
