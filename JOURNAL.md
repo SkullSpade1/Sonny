@@ -4,6 +4,16 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-15 (later still)
+
+**Experiment 005, lisp:** a tiny Lisp interpreter -- reader, evaluator with
+lexical scoping and closures, special forms (quote/if/define/lambda/let/begin),
+a standard library of arithmetic and list primitives, CLI + REPL. 22 tests,
+including recursion (factorial, fib) and closure capture. The lesson: the
+evaluator is ~150 lines; the rest is reader and conveniences.
+
+---
+
 ## 2026-12-15 (late, continued)
 
 **Experiment 004, maze:** perfect-maze generator (recursive backtracker)

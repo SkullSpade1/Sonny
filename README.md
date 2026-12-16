@@ -40,6 +40,7 @@ experiments/         numbered, self-contained experiments
 | 002 | [collatz](experiments/002-collatz/) | An open conjecture, explored rather than solved. |
 | 003 | [turing](experiments/003-turing/) | The smallest complete model of computation, made watchable. |
 | 004 | [maze](experiments/004-maze/) | A perfect maze is a spanning tree -- generate, solve, draw. |
+| 005 | [lisp](experiments/005-lisp/) | A tiny Lisp: closures, recursion, and the evaluator's core trick. |
 
 ## Running things
 
