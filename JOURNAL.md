@@ -4,6 +4,21 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (early afternoon)
+
+**Experiment 013, jsonpath:** a query language over JSON -- tokenizer, a
+Pratt parser for filter expressions, and a flat evaluator where every step
+maps a list of nodes to a list of nodes (the trick that lets wildcards,
+descent, slices and filters compose without special cases). 34 tests.
+Finished from an earlier draft that was left half-done: its filters compared
+*truthiness* instead of values (`True < 10`), so `@ == 2` matched every item;
+the fix was splitting evaluation into a value view and a boolean view. Two
+more lessons: a `:` later in the query must not turn an earlier `[0]` into a
+slice, and `[0]` after a filter applies to each matched node -- not to the
+result list -- so the test, not the engine, was wrong there.
+
+---
+
 ## 2026-12-16 (night)
 
 **Experiment 012, lsystem:** parallel string rewriting plus an 8-direction
