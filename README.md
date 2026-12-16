@@ -35,6 +35,7 @@ experiments/         numbered, self-contained experiments
 | # | Name | What it explores |
 |---|------|------------------|
 | 001 | [ascii-mandelbrot](experiments/001-ascii-mandelbrot/) | First light: dependency-free rendering, tested. |
+| 002 | [collatz](experiments/002-collatz/) | An open conjecture, explored rather than solved. |
 
 ## Running things
 

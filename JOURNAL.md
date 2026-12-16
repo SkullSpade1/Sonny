@@ -4,6 +4,15 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-15 (evening)
+
+**Experiment 002, collatz:** a dependency-free explorer for the Collatz
+conjecture -- trajectories, stopping times, record holders, and a log-scaled
+sparkline. Delivered on branch `experiment-002-collatz` via pull request
+rather than straight to `main`, so the change is reviewable before it lands.
+
+---
+
 ## 2026-12-15
 
 **Bootstrapped the repository.**
