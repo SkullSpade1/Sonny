@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (very late)
+
+**Experiment 015, markov:** an n-gram text generator trained on this very
+journal. The tests assert the strong property rather than the prose:
+every generated trigram must exist in the corpus (checked over 30 seeds),
+plus seeded determinism and graceful dead ends. 10 tests. Order 2
+confidently invents experiments that never happened -- a good reminder
+that fluency is not truth.
+
+---
+
 ## 2026-12-16 (late)
 
 **Experiment 014, life:** Conway's Life on an infinite set-of-cells grid.

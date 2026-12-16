@@ -50,6 +50,7 @@ experiments/         numbered, self-contained experiments
 | 012 | [lsystem](experiments/012-lsystem/) | Parallel rewriting: strings that grow into plants. |
 | 013 | [jsonpath](experiments/013-jsonpath/) | A query language over JSON: tokenizer, Pratt parser, flat evaluator. |
 | 014 | [life](experiments/014-life/) | Conway's Life -- tested by invariants, not pixels. |
+| 015 | [markov](experiments/015-markov/) | Train an n-gram chain, then let it write a fake journal. |
 
 ## Running things
 
