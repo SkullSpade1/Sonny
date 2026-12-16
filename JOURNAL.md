@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (night)
+
+**Experiment 012, lsystem:** parallel string rewriting plus an 8-direction
+turtle, rendering ASCII plants. The algae system's string lengths are the
+Fibonacci numbers -- asserted in the tests, and a nice echo of 002. 13
+tests. The pleasant surprise: with brackets saving both position and
+heading, three lines of turtle code produce something that actually looks
+like a tree.
+
+---
+
 ## 2026-12-16 (evening)
 
 **Experiment 011, kvstore:** a durable key-value store in one file -- a

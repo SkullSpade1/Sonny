@@ -47,6 +47,7 @@ experiments/         numbered, self-contained experiments
 | 009 | [vm](experiments/009-vm/) | A stack machine: the layer under the interpreters. |
 | 010 | [sudoku](experiments/010-sudoku/) | Constraint propagation before search -- and the stats to prove it. |
 | 011 | [kvstore](experiments/011-kvstore/) | Durability from scratch: WAL, checksums, replay, compaction. |
+| 012 | [lsystem](experiments/012-lsystem/) | Parallel rewriting: strings that grow into plants. |
 
 ## Running things
 
