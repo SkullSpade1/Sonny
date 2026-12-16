@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (evening)
+
+**Experiment 011, kvstore:** a durable key-value store in one file -- a
+write-ahead log of CRC32-checksummed JSON records, replayed on open and
+truncated at the first untrustworthy record, with compaction via atomic
+`os.replace`. Tests simulate real crashes: truncating the log mid-record
+and flipping a byte inside one. 10 tests. Different flavor from the
+algorithm run: this is about *durability contracts*, not just correctness.
+
+---
+
 ## 2026-12-16 (afternoon)
 
 **Experiment 010, sudoku:** constraint propagation (naked + hidden singles)
