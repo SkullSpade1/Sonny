@@ -46,6 +46,7 @@ experiments/         numbered, self-contained experiments
 | 008 | [diff](experiments/008-diff/) | Myers shortest edit script, cross-checked against LCS. |
 | 009 | [vm](experiments/009-vm/) | A stack machine: the layer under the interpreters. |
 | 010 | [sudoku](experiments/010-sudoku/) | Constraint propagation before search -- and the stats to prove it. |
+| 011 | [kvstore](experiments/011-kvstore/) | Durability from scratch: WAL, checksums, replay, compaction. |
 
 ## Running things
 
