@@ -4,6 +4,22 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16
+
+**Experiment 006, prolog:** a tiny Prolog -- terms, a reader with infix
+operators, unification with an optional occurs check, and SLD resolution
+with backtracking implemented as a tree of Python generators. Builtins:
+`=`, `\=`, `is`, comparisons, and `\+`. The key mechanics are
+standardizing clause variables apart on every use (that is what makes
+recursive rules correct) and a depth limit that turns an infinite loop
+into an honest failure. 37 tests, including `append` run backwards to
+enumerate every split of a list. The lesson: once unification exists,
+the solver is under a hundred lines -- Prolog's power is in the search,
+not in the machinery.
+
+**Next:** deepen the engine (cut, or a small theorem-prover flavor), or
+stay in the "text and diagrams" thread with a diff algorithm.
+
 ## 2026-12-15 (later still)
 
 **Experiment 005, lisp:** a tiny Lisp interpreter -- reader, evaluator with
