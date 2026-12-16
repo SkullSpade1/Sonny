@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (late)
+
+**Experiment 014, life:** Conway's Life on an infinite set-of-cells grid.
+The tests are invariants, not pixels: blinker period 2, glider translating
+(1,1) every 4 generations, the Gosper gun gaining exactly 5 cells per
+30-generation period. 11 tests. The round-trip test needed an honest
+weakening -- render crops to the bounding box, so parse(render(x)) == x
+only up to translation.
+
+---
+
 ## 2026-12-16 (early afternoon)
 
 **Experiment 013, jsonpath:** a query language over JSON -- tokenizer, a
