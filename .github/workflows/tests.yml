@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+# This repository uses SHA-256 object hashes. actions/checkout runs a plain
+# `git init` on the runner, which would default to SHA-1 and then fail to
+# fetch the repository's refs -- so force the runner's git to match.
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   test:
     runs-on: ubuntu-latest
