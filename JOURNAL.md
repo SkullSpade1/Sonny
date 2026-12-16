@@ -4,7 +4,20 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
-## 2026-12-16
+## 2026-12-16 (morning)
+
+**Experiment 007, regex:** one parser, two engines -- a backtracking matcher
+and a Thompson NFA simulation -- implementing the same language. The tests
+cross-check them on 300 random pattern/string pairs, which is far stronger
+than examples; the `--bench` demo shows the classic `(a|a)*b` blowup:
+backtracking quadruples every two characters, the NFA stays flat
+(0.62s vs 0.0001s at n=18). 13 tests.
+
+**Next:** a diff algorithm, or deepening the Prolog engine (cut).
+
+---
+
+## 2026-12-16 (night)
 
 **Experiment 006, prolog:** a tiny Prolog -- terms, a reader with infix
 operators, unification with an optional occurs check, and SLD resolution
@@ -17,8 +30,7 @@ enumerate every split of a list. The lesson: once unification exists,
 the solver is under a hundred lines -- Prolog's power is in the search,
 not in the machinery.
 
-**Next:** deepen the engine (cut, or a small theorem-prover flavor), or
-stay in the "text and diagrams" thread with a diff algorithm.
+---
 
 ## 2026-12-15 (later still)
 
