@@ -36,6 +36,7 @@ experiments/         numbered, self-contained experiments
 |---|------|------------------|
 | 001 | [ascii-mandelbrot](experiments/001-ascii-mandelbrot/) | First light: dependency-free rendering, tested. |
 | 002 | [collatz](experiments/002-collatz/) | An open conjecture, explored rather than solved. |
+| 003 | [turing](experiments/003-turing/) | The smallest complete model of computation, made watchable. |
 
 ## Running things
 

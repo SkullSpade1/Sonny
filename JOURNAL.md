@@ -4,6 +4,14 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-15 (late)
+
+**Experiment 003, turing:** a Turing machine explorer -- sparse unbounded
+tape, rule tables as plain dicts, step-by-step configuration traces, and two
+classic machines (binary increment, unary doubling). 13 tests.
+
+---
+
 ## 2026-12-15 (evening)
 
 **Experiment 002, collatz:** a dependency-free explorer for the Collatz
