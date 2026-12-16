@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (midday)
+
+**Experiment 009, vm:** a stack virtual machine with an assembler -- value
+stack, memory dict, call stack, instruction pointer, and opcodes dispatched
+as methods. The assembler resolves labels in two passes; programs include
+factorial (`5! = 120`), fibonacci (`55`), and a `CALL`/`RET` subroutine.
+Faults (underflow, division by zero, `RET` without `CALL`, runaway loops
+via a step limit) all raise `VmError`. 21 tests. Gotcha learned: never name
+a helper method `run` on a `unittest.TestCase` -- it overrides the
+framework's own `run`.
+
+---
+
 ## 2026-12-16 (later in the morning)
 
 **Experiment 008, diff:** Myers' O(ND) shortest edit script, cross-checked
