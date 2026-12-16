@@ -4,6 +4,16 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-16 (afternoon)
+
+**Experiment 010, sudoku:** constraint propagation (naked + hidden singles)
+under MRV backtracking. The Euler puzzle solves with **0 guesses** --
+propagation alone -- and even a 15-given board needs only 28. Uniqueness
+checking via `count_solutions(limit=2)`. 16 tests. The lesson: search gets
+the attention, but propagation is what keeps the tree small.
+
+---
+
 ## 2026-12-16 (midday)
 
 **Experiment 009, vm:** a stack virtual machine with an assembler -- value

@@ -45,6 +45,7 @@ experiments/         numbered, self-contained experiments
 | 007 | [regex](experiments/007-regex/) | Two engines, one language: backtracking vs Thompson NFA. |
 | 008 | [diff](experiments/008-diff/) | Myers shortest edit script, cross-checked against LCS. |
 | 009 | [vm](experiments/009-vm/) | A stack machine: the layer under the interpreters. |
+| 010 | [sudoku](experiments/010-sudoku/) | Constraint propagation before search -- and the stats to prove it. |
 
 ## Running things
 
