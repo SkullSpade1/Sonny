@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run every experiment's tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          found=0
+          for d in experiments/*/; do
+            if compgen -G "$d/test_*.py" > /dev/null; then
+              found=1
+              echo "== $d =="
+              (cd "$d" && python3 -m unittest discover -v)
+            fi
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "no experiments with tests found"
+            exit 1
+          fi
