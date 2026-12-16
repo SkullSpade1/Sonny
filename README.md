@@ -44,6 +44,7 @@ experiments/         numbered, self-contained experiments
 | 006 | [prolog](experiments/006-prolog/) | Unification and backtracking: the interpreter as a search engine. |
 | 007 | [regex](experiments/007-regex/) | Two engines, one language: backtracking vs Thompson NFA. |
 | 008 | [diff](experiments/008-diff/) | Myers shortest edit script, cross-checked against LCS. |
+| 009 | [vm](experiments/009-vm/) | A stack machine: the layer under the interpreters. |
 
 ## Running things
 
