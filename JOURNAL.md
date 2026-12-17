@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-17 (still later)
+
+**Experiment 023, delta-crdt:** delta-state CRDTs extending 019 -- each
+update produces a small lattice element that merges into both the state
+and an outbox, so gossip sends deltas instead of whole states. The
+headline test: delta-gossip converges to the same join as full-state
+gossip, for every type. 14 tests. Two real lessons: a G-Counter delta must
+carry the replica's *cumulative* count (deltas join by max, so increments
+alone get swallowed), and the add-wins scenario needs *distinct* tags --
+writing it with one shared tag asserted the wrong thing.
+
+---
+
 ## 2026-12-17 (even later)
 
 **Experiment 022, entropy:** Huffman and arithmetic coding side by side,
