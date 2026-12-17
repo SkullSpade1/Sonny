@@ -4,6 +4,17 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (later)
+
+**Experiment 025, forth:** a tiny Forth -- postfix stack machine, threaded
+code, immediate words doing control flow at compile time, and a dictionary
+where definitions are installed at `:` so a word can refer to itself while
+being compiled. 24 tests. Contrast with 024: the Lisp compiler resolves
+everything lexically at compile time; Forth has no lexical scope at all --
+names are dictionary lookups and the stack is the only interface.
+
+---
+
 ## 2026-12-18
 
 **Experiment 024, lispvm:** a Lisp compiler to a stack VM -- flat closures,
