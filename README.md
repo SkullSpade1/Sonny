@@ -56,6 +56,7 @@ experiments/         numbered, self-contained experiments
 | 018 | [hm-infer](experiments/018-hm-infer/) | Algorithm W: unification, let-polymorphism, and soundness properties. |
 | 019 | [crdt](experiments/019-crdt/) | Convergent replicated data: merge laws tested, not hoped for. |
 | 020 | [compiler](experiments/020-compiler/) | Compile to stack bytecode; prove it by differential testing. |
+| 021 | [earley](experiments/021-earley/) | General CFG parsing, cross-checked against a span fixpoint. |
 
 ## Running things
 
