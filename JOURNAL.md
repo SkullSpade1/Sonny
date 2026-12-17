@@ -18,6 +18,22 @@ implemented once and shared, so the engines cannot drift apart. Numbered
 
 ---
 
+## 2026-12-17 (midday)
+
+**Experiment 019, crdt:** state-based convergent replicated data types --
+G-Counter, PN-Counter, LWW-Register and an OR-Set -- where correctness is
+the three join laws (commutative, associative, idempotent) rather than any
+particular message order. The tests assert those laws on random states for
+every type, then simulate four replicas doing 50 random ops each with random
+gossip: they must all converge to the same state, and to the join of
+everything that happened. 23 tests. The OR-Set is the one with real
+semantics to get right: a remove tombstones only the tags it observed, so a
+concurrent add survives (add-wins) while an observed one dies (remove-wins) --
+both pinned as explicit scenarios. Anti-entropy is just a loop of
+`states[i] = states[i].merge(states[j])` until nothing changes.
+
+---
+
 ## 2026-12-17 (morning)
 
 **Experiment 018, hm-infer:** Hindley-Milner inference for a tiny
