@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-17 (later)
+
+**Experiment 021, earley:** the general CFG parser -- dotted-item chart,
+predict/scan/complete to a fixpoint (the fixpoint, not a worklist, is what
+makes nullable rules work when they complete at their own origin). The
+reference implementation for testing is deliberately a different
+algorithm: a monotone span fixpoint over (nonterminal, i, j). 200 random
+grammars agree. 5 test methods (one of them 200 grammars deep). Lesson
+repeated: my test strings were not tokenized the way the grammar expects
+-- "n+n" is one token -- so the tests, not the parser, were wrong.
+
+---
+
 ## 2026-12-17
 
 **Experiment 020, compiler:** a tiny imperative language with two engines
