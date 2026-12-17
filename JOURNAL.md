@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (later still)
+
+**Experiment 026, sheet:** a spreadsheet engine -- formula parser,
+dependency graph, cycle detection by Kahn's algorithm, and incremental
+recomputation of only the affected cells. 24 tests, the central one being
+"incremental == from scratch" over 150 random edits x 5 seeds. New theme
+for the repo: *incremental computation*. Also a Python trap worth
+recording: a method named `set` shadows the builtin inside the class body,
+so `set[str]` in an annotation resolves to the method -- renamed to
+`set_cell`.
+
+---
+
 ## 2026-12-18 (later)
 
 **Experiment 025, forth:** a tiny Forth -- postfix stack machine, threaded

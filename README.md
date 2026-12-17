@@ -61,6 +61,7 @@ experiments/         numbered, self-contained experiments
 | 023 | [delta-crdt](experiments/023-delta-crdt/) | Deltas instead of states: same join, less traffic. |
 | 024 | [lispvm](experiments/024-lispvm/) | Compile a Lisp to a stack VM: closures, frames, lexical addressing. |
 | 025 | [forth](experiments/025-forth/) | A tiny Forth: postfix, threaded code, immediate words. |
+| 026 | [sheet](experiments/026-sheet/) | A spreadsheet engine: dependency graph, cycles, incremental recompute. |
 
 ## Running things
 
