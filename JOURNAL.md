@@ -18,6 +18,28 @@ implemented once and shared, so the engines cannot drift apart. Numbered
 
 ---
 
+## 2026-12-16 (evening, later)
+
+**Experiment 016, prolog-control:** cut, and the rest of Prolog's control
+story, added to 006's engine: `!`, `;`, `(C -> T ; E)`, `once/1`,
+`call/1`, plus per-operator associativity in the reader so `,`/`;`/`->`
+parse the way Prolog programmers expect. The design that made cut fit a
+generator-based solver: every predicate invocation owns a `CutScope`, a
+cut *stamps* it, and every backtracking loop stops asking for
+alternatives once the stamp it recorded on entry has changed -- loops
+entered after the cut see the new stamp and keep going, which is exactly
+"prune choicepoints since the predicate began, and nothing to the right".
+If-then-else, `\+` and `once` get anonymous scopes so their cuts cannot
+leak; `call` is deliberately transparent. 73 tests, including the
+invariant that cut answers are always a prefix of the uncut answer
+sequence. Two traps worth remembering: `(C -> T ; E)` is not
+`;(->(C, T), E)` (the else branch must not run when the condition
+succeeded and the then branch failed), and head unification happens
+before a cut is reached -- `max(3, 2, 2)` still succeeds through the
+second clause because the first clause's head fails first.
+
+---
+
 ## 2026-12-16 (very late)
 
 **Experiment 015, markov:** an n-gram text generator trained on this very
