@@ -58,6 +58,7 @@ experiments/         numbered, self-contained experiments
 | 020 | [compiler](experiments/020-compiler/) | Compile to stack bytecode; prove it by differential testing. |
 | 021 | [earley](experiments/021-earley/) | General CFG parsing, cross-checked against a span fixpoint. |
 | 022 | [entropy](experiments/022-entropy/) | Huffman vs arithmetic coding, held to the entropy bound in bits. |
+| 023 | [delta-crdt](experiments/023-delta-crdt/) | Deltas instead of states: same join, less traffic. |
 
 ## Running things
 
