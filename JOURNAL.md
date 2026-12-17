@@ -18,6 +18,22 @@ implemented once and shared, so the engines cannot drift apart. Numbered
 
 ---
 
+## 2026-12-17 (night)
+
+**Experiment 017, sat:** a DPLL satisfiability solver -- unit propagation,
+pure literals, most-occurring-variable branching -- plus DIMACS parsing and
+a `--count` mode. The tests lean on invariants: 200 random formulas
+cross-checked against brute force (agreement on SAT/UNSAT, and every model
+must actually satisfy its formula), 100 more agreeing on exact solution
+counts, n-queens counts against the known 2/10/4/92, and the pigeonhole
+family unsat for PHP(n+1, n) in both the trivial and the classic 6/5 sizes.
+22 tests. The tests earned their keep twice: an empty clause in the input
+crashed the branch heuristic instead of counting as a conflict, and
+`count_solutions` ignored its `limit` when it short-circuited whole free
+variable subtrees. Both were code bugs, not test bugs.
+
+---
+
 ## 2026-12-16 (evening, later)
 
 **Experiment 016, prolog-control:** cut, and the rest of Prolog's control
