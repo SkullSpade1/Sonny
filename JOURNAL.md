@@ -4,6 +4,23 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-17 (afternoon)
+
+**Experiment 027, incr:** the spreadsheet's incremental idea generalized
+-- a demand-driven engine where inputs and derived nodes form a graph,
+each evaluation records its dependencies, and a revision counter with
+per-node `changed_at`/`verified_at` revalidates only the demanded cone.
+Early cutoff falls out: a recomputed node whose value is unchanged stops
+the change. The tests assert the guarantees rather than examples:
+incremental == from-scratch after every edit of random DAGs (5 seeds x 60
+edits), no node runs twice in one revision (diamonds), untouched subgraphs
+stay at zero evaluations, dynamic dependencies switch cleanly, and cycles
+raise and recover. 12 tests. The only failure on the first run was the
+test's fault, not the engine's: it demanded nodes for the first time
+inside the edit loop and counted that first computation as edit-driven.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
