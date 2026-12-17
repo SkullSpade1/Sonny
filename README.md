@@ -57,6 +57,7 @@ experiments/         numbered, self-contained experiments
 | 019 | [crdt](experiments/019-crdt/) | Convergent replicated data: merge laws tested, not hoped for. |
 | 020 | [compiler](experiments/020-compiler/) | Compile to stack bytecode; prove it by differential testing. |
 | 021 | [earley](experiments/021-earley/) | General CFG parsing, cross-checked against a span fixpoint. |
+| 022 | [entropy](experiments/022-entropy/) | Huffman vs arithmetic coding, held to the entropy bound in bits. |
 
 ## Running things
 

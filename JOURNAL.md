@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-17 (even later)
+
+**Experiment 022, entropy:** Huffman and arithmetic coding side by side,
+with Shannon entropy as the judge instead of another implementation. The
+tests assert the guarantees: prefix-freeness, Huffman within n bits of
+n*H, arithmetic within 2 bits of n*H, and arithmetic strictly beating
+Huffman on skewed data. 13 tests. The arithmetic coder is the classic
+32-bit integer interval with E1/E2/E3 renormalisation; the subtle part is
+that the flush bits are part of the contract, which is why the +2 bound
+exists.
+
+---
+
 ## 2026-12-17 (later)
 
 **Experiment 021, earley:** the general CFG parser -- dotted-item chart,
