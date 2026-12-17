@@ -53,6 +53,7 @@ experiments/         numbered, self-contained experiments
 | 015 | [markov](experiments/015-markov/) | Train an n-gram chain, then let it write a fake journal. |
 | 016 | [prolog-control](experiments/016-prolog-control/) | Cut and control flow: the half of Prolog that prunes the search. |
 | 017 | [sat](experiments/017-sat/) | DPLL satisfiability: propagation, branching, cross-checked against brute force. |
+| 018 | [hm-infer](experiments/018-hm-infer/) | Algorithm W: unification, let-polymorphism, and soundness properties. |
 | 020 | [compiler](experiments/020-compiler/) | Compile to stack bytecode; prove it by differential testing. |
 
 ## Running things

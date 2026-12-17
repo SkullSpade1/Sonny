@@ -18,6 +18,27 @@ implemented once and shared, so the engines cannot drift apart. Numbered
 
 ---
 
+## 2026-12-17 (morning)
+
+**Experiment 018, hm-infer:** Hindley-Milner inference for a tiny
+s-expression language -- Algorithm W with substitution + prune, unification
+with an occurs check, generalization at `let`, instantiation at every
+variable use. 27 tests: the classic theorems (identity, K, composition,
+let-polymorphism, `(id id) 1`), the failure modes (occurs check direct and
+through a substitution chain, unbound variable, Int vs Bool), plus two
+properties on generated programs -- terms built from the typing rules must
+infer compatible types, and any term that type-checks must never get stuck
+when evaluated (progress + preservation, fuel-bounded so non-termination is
+skipped honestly). Two test-side corrections along the way: my expected
+type for composition was for the other argument order, and `(k2 1)` is
+still polymorphic -- the code was right both times.
+
+Also: PRs #16 (Prolog cut) and #17 (SAT) are open and CI-green, both
+verified locally, but this scheduled session cannot merge them -- remote
+writes need a human present. They are waiting for a merge.
+
+---
+
 ## 2026-12-17 (night)
 
 **Experiment 017, sat:** a DPLL satisfiability solver -- unit propagation,
