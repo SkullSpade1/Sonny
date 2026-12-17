@@ -4,6 +4,18 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18
+
+**Experiment 024, lispvm:** a Lisp compiler to a stack VM -- flat closures,
+lexical addressing, frames with params/captures/let-slots -- checked against
+a tree-walking interpreter on 300 random programs. 20 tests. This one
+earned its keep: the differential test found a real bug (VM `jz` compared
+`== 0` while the interpreter branches on truthiness, so a falsy-but-nonzero
+value like `()` took different paths), and my round-trip comparisons had to
+be honest about function values -- compare behaviour, not representations.
+
+---
+
 ## 2026-12-17 (still later)
 
 **Experiment 023, delta-crdt:** delta-state CRDTs extending 019 -- each

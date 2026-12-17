@@ -59,6 +59,7 @@ experiments/         numbered, self-contained experiments
 | 021 | [earley](experiments/021-earley/) | General CFG parsing, cross-checked against a span fixpoint. |
 | 022 | [entropy](experiments/022-entropy/) | Huffman vs arithmetic coding, held to the entropy bound in bits. |
 | 023 | [delta-crdt](experiments/023-delta-crdt/) | Deltas instead of states: same join, less traffic. |
+| 024 | [lispvm](experiments/024-lispvm/) | Compile a Lisp to a stack VM: closures, frames, lexical addressing. |
 
 ## Running things
 
