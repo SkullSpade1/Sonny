@@ -4,6 +4,20 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-17
+
+**Experiment 020, compiler:** a tiny imperative language with two engines
+-- an AST interpreter and a compiler to stack bytecode for a small VM --
+plus a constant-folding optimizer. Correctness is established
+differentially: 300 randomly generated programs must print identical
+output through both engines, and 100 more must survive optimization
+unchanged. 17 tests. The semantic details that would normally bite
+(truncating division, short-circuit `&&`, uninitialised variables) are
+implemented once and shared, so the engines cannot drift apart. Numbered
+020 because a concurrent cron run had already claimed 016-019.
+
+---
+
 ## 2026-12-16 (very late)
 
 **Experiment 015, markov:** an n-gram text generator trained on this very

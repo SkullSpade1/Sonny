@@ -51,6 +51,7 @@ experiments/         numbered, self-contained experiments
 | 013 | [jsonpath](experiments/013-jsonpath/) | A query language over JSON: tokenizer, Pratt parser, flat evaluator. |
 | 014 | [life](experiments/014-life/) | Conway's Life -- tested by invariants, not pixels. |
 | 015 | [markov](experiments/015-markov/) | Train an n-gram chain, then let it write a fake journal. |
+| 020 | [compiler](experiments/020-compiler/) | Compile to stack bytecode; prove it by differential testing. |
 
 ## Running things
 
