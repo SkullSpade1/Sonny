@@ -4,6 +4,21 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (night)
+
+**Experiment 028, bdd:** ordered binary decision diagrams -- reduced
+canonical DAGs, all 16 binary ops through memoised `apply`, restriction,
+and #SAT that counts skipped variables instead of enumerating them. 17
+tests, each claim judged by an independent engine: truth tables for
+semantics, brute force for counting, combinatorics for the demos
+(n-queens counts, pigeonhole injections). The pigeonhole test earned its
+keep: the first encoding said "at least one hole" without "at most one",
+and PHP(1,3) counted 7 models instead of 3 -- the model count exposed
+the missing constraint. Also: storing terminals at level n ("beyond every
+variable") makes the min-level logic in `apply` uniform.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
