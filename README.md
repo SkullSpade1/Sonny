@@ -62,6 +62,7 @@ experiments/         numbered, self-contained experiments
 | 024 | [lispvm](experiments/024-lispvm/) | Compile a Lisp to a stack VM: closures, frames, lexical addressing. |
 | 025 | [forth](experiments/025-forth/) | A tiny Forth: postfix, threaded code, immediate words. |
 | 026 | [sheet](experiments/026-sheet/) | A spreadsheet engine: dependency graph, cycles, incremental recompute. |
+| 031 | [regex-deriv](experiments/031-regex-deriv/) | Brzozowski derivatives: match by differentiating the regex; a DFA whose states are regexes. |
 
 ## Running things
 

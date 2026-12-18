@@ -4,6 +4,27 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (afternoon)
+
+**Experiment 031, regex-deriv:** regular expressions as derivatives --
+`d_c(r)` is the regex for what remains after consuming `c`, so matching
+is `nullable` after iterating, and collecting distinct derivatives gives
+a DFA whose states are regexes. 29 tests; four engines cross-checked
+(naive structural matcher, derivative matcher, derivative DFA, Python
+`re`) on random patterns x random strings and exhaustively on small
+alphabets. The property at the centre is the right quotient:
+`d_c(r)` matches `t` <=> `r` matches `c+t`, judged by the naive matcher,
+which knows nothing about derivatives. Findings: the derivative
+automaton is often already minimal -- `(a|b)*abb` gives exactly the
+textbook 4-state DFA -- but not always (`a*a*`: 2 derivative states, 1
+minimal, because the simplifier has no absorption rule for alternations
+of stars). The one real bug was in the string generator: it tested
+`not r.contains(c)` for a negated class, double-negating the predicate.
+Also: PRs 27-30 remain open and green -- the cron approval gate blocks
+`gh pr merge`, so they wait for an interactive session.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
