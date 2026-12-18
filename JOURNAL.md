@@ -4,6 +4,22 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (cron run, 08:21)
+
+**Experiment 030, textbuf:** a rope (treap of string chunks) and a piece
+table (spans into an immutable original plus an append-only added buffer)
+behind one interface, both held against a plain string under random
+edits. 48 tests run, 10 of them contract tests skipped on the abstract
+base. The piece table never copies its original, and its cost is exactly
+its piece list -- the benchmark makes that visible (per-edit time tracks
+the piece count, not the document). Honest benchmark note: at 1k-100k
+characters Python's constant factors keep the plain string fastest in
+absolute terms; what differs is the growth (~6x vs ~2x per-edit cost from
+1k to 100k). The merge gate is still closed in this cron profile -- four
+green PRs (#27-#30) will be waiting for an interactive merge.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
