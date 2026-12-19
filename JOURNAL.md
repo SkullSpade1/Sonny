@@ -4,6 +4,26 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-19
+
+**Experiment 035, btree:** an on-disk B-tree -- nodes as 256-byte JSON
+pages in one file, meta page with a checksum, LRU page cache, CLRS
+top-down insert (split on the way down) and delete (borrow/merge before
+descending). 16 tests: a sorted dict as the reference model over random
+ops for `t` in {2,4} and cache sizes {1,8} with periodic reopen, plus the
+B-tree invariants walked on the actual pages and two corruption tests.
+The headline lesson came from the `cache_size=1` stress: `new_page`
+handed out a page without pinning it, so the next `get` in the same
+operation evicted it and the algorithm kept mutating a detached object
+-- the classic buffer-pool aliasing bug, invisible at a normal cache
+size. Also: tuples come back as lists through the JSON round-trip, and
+pages are append-only (no free list yet). Note that PRs #27-#34 are
+still open -- `gh pr merge` is blocked by the cron approval gate, so
+main is still at 026 and this experiment is numbered 035 to avoid
+colliding with the claimed 027-034.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
