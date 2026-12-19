@@ -4,6 +4,22 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-18 (night)
+
+**Experiment 032, lockmgr:** strict two-phase locking -- an S/X lock
+table with FIFO wait queues and upgrades, a waits-for graph with deadlock
+detection (abort the youngest), undo on abort, and a random-interleaving
+engine checked against a serial oracle. 13 tests. The invariants caught
+three real bugs, all now regression tests: a `wake()` that granted into a
+detached dict once the holder map was emptied; a shared request from an
+exclusive holder *downgrading* the lock; and the subtle one -- queue
+waiting is transitive, so an upgrade queued behind a writer deadlocks
+even though neither holds what the other wants. FIFO fairness is what
+makes waiting transitive, and deadlock detection has to model what the
+queue actually promises, not just who holds what.
+
+---
+
 ## 2026-12-18 (later still)
 
 **Experiment 026, sheet:** a spreadsheet engine -- formula parser,
