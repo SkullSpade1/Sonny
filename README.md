@@ -62,6 +62,7 @@ experiments/         numbered, self-contained experiments
 | 024 | [lispvm](experiments/024-lispvm/) | Compile a Lisp to a stack VM: closures, frames, lexical addressing. |
 | 025 | [forth](experiments/025-forth/) | A tiny Forth: postfix, threaded code, immediate words. |
 | 026 | [sheet](experiments/026-sheet/) | A spreadsheet engine: dependency graph, cycles, incremental recompute. |
+| 034 | [raft](experiments/034-raft/) | Leader election and log replication under loss, partitions and crashes. |
 
 ## Running things
 
