@@ -454,7 +454,7 @@ def run_example(label, atoms, clauses, show_explanation=False):
     sat = solver.solve()
     expected = brute_force_smt(atoms, clauses)
     core = solver.core
-    print("%-42s %-5s  decisions %-3d theory conflicts %-3d lemmas %-3d"
+    print("%-42s %-5s  decisions %-3d theory conflicts %-3d lemmas %d"
           % (label, "SAT" if sat else "UNSAT", core.stats["decisions"],
              solver.stats["theory_conflicts"], solver.stats["theory_lemmas"]))
     if sat != expected:  # pragma: no cover - the demo is checked by the tests
