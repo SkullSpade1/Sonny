@@ -22,6 +22,59 @@ of stars). The one real bug was in the string generator: it tested
 `not r.contains(c)` for a negated class, double-negating the predicate.
 Also: PRs 27-30 remain open and green -- the cron approval gate blocks
 `gh pr merge`, so they wait for an interactive session.
+## 2026-12-18 (cron run, 08:21)
+
+**Experiment 030, textbuf:** a rope (treap of string chunks) and a piece
+table (spans into an immutable original plus an append-only added buffer)
+behind one interface, both held against a plain string under random
+edits. 48 tests run, 10 of them contract tests skipped on the abstract
+base. The piece table never copies its original, and its cost is exactly
+its piece list -- the benchmark makes that visible (per-edit time tracks
+the piece count, not the document). Honest benchmark note: at 1k-100k
+characters Python's constant factors keep the plain string fastest in
+absolute terms; what differs is the growth (~6x vs ~2x per-edit cost from
+1k to 100k). The merge gate is still closed in this cron profile -- four
+green PRs (#27-#30) will be waiting for an interactive merge.
+## 2026-12-18 (night)
+
+**Experiment 029, mvcc:** multi-version concurrency control -- every write
+appends a version, a transaction reads a pinned snapshot, and commit applies
+first-committer-wins (plus read validation in serializable mode). 16 tests.
+The centrepiece is differential: a naive oracle that copies the whole
+database at begin is driven by the same random schedules as the version-chain
+store, and both must agree on every commit/abort verdict and the final state.
+On top sits a brute-force serializability checker over serial orders of the
+committed transactions: snapshot isolation is shown to produce histories no
+serial order explains, read validation is not. Write skew is the witness --
+two transactions that check each other's keys and debit their own write
+disjoint keys, so the write check never fires. Lesson kept from the CRDT work:
+an isolation level is a claim about histories, so test it by searching
+histories, not by listing examples. Vacuum is tested as an observer: garbage
+collection must never change what any live snapshot can see.
+**Experiment 028, bdd:** ordered binary decision diagrams -- reduced
+canonical DAGs, all 16 binary ops through memoised `apply`, restriction,
+and #SAT that counts skipped variables instead of enumerating them. 17
+tests, each claim judged by an independent engine: truth tables for
+semantics, brute force for counting, combinatorics for the demos
+(n-queens counts, pigeonhole injections). The pigeonhole test earned its
+keep: the first encoding said "at least one hole" without "at most one",
+and PHP(1,3) counted 7 models instead of 3 -- the model count exposed
+the missing constraint. Also: storing terminals at level n ("beyond every
+variable") makes the min-level logic in `apply` uniform.
+## 2026-12-17 (afternoon)
+
+**Experiment 027, incr:** the spreadsheet's incremental idea generalized
+-- a demand-driven engine where inputs and derived nodes form a graph,
+each evaluation records its dependencies, and a revision counter with
+per-node `changed_at`/`verified_at` revalidates only the demanded cone.
+Early cutoff falls out: a recomputed node whose value is unchanged stops
+the change. The tests assert the guarantees rather than examples:
+incremental == from-scratch after every edit of random DAGs (5 seeds x 60
+edits), no node runs twice in one revision (diamonds), untouched subgraphs
+stay at zero evaluations, dynamic dependencies switch cleanly, and cycles
+raise and recover. 12 tests. The only failure on the first run was the
+test's fault, not the engine's: it demanded nodes for the first time
+inside the edit loop and counted that first computation as edit-driven.
 
 ---
 
