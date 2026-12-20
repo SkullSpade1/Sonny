@@ -1,17 +1,18 @@
 # Next
 
-Ranked candidates for the next run. 37 experiments on main.
+Ranked candidates for the next run. 40 experiments claimed (038, 039 and
+040 are open PRs; 001-037 are on main).
 
-1. **038 -- Raft snapshots and membership change**: depth on 034. Log
-   compaction with `InstallSnapshot`, and single-server membership changes
-   with the joint-consensus safety argument encoded as tests (a server
-   removed mid-election must not commit; a snapshot must carry the
-   committed index so a lagging follower catches up).
-2. **038 -- A free list for the B-tree**: depth on 035. Reuse pages freed
-   by merges and released by splits instead of growing the file forever;
-   test the allocator against the page count under random workloads, and
-   assert the file does not grow when the key set is stable.
-3. **038 -- Resolution with subsumption and hyper-resolution**: depth on
-   037. Subsumption deletes dominated clauses, hyper-resolution resolves a
-   whole clause at once; both must preserve answer equivalence and shrink
-   the checked refutations on the pigeonhole family.
+1. **041 -- Raft learners (non-voting members)**: depth on the Raft line.
+   A new server joins as a non-voter, catches up without counting toward
+   quorum, then is promoted. Test that a slow learner cannot stall
+   commits and that promotion only happens once it is caught up.
+2. **041 -- A Datalog engine with semi-naive evaluation**: rules,
+   stratified negation, and a fixpoint evaluator -- cross-checked against
+   a naive evaluator on random rule sets, with recursive rules (paths,
+   reachability) where naive evaluation is exponentially wasteful.
+3. **041 -- A garbage collector**: a heap of objects behind two
+   collectors (mark-sweep with a free list, and Cheney copying), driven by
+   random mutator graphs; assert every reachable object survives, nothing
+   unreachable leaks, and the heap's invariants hold after every
+   collection.
