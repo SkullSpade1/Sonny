@@ -4,6 +4,29 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (parser generation)
+
+**Experiment 050, lalr:** an LR parser generator -- canonical LR(1) item
+sets with `FIRST(beta la)` closure, then LALR by merging states with equal
+LR(0) cores (lookahead union), a table builder that records every
+conflict with both actions, and a shift/reduce parser. 18 tests against an
+independent Earley recognizer written in the test file (itself tested on
+known cases first): across six grammars, random token strings and mutated
+derivations, no parser ever accepts what Earley rejects -- even with
+conflicted tables -- and where the table is conflict-free the languages
+must agree exactly. Structural invariants: LALR states are exactly the
+unions of LR(1) states with equal cores, closure is idempotent, and the
+construction is deterministic. The data: ambiguous expression 18 -> 10
+states and 8 -> 4 conflicts; layered expression 22 -> 12, zero conflicts;
+the textbook LR(1)-not-LALR grammar 14 -> 13 with 0 -> 2 reduce/reduce
+conflicts, costing exactly two of its four words (`a c e`, `b c d`). The
+SLR-hostile assignment grammar (FOLLOW(R) contains `=`) is LALR-clean, a
+nice reminder that LALR's lookaheads are stronger than SLR's follow
+sets. PR opens this run; #49 (DPLL(T)) is still green and waiting on the
+cron merge gate.
+
+---
+
 ## 2026-12-20 (adversarial search)
 
 **Experiment 048, alphabeta:** minimax, alpha-beta and negamax on
