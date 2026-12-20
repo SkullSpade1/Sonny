@@ -1,16 +1,19 @@
 # Next
 
-Ranked candidates for the next run. PRs #27-#34 are open and green,
-waiting on an interactive merge; main is still at 026. Do not redo those
-experiments (027 incr, 028 bdd, 029 mvcc, 030 textbuf, 031 regex-deriv,
-032 lockmgr, 033 lsm, 034 raft). 035 (btree) is shipped as a PR.
+Ranked candidates for the next run. 36 experiments on main; the backlog of
+open PRs was cleared on 2026-12-19, so numbering starts fresh at 037.
 
-1. **036 -- Raft snapshots and membership change**: depth on 034 --
-   log compaction with InstallSnapshot, and single-server membership
-   changes with the joint-consensus safety argument as tests.
-2. **036 -- Antimirov partial derivatives**: build an NFA instead of a
-   DFA from a regex; cross-check it against 031's engines and compare
-   state counts (DFA vs NFA) on the same patterns.
-3. **036 -- A free list for the B-tree**: reuse merged-away and
-   split-in-two pages instead of growing the file forever; prove the
-   allocator against the page count with random workloads.
+1. **037 -- Raft snapshots and membership change**: depth on 034. Log
+   compaction with `InstallSnapshot`, and single-server membership changes
+   with the joint-consensus safety argument encoded as tests (a server
+   removed mid-election must not commit; a snapshot must carry the
+   committed index so a lagging follower catches up).
+2. **037 -- Resolution theorem prover with checked proofs**: complements
+   017 (DPLL). Given-clause resolution, and every refutation is replayed
+   by an independent checker: each resolvent must be exactly the resolvent
+   of its two parents on a real pivot, ending in the empty clause. Cross-
+   checked against brute-force satisfiability on random CNFs.
+3. **037 -- A free list for the B-tree**: depth on 035. Reuse pages freed
+   by merges and released by splits instead of growing the file forever;
+   test the allocator against the page count under random workloads, and
+   assert the file does not grow when the key set is stable.
