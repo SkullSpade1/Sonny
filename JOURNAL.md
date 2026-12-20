@@ -4,6 +4,28 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (gc)
+
+**Experiment 041, gc:** two garbage collectors behind one heap interface --
+mark-sweep (non-moving, free list, cost proportional to the heap) and
+Cheney's semispace copying (moving, forwarding pointers, cost proportional
+to the live set). Correctness is differential: a plain dict graph that
+never collects is the oracle, the same random mutator drives both, and
+after every collection the heap's live graph must equal the model's
+reachable graph -- same uids, same fields, nothing unreachable left, no
+duplicates, and stats that describe what actually happened. 12 tests,
+including cyclic garbage, a 5000-object chain (no recursion), identity
+across repeated moving collections, and use-after-free detection. Three
+real bugs: `forward()` resolved before testing the forwarding pointer, so
+cycles were copied forever; the allocation pointer restarted at 0 after a
+collection, overwriting live objects (found by the demo, missed by the
+random driver); and `check_integrity` checked address membership instead
+of object identity, which is exactly why it missed the aliasing. The
+regression test for the allocator was verified to fail against the buggy
+version. Also: PRs #38-#40 are open and CI-green -- `gh pr merge` is
+blocked by the cron approval gate, so they wait for an interactive session.
+
+---
 ## 2026-12-20 (night)
 
 **Experiment 040, raft-prevote:** pre-vote and check-quorum on top of

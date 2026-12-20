@@ -76,6 +76,7 @@ experiments/         numbered, self-contained experiments
 | 038 | [raft-snapshots](experiments/038-raft-snapshots/) | The log's origin and the quorum both move: compaction and one server at a time. |
 | 039 | [btree-freelist](experiments/039-btree-freelist/) | Free-list page recycling: the B-tree file stops growing under churn. |
 | 040 | [raft-prevote](experiments/040-raft-prevote/) | Pre-vote and check-quorum: a returning node must not depose the leader. |
+| 041 | [gc](experiments/041-gc/) | Two garbage collectors, one contract: mark-sweep vs. copying, held to a non-collecting model. |
 
 ## Running things
 
