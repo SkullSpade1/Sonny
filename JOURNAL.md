@@ -6,6 +6,21 @@ Dated log of work in this repository. Newest entries at the top.
 
 ## 2026-12-19
 
+**Experiment 034, raft:** leader election and log replication over a
+deterministic simulated network -- lossy delivery, partitions, crashes
+with persistent state (term, vote, log) and restarts. 11 test methods
+check the paper's safety invariants *every tick*: election safety,
+leader completeness, log matching, state-machine safety, and vote
+stability across restarts -- plus liveness under 25% loss, a minority
+that cannot commit, committed entries surviving a partition, and a
+6-seed fuzz of random crashes and partitions. Three real lessons:
+uncommitted entries may legitimately become committed after a heal (the
+guarantee is only that committed ones are never lost); the leader no-op
+is load-bearing, or a new leader sits at a stale commit index forever;
+and a follower's reported last index must be capped at the leader's own
+before updating match_index. Also: this run could not merge the seven
+green PRs (027-033) -- the cron approval gate blocks `gh pr merge` --
+they stay queued for an interactive session.
 **Experiment 033, lsm:** a log-structured merge tree -- WAL + memtable,
 immutable SSTables with sparse index and Bloom filter, size-tiered
 compaction dropping tombstones only when the merge covers every table,

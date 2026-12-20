@@ -69,6 +69,7 @@ experiments/         numbered, self-contained experiments
 | 031 | [regex-deriv](experiments/031-regex-deriv/) | Brzozowski derivatives: match by differentiating the regex; a DFA whose states are regexes. |
 | 032 | [lockmgr](experiments/032-lockmgr/) | Strict 2PL: wait queues, waits-for deadlock detection, serial oracle. |
 | 033 | [lsm](experiments/033-lsm/) | An LSM-tree store: WAL, SSTables, Bloom filters, compaction. |
+| 034 | [raft](experiments/034-raft/) | Leader election and log replication under loss, partitions and crashes. |
 
 ## Running things
 
