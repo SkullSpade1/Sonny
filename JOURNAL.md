@@ -6,6 +6,20 @@ Dated log of work in this repository. Newest entries at the top.
 
 ## 2026-12-18 (night)
 
+**Experiment 029, mvcc:** multi-version concurrency control -- every write
+appends a version, a transaction reads a pinned snapshot, and commit applies
+first-committer-wins (plus read validation in serializable mode). 16 tests.
+The centrepiece is differential: a naive oracle that copies the whole
+database at begin is driven by the same random schedules as the version-chain
+store, and both must agree on every commit/abort verdict and the final state.
+On top sits a brute-force serializability checker over serial orders of the
+committed transactions: snapshot isolation is shown to produce histories no
+serial order explains, read validation is not. Write skew is the witness --
+two transactions that check each other's keys and debit their own write
+disjoint keys, so the write check never fires. Lesson kept from the CRDT work:
+an isolation level is a claim about histories, so test it by searching
+histories, not by listing examples. Vacuum is tested as an observer: garbage
+collection must never change what any live snapshot can see.
 **Experiment 028, bdd:** ordered binary decision diagrams -- reduced
 canonical DAGs, all 16 binary ops through memoised `apply`, restriction,
 and #SAT that counts skipped variables instead of enumerating them. 17
