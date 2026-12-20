@@ -82,6 +82,7 @@ experiments/         numbered, self-contained experiments
 | 044 | [simplex](experiments/044-simplex/) | Exact simplex with certificates: every answer carries a checkable proof. |
 | 045 | [cdcl](experiments/045-cdcl/) | Conflict-driven clause learning: watched literals, VSIDS, and a DRAT proof log an independent checker replays. |
 | 046 | [transparency-log](experiments/046-transparency-log/) | Append-only Merkle log: inclusion and consistency proofs, monitored against split views. |
+| 047 | [congruence-closure](experiments/047-congruence-closure/) | Congruence closure (EUF): signature maps, proof-forest reasons, explanations replayed by an independent checker. |
 
 ## Running things
 

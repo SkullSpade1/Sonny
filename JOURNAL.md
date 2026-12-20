@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (congruence closure)
+
+**Experiment 047, congruence-closure:** the EUF theory solver -- union-find
+over terms with a global signature map, so `f(x)` and `f(y)` are merged the
+moment `x` and `y` are, plus a proof forest where every non-root node
+carries the reason for its merge (an asserted literal or a congruence).
+`explain(x, y)` walks both forest paths, expands congruence reasons into
+explanations of their argument pairs, and returns the assumed literals it
+used; `check_derivation` then replays them with a naive fixed-point closure
+written independently of the union-find, and `check_conflict` does the same
+for a violated disequality. 22 tests: the partition agrees with the naive
+oracle on random instances, every equal pair's explanation checks (with
+3-ary symbols in the mix), explanations only cite assumed literals, and
+conflicts -- including ones caused purely by congruence -- replay.
+Two real bugs: signatures kept per class instead of globally (two
+congruent terms usually live in *different* classes until the merge that
+discovers them), and a reason-tuple shape mismatch. The path walk can
+revisit a pair during recursion -- a guard drops repeats; across 300
+instances / 8,672 checked explanations it fired 9,500 times and no checked
+explanation was unsound, but that is empirical: the checker, not the walk,
+is what justifies belief. PR opens this run (cron runs cannot merge -- the
+approval gate).
+
+---
+
 ## 2026-12-20 (transparency log)
 
 **Experiment 046, transparency-log:** an RFC 6962-style append-only Merkle
