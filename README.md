@@ -73,6 +73,7 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 042 | [reed-solomon](experiments/042-reed-solomon/) | Error-correcting codes: syndromes, Berlekamp-Massey, Forney, held to independent oracles. |
 
 ## Running things
 

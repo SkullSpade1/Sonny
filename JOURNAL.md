@@ -4,6 +4,26 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (night)
+
+**Experiment 042, reed-solomon:** error-correcting codes over GF(256) --
+systematic encoding against `g(x) = prod (x - a^i)`, then the full decoder:
+syndromes -> Berlekamp-Massey -> Chien -> Forney, with erasures handled by
+Forney syndromes. 19 tests; the decoder is checked against two oracles that
+share no code with it -- brute-force nearest code word on the `[10,1]` code,
+and a syndrome linear solve over every position subset `<= t` -- plus the
+`[6,2]` code's true minimum distance by enumeration (MDS: exactly `n-k+1`).
+Three real bugs, each a lesson: Chien must test `Lambda(X^-1)` (the roots are
+inverses of the position values); the formal derivative needs its zero
+coefficients kept (`Psi_3` lives at `x^2`, not `x^1`) -- positions all right
+and values all wrong is the Forney fingerprint; and pre-loading the erasure
+locator into BM is simply wrong unless the locator already generates the
+syndrome prefix -- the Forney-syndrome route is the correct one. Also: PRs
+#38-#41 remain open and green -- the cron approval gate blocks `gh pr merge`,
+so they wait for an interactive session.
+
+---
+
 ## 2026-12-19 (resolution)
 
 **Experiment 037, resolution:** a resolution prover that emits its
