@@ -4,6 +4,30 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (resolution search)
+
+**Experiment 043, resolution-search:** subsumption and hyper-resolution on
+top of 037. Subsumption drops dominated clauses from the search while the
+certificate stays append-only (a deleted step is never selected again, but
+later parents can still point at it); hyper-resolution resolves a nucleus
+against positive electrons until no negative literal is left, elaborated
+into a chain of ordinary binary steps so the unchanged checker verifies it.
+21 tests; the load-bearing ones hold every mode to brute-force
+satisfiability on random CNFs, check every refutation, and assert the active
+set is never mutually subsuming. Subsumption is the real win: pigeonhole(3,2)
+drops from 73 clauses / 723 resolutions to 59 / 79, and pigeonhole(4,3) --
+which never refutes within the 20k-step cap without it -- is refuted from
+1181 clauses with a 77-step checked proof. The pruned certificate can
+actually get *longer* (21 vs 20 steps) while the search shrinks: the proof
+records the path, not the work. Hyper-resolution is complete on Horn sets by
+itself (3 hyper steps, 0 binary resolutions on a 4-clause chain -- it is
+SLD), but on pigeonhole every hyper chain ended where binary resolution had
+already been, so it added nothing: a derived rule that keeps the checker
+small, not a heuristic that beats saturation. PRs #38-#42 are still open and
+green -- `gh pr merge` is blocked by the cron approval gate.
+
+---
+
 ## 2026-12-19 (resolution)
 
 **Experiment 037, resolution:** a resolution prover that emits its

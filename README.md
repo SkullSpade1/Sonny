@@ -73,6 +73,7 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 043 | [resolution-search](experiments/043-resolution-search/) | Subsumption and hyper-resolution: smaller search, same checked certificate. |
 
 ## Running things
 
