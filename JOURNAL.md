@@ -4,6 +4,30 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (night)
+
+**Experiment 040, raft-prevote:** pre-vote and check-quorum on top of
+034's Raft core -- the two fixes for "an unlucky node returns with a
+bigger term and deposes a healthy leader". Pre-vote: a timed-out
+follower asks for a hypothetical term T+1 without adopting it; peers
+grant only if they have not heard from a leader within their election
+timeout and the candidate's log is up to date; only a majority starts a
+real election, so an isolated node never inflates its term. Check-quorum:
+a leader that cannot reach a majority within an election timeout steps
+down *without* touching its term, instead of serving as a stale leader
+forever. 16 tests, tested by contrast (same scenario, feature off vs
+on): minority term inflation >= 10 vs <= 1; healed follower deposes the
+leader without pre-vote, leaves it untouched with; a partitioned leader
+keeps claiming leadership and takes writes without check-quorum, steps
+down and refuses them with it. The 034 safety invariants are all
+re-checked every tick, plus the fuzz and the liveness runs. The real
+find: gating pre-vote grants on the election timer livelocked the
+cluster -- a node starting its own pre-vote round resets that timer, so
+everyone denied everyone; the lease must track actual leader contact.
+#38 (Raft snapshots) and #39 (B-tree free list) remain open, green and
+locally verified -- the cron approval gate blocks `gh pr merge`.
+
+---
 ## 2026-12-19 (night)
 
 **Experiment 039, btree-freelist:** the on-disk B-tree from 035 now
