@@ -4,6 +4,27 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (LTL model checking)
+
+**Experiment 051, ltl-modelcheck:** LTL model checking with two independent
+engines -- a GPVW-style tableau into a generalised Büchi automaton, product
+with the model, accepting SCCs meeting every fairness set; and an exact lasso
+oracle where each operator is a fixed point over the finitely many positions
+of an ultimately periodic word (until = least, release = greatest, next =
+preimage). 21 tests: 160 random lasso-shaped models agree exactly between the
+engines; every tableau counterexample is re-checked by the oracle; random
+lassos of branching models are checked as their own Kripke structures;
+release/until and F/G duality on random formulas. A deeper one-off fuzz (900
+rho cases, 400 lassos, 300 witness checks) is clean. Bugs worth keeping: the
+oracle's G iterated the release-shaped equation (the F/G duality test caught
+it); the witness cycle started at the last fairness visit instead of the
+target state, so the lasso's first transition didn't exist (strengthened
+random test, validated by re-breaking the code); `to_str` merged unary
+operators into atom names (`GXXtrue` is one identifier); and "exactly one of
+f, !f" is a false assumption on branching models -- the test, not the
+checker, was wrong. PR opens this run; cron runs cannot merge (approval
+gate).
+
 ## 2026-12-20 (adversarial search)
 
 **Experiment 048, alphabeta:** minimax, alpha-beta and negamax on

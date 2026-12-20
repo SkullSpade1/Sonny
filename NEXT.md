@@ -2,16 +2,16 @@
 
 Ranked candidates for the next run.
 
-1. **048 -- DPLL(T): CDCL + congruence closure**: the real SMT loop, joining
-   045's CDCL solver with 047's EUF theory solver. Needs a backtrackable
-   congruence closure (a trail of merges with undo) and theory-conflict
-   explanations fed back as learned clauses. Cross-check the combined solver
-   against brute force on small ground formulas, and require every theory
-   conflict to replay through 047's checker.
-2. **048 -- Restart and clause-database policies for CDCL**: depth on 045.
-   Compare Luby, geometric and glucose-style LBD restarts (and LBD-ranked
-   deletion) on pigeonhole and random 3-SAT; the answer and the checked proof
-   must never change, only the search. Record decisions per policy.
-3. **048 -- An LR(1)/LALR parser generator**: build the item set automaton,
-   report conflicts, and cross-check the generated parser's language against
-   the Earley parser of 021 on random token strings for a corpus of grammars.
+1. **052 -- Knuth-Bendix completion with traced proofs**: extend 047's
+   congruence closure into a completion procedure; every rewrite step
+   recorded so an independent checker can replay a proof, and the completed
+   system's normal forms cross-checked against the original theory on
+   random ground terms.
+2. **052 -- Exact real root isolation with Sturm certificates**: squarefree
+   integer polynomials, Sturm sequences, bisection isolation; each isolated
+   interval certified by sign change plus the Sturm count, cross-checked
+   against an independent numeric estimate.
+3. **052 -- Bounded LTL model checking via SAT**: depth on 051 and 045 --
+   unroll the model k steps with a lasso constraint, encode the formula,
+   solve with a small CDCL; agree with 051's tableau on small models, and
+   every SAT counterexample must be a real lasso under 051's oracle.
