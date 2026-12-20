@@ -4,6 +4,25 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (simplex)
+
+**Experiment 044, simplex:** an exact rational simplex (two-phase tableau,
+Bland's rule) that returns a certificate with every answer -- an optimal
+`x` with its dual `y` (strong duality), a Farkas vector for infeasibility,
+or an improving ray for unboundedness -- each verified by independent
+checkers. 18 tests: the checkers are attacked with tampered certificates;
+200 random LPs are cross-checked against brute-force basis enumeration;
+Beale's cycling example and the Klee-Minty cube must terminate; and maximum
+bipartite matching is solved as an LP and held against augmenting paths.
+Two real bugs were caught by the certificates: a basic artificial variable
+left in the phase-II tableau can grow back to positive in a degenerate
+pivot, silently breaking `M x = b` (the solver reported "optimal" with a
+duality gap of 54), and duals read off the artificial block come out
+sign-flipped on rows with negative `b`. Also: PRs 038-043 are green and
+still queued behind the cron merge gate; this run's PR joins them.
+
+---
+
 ## 2026-12-19 (resolution)
 
 **Experiment 037, resolution:** a resolution prover that emits its

@@ -73,6 +73,7 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 044 | [simplex](experiments/044-simplex/) | Exact simplex with certificates: every answer carries a checkable proof. |
 
 ## Running things
 
