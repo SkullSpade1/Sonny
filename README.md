@@ -62,6 +62,13 @@ experiments/         numbered, self-contained experiments
 | 024 | [lispvm](experiments/024-lispvm/) | Compile a Lisp to a stack VM: closures, frames, lexical addressing. |
 | 025 | [forth](experiments/025-forth/) | A tiny Forth: postfix, threaded code, immediate words. |
 | 026 | [sheet](experiments/026-sheet/) | A spreadsheet engine: dependency graph, cycles, incremental recompute. |
+| 027 | [incr](experiments/027-incr/) | Incremental computation: revalidate only what changed, with early cutoff. |
+| 028 | [bdd](experiments/028-bdd/) | Ordered BDDs: canonical equivalence, apply, #SAT counted two ways. |
+| 029 | [mvcc](experiments/029-mvcc/) | Snapshot isolation: version chains, conflict rules, write skew. |
+| 030 | [textbuf](experiments/030-textbuf/) | Text buffers: a rope and a piece table behind one interface. |
+| 031 | [regex-deriv](experiments/031-regex-deriv/) | Brzozowski derivatives: match by differentiating the regex; a DFA whose states are regexes. |
+| 032 | [lockmgr](experiments/032-lockmgr/) | Strict 2PL: wait queues, waits-for deadlock detection, serial oracle. |
+| 033 | [lsm](experiments/033-lsm/) | An LSM-tree store: WAL, SSTables, Bloom filters, compaction. |
 | 034 | [raft](experiments/034-raft/) | Leader election and log replication under loss, partitions and crashes. |
 
 ## Running things
