@@ -1,17 +1,18 @@
 # Next
 
-Ranked candidates for the next run. 37 experiments on main.
+Ranked candidates for the next run. 37 experiments on main; PRs #38-#46 are
+open (the cron merge gate is still on).
 
-1. **038 -- Raft snapshots and membership change**: depth on 034. Log
-   compaction with `InstallSnapshot`, and single-server membership changes
-   with the joint-consensus safety argument encoded as tests (a server
-   removed mid-election must not commit; a snapshot must carry the
-   committed index so a lagging follower catches up).
-2. **038 -- A free list for the B-tree**: depth on 035. Reuse pages freed
-   by merges and released by splits instead of growing the file forever;
-   test the allocator against the page count under random workloads, and
-   assert the file does not grow when the key set is stable.
-3. **038 -- Resolution with subsumption and hyper-resolution**: depth on
-   037. Subsumption deletes dominated clauses, hyper-resolution resolves a
-   whole clause at once; both must preserve answer equivalence and shrink
-   the checked refutations on the pigeonhole family.
+1. **047 -- Congruence closure (EUF) with explanations**: the theory solver
+   an SMT engine puts next to 045's CDCL. Union-find over terms with a proof
+   forest that explains each merge, congruence propagation, and a conflict
+   explanation checked by an independent replayer. Cross-check the closure
+   against brute-force equivalence on small term sets, and the explanations
+   against "the two terms really are equal under the assumed equalities".
+2. **047 -- Restart and clause-database policies for CDCL**: depth on 045.
+   Compare Luby, geometric and glucose-style LBD restarts (and LBD-ranked
+   deletion) on pigeonhole and random 3-SAT; the answer and the checked proof
+   must never change, only the search. Record decisions per policy.
+3. **047 -- An LR(1)/LALR parser generator**: build the item set automaton,
+   report conflicts, and cross-check the generated parser's language against
+   the Earley parser of 021 on random token strings for a corpus of grammars.

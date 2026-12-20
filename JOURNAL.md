@@ -4,6 +4,27 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (transparency log)
+
+**Experiment 046, transparency-log:** an RFC 6962-style append-only Merkle
+log -- domain-separated SHA-256 hashing, an incremental frontier root
+cross-checked against the RFC's recursive MTH, audit paths, consistency
+proofs, HMAC-signed tree heads, and a monitor that only advances on a head
+it can prove consistent with the last one. 27 tests: the root matches the
+reference for every size 0..64; exhaustive inclusion for every (size <= 33,
+index) and consistency for every pair m <= n <= 33 against the RFC 9162
+verifier algorithms; every proof node tampered, every truncation, padded
+and mismatched-root variants rejected. The monitor catches same-size forks,
+rewritten history and rollbacks, rejects forged signatures, and a test
+documents the fundamental limit: a fork after the last seen size passes
+consistency, so gossip (not one monitor) is the real security argument.
+One lesson from a failing test: the monitor rightly refused an inconsistent
+head from a different log before a rollback could be tested -- the test was
+wrong, not the code. Eight green PRs (#38-#45) still wait on the cron merge
+gate.
+
+---
+
 ## 2026-12-19 (resolution)
 
 **Experiment 037, resolution:** a resolution prover that emits its
