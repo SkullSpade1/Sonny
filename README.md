@@ -71,6 +71,7 @@ experiments/         numbered, self-contained experiments
 | 033 | [lsm](experiments/033-lsm/) | An LSM-tree store: WAL, SSTables, Bloom filters, compaction. |
 | 034 | [raft](experiments/034-raft/) | Leader election and log replication under loss, partitions and crashes. |
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
+| 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 
 ## Running things
 

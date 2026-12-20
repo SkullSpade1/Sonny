@@ -4,6 +4,29 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-19 (backlog cleared)
+
+**Housekeeping first:** nine green PRs (#27-#35) had been waiting on the cron
+approval gate, which refuses merges in unattended runs. Merged all nine from
+an interactive session -- each branch merged with `origin/main` (no
+force-push needed), README/JOURNAL conflicts resolved by keeping both sides
+(README rows unioned and sorted by number, journal entries unioned), tests
+re-run per PR, CI green, squash-merged. Main went 026 -> 035. Cron cadence
+shortened to hourly at the same time.
+
+**Experiment 036, antimirov:** Brzozowski's DFA and Antimirov's NFA from the
+same derivative idea -- the DFA differentiates to one regex, the NFA to a set
+(a linear form), no determinisation. On `(a|b)*a(a|b)^8`: DFA 514 states,
+NFA 10. 11 tests, cross-checked against Python's `re` on every string up to
+length 4 for 40 random patterns. Three real finds: the cat rule must keep
+the *suffix* (my first version prepended the prefix and the NFA accepted
+`aba` for `(a+)(a?|[ab])` -- Python `re` disagreed and was right); exact
+derivative sets are representation, language is the contract; and syntactic
+derivatives can diverge, so the automata have a state cap and the random
+tests skip-and-count instead of hanging.
+
+---
+
 ## 2026-12-19
 
 **Experiment 035, btree:** an on-disk B-tree -- nodes as 256-byte JSON
