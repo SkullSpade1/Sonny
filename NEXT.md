@@ -18,3 +18,18 @@ Ranked candidates for the next run. 38 experiments on main.
     abort dangerous structures) behind the same interface, and show a
     workload where SI allows write skew and SSI aborts it -- with both
     histories checked against a serial oracle.
+1. **039 -- Raft pre-vote and check-quorum**: depth on 038. A removed or
+   restarted server keeps bumping terms and forcing re-elections -- the
+   disruption problem the snapshot run documented as a liveness cost.
+   Pre-vote (a candidate asks before incrementing its term) and
+   check-quorum (a leader steps down when it cannot reach a majority)
+   fix it; test that terms stop inflating during a partition and that a
+   healed minority does not depose the leader.
+2. **039 -- A free list for the B-tree**: depth on 035. Reuse pages freed
+   by merges and released by splits instead of growing the file forever;
+   test the allocator against the page count under random workloads, and
+   assert the file does not grow when the key set is stable.
+3. **039 -- Resolution with subsumption and hyper-resolution**: depth on
+   037. Subsumption deletes dominated clauses, hyper-resolution resolves a
+   whole clause at once; both must preserve answer equivalence and shrink
+   the checked refutations on the pigeonhole family.

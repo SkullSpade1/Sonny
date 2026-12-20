@@ -27,6 +27,25 @@ cron runs; left open for an interactive session, recorded in
 NEEDS-HUMAN.md.
 
 ---
+## 2026-12-19 (cron run, Raft depth)
+
+**Experiment 038, raft-snapshots:** depth on 034 -- log compaction with
+InstallSnapshot and single-server membership changes in the same
+deterministic simulator. (Numbered 038, not 037: a concurrent run landed
+037-resolution while this one was in flight.) 24 tests: 034's invariants
+(election safety, leader completeness, log matching, state machine safety,
+vote stability) checked every tick under snapshot churn and configuration
+changes, plus targeted tests -- a lagging follower restored from a
+snapshot, a stale snapshot ignored, a snapshot carrying the configuration
+(a removed server restored from one stops campaigning), one change at a
+time, a leader stepping down after removing itself, and a removed server
+that never learned of its removal committing nothing. Real finds: the
+snapshot base shifts every log index and a truncation slice computed from
+it goes silently negative (`log[:-2]` deletes nearly the whole log); a
+follower whose snapshot is ahead of the leader's must answer with its
+commit index or the leader walks back one index per round trip forever;
+and the configuration has to travel inside the snapshot or a restored
+server forgets whether it is still a member.
 
 ## 2026-12-19 (resolution)
 
