@@ -73,6 +73,14 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 038 | [raft-snapshots](experiments/038-raft-snapshots/) | The log's origin and the quorum both move: compaction and one server at a time. |
+| 039 | [btree-freelist](experiments/039-btree-freelist/) | Free-list page recycling: the B-tree file stops growing under churn. |
+| 040 | [raft-prevote](experiments/040-raft-prevote/) | Pre-vote and check-quorum: a returning node must not depose the leader. |
+| 041 | [gc](experiments/041-gc/) | Two garbage collectors, one contract: mark-sweep vs. copying, held to a non-collecting model. |
+| 042 | [reed-solomon](experiments/042-reed-solomon/) | Error-correcting codes: syndromes, Berlekamp-Massey, Forney, held to independent oracles. |
+| 043 | [resolution-search](experiments/043-resolution-search/) | Subsumption and hyper-resolution: smaller search, same checked certificate. |
+| 044 | [simplex](experiments/044-simplex/) | Exact simplex with certificates: every answer carries a checkable proof. |
+| 045 | [cdcl](experiments/045-cdcl/) | Conflict-driven clause learning: watched literals, VSIDS, and a DRAT proof log an independent checker replays. |
 | 046 | [transparency-log](experiments/046-transparency-log/) | Append-only Merkle log: inclusion and consistency proofs, monitored against split views. |
 
 ## Running things
