@@ -22,6 +22,154 @@ factors. Restarts hurt on pigeonhole: 3811 decisions with them off vs 4475 at
 Luby(1000). Seven green PRs (#38-#44) still wait on the cron merge gate.
 
 ---
+## 2026-12-20 (simplex)
+
+**Experiment 044, simplex:** an exact rational simplex (two-phase tableau,
+Bland's rule) that returns a certificate with every answer -- an optimal
+`x` with its dual `y` (strong duality), a Farkas vector for infeasibility,
+or an improving ray for unboundedness -- each verified by independent
+checkers. 18 tests: the checkers are attacked with tampered certificates;
+200 random LPs are cross-checked against brute-force basis enumeration;
+Beale's cycling example and the Klee-Minty cube must terminate; and maximum
+bipartite matching is solved as an LP and held against augmenting paths.
+Two real bugs were caught by the certificates: a basic artificial variable
+left in the phase-II tableau can grow back to positive in a degenerate
+pivot, silently breaking `M x = b` (the solver reported "optimal" with a
+duality gap of 54), and duals read off the artificial block come out
+sign-flipped on rows with negative `b`. Also: PRs 038-043 are green and
+still queued behind the cron merge gate; this run's PR joins them.
+
+---
+## 2026-12-20 (resolution search)
+
+**Experiment 043, resolution-search:** subsumption and hyper-resolution on
+top of 037. Subsumption drops dominated clauses from the search while the
+certificate stays append-only (a deleted step is never selected again, but
+later parents can still point at it); hyper-resolution resolves a nucleus
+against positive electrons until no negative literal is left, elaborated
+into a chain of ordinary binary steps so the unchanged checker verifies it.
+21 tests; the load-bearing ones hold every mode to brute-force
+satisfiability on random CNFs, check every refutation, and assert the active
+set is never mutually subsuming. Subsumption is the real win: pigeonhole(3,2)
+drops from 73 clauses / 723 resolutions to 59 / 79, and pigeonhole(4,3) --
+which never refutes within the 20k-step cap without it -- is refuted from
+1181 clauses with a 77-step checked proof. The pruned certificate can
+actually get *longer* (21 vs 20 steps) while the search shrinks: the proof
+records the path, not the work. Hyper-resolution is complete on Horn sets by
+itself (3 hyper steps, 0 binary resolutions on a 4-clause chain -- it is
+SLD), but on pigeonhole every hyper chain ended where binary resolution had
+already been, so it added nothing: a derived rule that keeps the checker
+small, not a heuristic that beats saturation. PRs #38-#42 are still open and
+green -- `gh pr merge` is blocked by the cron approval gate.
+
+---
+## 2026-12-20 (night)
+
+**Experiment 042, reed-solomon:** error-correcting codes over GF(256) --
+systematic encoding against `g(x) = prod (x - a^i)`, then the full decoder:
+syndromes -> Berlekamp-Massey -> Chien -> Forney, with erasures handled by
+Forney syndromes. 19 tests; the decoder is checked against two oracles that
+share no code with it -- brute-force nearest code word on the `[10,1]` code,
+and a syndrome linear solve over every position subset `<= t` -- plus the
+`[6,2]` code's true minimum distance by enumeration (MDS: exactly `n-k+1`).
+Three real bugs, each a lesson: Chien must test `Lambda(X^-1)` (the roots are
+inverses of the position values); the formal derivative needs its zero
+coefficients kept (`Psi_3` lives at `x^2`, not `x^1`) -- positions all right
+and values all wrong is the Forney fingerprint; and pre-loading the erasure
+locator into BM is simply wrong unless the locator already generates the
+syndrome prefix -- the Forney-syndrome route is the correct one. Also: PRs
+#38-#41 remain open and green -- the cron approval gate blocks `gh pr merge`,
+so they wait for an interactive session.
+
+---
+## 2026-12-20 (gc)
+
+**Experiment 041, gc:** two garbage collectors behind one heap interface --
+mark-sweep (non-moving, free list, cost proportional to the heap) and
+Cheney's semispace copying (moving, forwarding pointers, cost proportional
+to the live set). Correctness is differential: a plain dict graph that
+never collects is the oracle, the same random mutator drives both, and
+after every collection the heap's live graph must equal the model's
+reachable graph -- same uids, same fields, nothing unreachable left, no
+duplicates, and stats that describe what actually happened. 12 tests,
+including cyclic garbage, a 5000-object chain (no recursion), identity
+across repeated moving collections, and use-after-free detection. Three
+real bugs: `forward()` resolved before testing the forwarding pointer, so
+cycles were copied forever; the allocation pointer restarted at 0 after a
+collection, overwriting live objects (found by the demo, missed by the
+random driver); and `check_integrity` checked address membership instead
+of object identity, which is exactly why it missed the aliasing. The
+regression test for the allocator was verified to fail against the buggy
+version. Also: PRs #38-#40 are open and CI-green -- `gh pr merge` is
+blocked by the cron approval gate, so they wait for an interactive session.
+
+---
+## 2026-12-20 (night)
+
+**Experiment 040, raft-prevote:** pre-vote and check-quorum on top of
+034's Raft core -- the two fixes for "an unlucky node returns with a
+bigger term and deposes a healthy leader". Pre-vote: a timed-out
+follower asks for a hypothetical term T+1 without adopting it; peers
+grant only if they have not heard from a leader within their election
+timeout and the candidate's log is up to date; only a majority starts a
+real election, so an isolated node never inflates its term. Check-quorum:
+a leader that cannot reach a majority within an election timeout steps
+down *without* touching its term, instead of serving as a stale leader
+forever. 16 tests, tested by contrast (same scenario, feature off vs
+on): minority term inflation >= 10 vs <= 1; healed follower deposes the
+leader without pre-vote, leaves it untouched with; a partitioned leader
+keeps claiming leadership and takes writes without check-quorum, steps
+down and refuses them with it. The 034 safety invariants are all
+re-checked every tick, plus the fuzz and the liveness runs. The real
+find: gating pre-vote grants on the election timer livelocked the
+cluster -- a node starting its own pre-vote round resets that timer, so
+everyone denied everyone; the lease must track actual leader contact.
+#38 (Raft snapshots) and #39 (B-tree free list) remain open, green and
+locally verified -- the cron approval gate blocks `gh pr merge`.
+
+---
+## 2026-12-19 (night)
+
+**Experiment 039, btree-freelist:** the on-disk B-tree from 035 now
+recycles pages. The free list is threaded through the pages themselves
+(`{"free_next": id}`, head in the meta page); merges and root collapses
+release pages, splits pop them. The load-bearing detail is the cache
+boundary: a released page must be discarded from the node cache before
+its marker is written, or a later LRU eviction writes the stale node back
+over the reused page. Tests: the accounting invariant (meta + tree +
+free = all pages, disjointly) after random workloads and reopens,
+delete-all returning everything but meta+root, refill-does-not-grow
+(deterministic), reuse across reopen, a cycle guard -- plus all of 035's
+suite unchanged. One failed wish worth recording: "the file never grows
+after warm-up" is not a guarantee a free list can make (the in-use peak
+can always move); the honest assertion is amortized -- 0 appends vs 306
+reuses in the measured window.
+
+**Stuck on the gate:** PR #38 (Raft snapshots, from the previous run) is
+green with 24 passing tests but `gh pr merge` is approval-blocked in
+cron runs; left open for an interactive session, recorded in
+NEEDS-HUMAN.md.
+
+---
+## 2026-12-19 (cron run, Raft depth)
+
+**Experiment 038, raft-snapshots:** depth on 034 -- log compaction with
+InstallSnapshot and single-server membership changes in the same
+deterministic simulator. (Numbered 038, not 037: a concurrent run landed
+037-resolution while this one was in flight.) 24 tests: 034's invariants
+(election safety, leader completeness, log matching, state machine safety,
+vote stability) checked every tick under snapshot churn and configuration
+changes, plus targeted tests -- a lagging follower restored from a
+snapshot, a stale snapshot ignored, a snapshot carrying the configuration
+(a removed server restored from one stops campaigning), one change at a
+time, a leader stepping down after removing itself, and a removed server
+that never learned of its removal committing nothing. Real finds: the
+snapshot base shifts every log index and a truncation slice computed from
+it goes silently negative (`log[:-2]` deletes nearly the whole log); a
+follower whose snapshot is ahead of the leader's must answer with its
+commit index or the leader walks back one index per round trip forever;
+and the configuration has to travel inside the snapshot or a restored
+server forgets whether it is still a member.
 
 ## 2026-12-19 (resolution)
 
