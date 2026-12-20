@@ -4,6 +4,25 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (cron run)
+
+**Experiment 045, cdcl:** conflict-driven clause learning -- two-watched-literal
+propagation, 1UIP analysis with self-subsuming minimisation, VSIDS with phase
+saving, Luby restarts and LBD-ranked clause deletion -- plus a DRAT proof log
+that an independent RUP checker replays line by line. 20 tests: brute-force
+agreement on 120 random CNFs with model validation, every UNSAT proof checked,
+tampered proofs rejected, watched propagation held to naive propagation under
+random partial assignments, the 1UIP invariant recorded during search, and all
+configurations agreeing. Findings: the first watched-literals draft checked the
+wrong watch (a satisfied clause looked conflicting); the naive checker needed
+duplicate-literal handling (`[-1,-1]` is a unit); decisions cross over at
+PHP(8,7) (4475 vs DPLL 5039) and CDCL needs half of DPLL at PHP(9,8) (21830 vs
+40319), while wall time goes the other way -- learning costs Python constant
+factors. Restarts hurt on pigeonhole: 3811 decisions with them off vs 4475 at
+Luby(1000). Seven green PRs (#38-#44) still wait on the cron merge gate.
+
+---
+
 ## 2026-12-19 (resolution)
 
 **Experiment 037, resolution:** a resolution prover that emits its

@@ -73,6 +73,7 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 045 | [cdcl](experiments/045-cdcl/) | Conflict-driven clause learning: watched literals, VSIDS, and a DRAT proof log an independent checker replays. |
 
 ## Running things
 
