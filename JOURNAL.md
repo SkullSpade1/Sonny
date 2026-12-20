@@ -4,6 +4,18 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-19
+
+**Experiment 033, lsm:** a log-structured merge tree -- WAL + memtable,
+immutable SSTables with sparse index and Bloom filter, size-tiered
+compaction dropping tombstones only when the merge covers every table,
+k-way merged scans. 17 tests; the two load-bearing ones are model
+agreement against a plain dict over random ops with periodic reopens,
+and Bloom filters with no false negatives. Real lessons recorded in the
+code: a torn WAL tail must be cut before appending again (otherwise
+later records sit behind the torn line and vanish on the next replay),
+and a tombstone is a write -- dropping it while an older table survives
+resurrects a deleted key.
 ## 2026-12-18 (night)
 
 **Experiment 032, lockmgr:** strict two-phase locking -- an S/X lock

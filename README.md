@@ -68,6 +68,7 @@ experiments/         numbered, self-contained experiments
 | 030 | [textbuf](experiments/030-textbuf/) | Text buffers: a rope and a piece table behind one interface. |
 | 031 | [regex-deriv](experiments/031-regex-deriv/) | Brzozowski derivatives: match by differentiating the regex; a DFA whose states are regexes. |
 | 032 | [lockmgr](experiments/032-lockmgr/) | Strict 2PL: wait queues, waits-for deadlock detection, serial oracle. |
+| 033 | [lsm](experiments/033-lsm/) | An LSM-tree store: WAL, SSTables, Bloom filters, compaction. |
 
 ## Running things
 
