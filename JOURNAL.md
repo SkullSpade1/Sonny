@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (adversarial search)
+
+**Experiment 048, alphabeta:** minimax, alpha-beta and negamax on
+tic-tac-toe -- same value (0: a draw with perfect play), node counts
+549,946 -> 18,297 -> 7,275 with centre/corner/edge ordering. 10 tests; the
+contract is that ordering may change the *speed*, never the *value* (ten
+random orderings still return minimax's answer). The bug worth keeping:
+negamax is five lines and had the mover placing the opponent's mark; the
+minimal counterexample was "X in a corner, O to move". Having two
+formulations of the same idea is what localised it.
+
+---
+
 ## 2026-12-20 (congruence closure)
 
 **Experiment 047, congruence-closure:** the EUF theory solver -- union-find
