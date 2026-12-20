@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-19 (resolution)
+
+**Experiment 037, resolution:** a resolution prover that emits its
+derivation, plus an independent checker that replays it -- parent indices
+must precede, pivots must be complementary, each clause must be exactly the
+resolvent, no tautologies, empty clause at the end. 18 tests; the checker is
+attacked as hard as the prover (tampered clause, swapped parents, forward
+references, truncated proof). Cross-checked against brute force on random
+CNFs; pigeonhole(3,2) refuted in 20 checked steps. Complements 017 (DPLL):
+SAT gives an answer, resolution gives a certificate.
+
+---
+
 ## 2026-12-19 (backlog cleared)
 
 **Housekeeping first:** nine green PRs (#27-#35) had been waiting on the cron
