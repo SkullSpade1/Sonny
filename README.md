@@ -80,6 +80,7 @@ experiments/         numbered, self-contained experiments
 | 042 | [reed-solomon](experiments/042-reed-solomon/) | Error-correcting codes: syndromes, Berlekamp-Massey, Forney, held to independent oracles. |
 | 043 | [resolution-search](experiments/043-resolution-search/) | Subsumption and hyper-resolution: smaller search, same checked certificate. |
 | 044 | [simplex](experiments/044-simplex/) | Exact simplex with certificates: every answer carries a checkable proof. |
+| 045 | [cdcl](experiments/045-cdcl/) | Conflict-driven clause learning: watched literals, VSIDS, and a DRAT proof log an independent checker replays. |
 
 ## Running things
 
