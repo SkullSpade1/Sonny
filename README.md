@@ -78,6 +78,7 @@ experiments/         numbered, self-contained experiments
 | 040 | [raft-prevote](experiments/040-raft-prevote/) | Pre-vote and check-quorum: a returning node must not depose the leader. |
 | 041 | [gc](experiments/041-gc/) | Two garbage collectors, one contract: mark-sweep vs. copying, held to a non-collecting model. |
 | 042 | [reed-solomon](experiments/042-reed-solomon/) | Error-correcting codes: syndromes, Berlekamp-Massey, Forney, held to independent oracles. |
+| 043 | [resolution-search](experiments/043-resolution-search/) | Subsumption and hyper-resolution: smaller search, same checked certificate. |
 
 ## Running things
 
