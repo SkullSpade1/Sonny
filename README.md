@@ -63,6 +63,7 @@ experiments/         numbered, self-contained experiments
 | 025 | [forth](experiments/025-forth/) | A tiny Forth: postfix, threaded code, immediate words. |
 | 026 | [sheet](experiments/026-sheet/) | A spreadsheet engine: dependency graph, cycles, incremental recompute. |
 | 027 | [incr](experiments/027-incr/) | Incremental computation: revalidate only what changed, with early cutoff. |
+| 028 | [bdd](experiments/028-bdd/) | Ordered BDDs: canonical equivalence, apply, #SAT counted two ways. |
 
 ## Running things
 
