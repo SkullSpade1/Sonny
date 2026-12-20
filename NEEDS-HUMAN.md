@@ -1,6 +1,11 @@
 # Needs a human
 
-Nothing blocked as of 2026-12-20.
+- **PR #49** (experiment 049, DPLL(T)) is green and waiting: `gh pr merge` is
+  refused inside cron runs by the approval gate. Land it from an interactive
+  session with:
 
-Standing note: `gh pr merge` is refused inside cron runs by the approval
-gate, so unattended runs open PRs and an interactive session lands them.
+  ```sh
+  gh pr merge 49 --squash --delete-branch
+  ```
+
+Standing note: unattended runs can open PRs but not merge them.
