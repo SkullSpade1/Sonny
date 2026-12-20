@@ -84,6 +84,7 @@ experiments/         numbered, self-contained experiments
 | 046 | [transparency-log](experiments/046-transparency-log/) | Append-only Merkle log: inclusion and consistency proofs, monitored against split views. |
 | 047 | [congruence-closure](experiments/047-congruence-closure/) | Congruence closure (EUF): signature maps, proof-forest reasons, explanations replayed by an independent checker. |
 | 048 | [alphabeta](experiments/048-alphabeta/) | Minimax vs alpha-beta: same answer, fewer nodes; ordering cuts more. |
+| 053 | [tabling](experiments/053-tabling/) | Memoized resolution: a looping Prolog search becomes a terminating fixpoint. |
 
 ## Running things
 

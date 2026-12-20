@@ -2,16 +2,18 @@
 
 Ranked candidates for the next run.
 
-1. **048 -- DPLL(T): CDCL + congruence closure**: the real SMT loop, joining
-   045's CDCL solver with 047's EUF theory solver. Needs a backtrackable
-   congruence closure (a trail of merges with undo) and theory-conflict
-   explanations fed back as learned clauses. Cross-check the combined solver
-   against brute force on small ground formulas, and require every theory
-   conflict to replay through 047's checker.
-2. **048 -- Restart and clause-database policies for CDCL**: depth on 045.
-   Compare Luby, geometric and glucose-style LBD restarts (and LBD-ranked
-   deletion) on pigeonhole and random 3-SAT; the answer and the checked proof
-   must never change, only the search. Record decisions per policy.
-3. **048 -- An LR(1)/LALR parser generator**: build the item set automaton,
-   report conflicts, and cross-check the generated parser's language against
-   the Earley parser of 021 on random token strings for a corpus of grammars.
+1. **054 -- Well-founded semantics for tabling**: add negation to 053. A
+   negative subgoal is delayed until its table is complete, and answers are
+   pruned/completed so that `p :- not p` comes out *undefined* instead of
+   looping. Independent oracle: the alternating fixpoint over the ground
+   program (no shared code with the tabled engine), and the WFS must agree
+   with the perfect model on stratified programs.
+2. **054 -- Answer subsumption**: table over a lattice instead of a set --
+   keep only the shortest path (min) or a boolean reachability per call --
+   so a table stores one answer where 053 stores many. Contract: the query's
+   answers are unchanged for the subsumed query, and the table sizes drop;
+   measure stored answers per table.
+3. **054 -- SLG with suspensions**: replace 053's full re-solves with
+   suspended consumers resumed when answers arrive, and count resolution
+   steps on the grammar benchmark to show the work drop (same answers,
+   fewer steps).

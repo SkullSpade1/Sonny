@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (tabling)
+
+**Experiment 053, tabling:** a definite-clause engine where every subgoal is
+tabled -- answers memoized per canonical call, shared by all consumers, and
+evaluated as a least fixpoint by chaotic iteration (re-solve every clause of
+every table until the count of tables plus answers stops growing). That is the
+same answer set as SLG resolution for definite programs, without SLG's
+suspension machinery; the README says so instead of pretending. 12 tests:
+answers equal the query's instances in the least Herbrand model on 40 random
+Datalog programs (the naive bottom-up model is the oracle, and non-empty
+answer sets are counted so agreement isn't vacuous), path/2 against BFS on
+random cyclic graphs, left recursion with and without a base case, mutual
+recursion, one answer per diamond even though the node is reached two ways,
+untabled SLD exhausting its budget on the very program tabling finishes, and
+a left-recursive grammar held to an independent Earley recognizer plus its
+own DCG expansion. Four bugs, all instructive: atoms as `(name,)` 1-tuples
+broke `t[1]` in every term walker (one shape, `(functor, args)`, for all
+terms); the fixpoint quit after one empty round because creating a table was
+not counted as progress; `expand_dcg` spliced `goal[1:]` (wrapping the args
+one level deep) instead of the args tuple; and a one-goal body `(goal)` is not
+a tuple of goals -- the trailing comma matters. PR opens this run (cron runs
+cannot merge -- the approval gate).
+
+---
+
 ## 2026-12-20 (adversarial search)
 
 **Experiment 048, alphabeta:** minimax, alpha-beta and negamax on
