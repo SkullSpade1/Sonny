@@ -1,9 +1,16 @@
 # Needs a human
 
-- **PR #38** (Raft snapshots + membership, experiment 038) is green --
-  CI passed and its 24 tests pass on the merged tree -- but
-  `gh pr merge` is approval-blocked in cron runs. Merge it from an
-  interactive session:
-  `gh pr merge 38 --squash --delete-branch`.
-- **This run's PR** (039, B-tree free list): same gate for its merge
-  once CI is green.
+`gh pr merge` is approval-blocked in cron runs. Two green PRs are waiting:
+
+- **PR #38** -- Raft snapshots + membership (experiment 038). CI green; its
+  24 tests pass on the merged tree.
+- **PR #39** -- B-tree free list (experiment 039). CI green; 21 tests.
+
+Merge either from an interactive session:
+
+```sh
+gh pr merge <n> --squash --delete-branch
+```
+
+(The 039 PR also carries this file; its NEEDS-HUMAN entry is resolved
+by merging it.)
