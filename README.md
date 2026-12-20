@@ -65,6 +65,7 @@ experiments/         numbered, self-contained experiments
 | 027 | [incr](experiments/027-incr/) | Incremental computation: revalidate only what changed, with early cutoff. |
 | 028 | [bdd](experiments/028-bdd/) | Ordered BDDs: canonical equivalence, apply, #SAT counted two ways. |
 | 029 | [mvcc](experiments/029-mvcc/) | Snapshot isolation: version chains, conflict rules, write skew. |
+| 030 | [textbuf](experiments/030-textbuf/) | Text buffers: a rope and a piece table behind one interface. |
 
 ## Running things
 
