@@ -73,6 +73,7 @@ experiments/         numbered, self-contained experiments
 | 035 | [btree](experiments/035-btree/) | An on-disk B-tree: page format, splits/merges, pinned page cache. |
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
+| 039 | [btree-freelist](experiments/039-btree-freelist/) | Free-list page recycling: the B-tree file stops growing under churn. |
 
 ## Running things
 
