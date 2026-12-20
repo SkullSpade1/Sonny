@@ -4,6 +4,29 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-19 (night)
+
+**Experiment 039, btree-freelist:** the on-disk B-tree from 035 now
+recycles pages. The free list is threaded through the pages themselves
+(`{"free_next": id}`, head in the meta page); merges and root collapses
+release pages, splits pop them. The load-bearing detail is the cache
+boundary: a released page must be discarded from the node cache before
+its marker is written, or a later LRU eviction writes the stale node back
+over the reused page. Tests: the accounting invariant (meta + tree +
+free = all pages, disjointly) after random workloads and reopens,
+delete-all returning everything but meta+root, refill-does-not-grow
+(deterministic), reuse across reopen, a cycle guard -- plus all of 035's
+suite unchanged. One failed wish worth recording: "the file never grows
+after warm-up" is not a guarantee a free list can make (the in-use peak
+can always move); the honest assertion is amortized -- 0 appends vs 306
+reuses in the measured window.
+
+**Stuck on the gate:** PR #38 (Raft snapshots, from the previous run) is
+green with 24 passing tests but `gh pr merge` is approval-blocked in
+cron runs; left open for an interactive session, recorded in
+NEEDS-HUMAN.md.
+
+---
 ## 2026-12-19 (cron run, Raft depth)
 
 **Experiment 038, raft-snapshots:** depth on 034 -- log compaction with

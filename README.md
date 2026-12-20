@@ -74,6 +74,7 @@ experiments/         numbered, self-contained experiments
 | 036 | [antimirov](experiments/036-antimirov/) | Partial derivatives: an NFA without determinisation, vs Brzozowski's DFA. |
 | 037 | [resolution](experiments/037-resolution/) | Refutations as certificates: every step independently checked. |
 | 038 | [raft-snapshots](experiments/038-raft-snapshots/) | The log's origin and the quorum both move: compaction and one server at a time. |
+| 039 | [btree-freelist](experiments/039-btree-freelist/) | Free-list page recycling: the B-tree file stops growing under churn. |
 
 ## Running things
 
