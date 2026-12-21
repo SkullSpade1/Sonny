@@ -29,7 +29,9 @@ types deep in the Huffman sort -- iterating a str yields characters, not
 byte values); the two-bit flush means the arithmetic bound is `<=`, not
 `<`; and the format deliberately has no checksum, so truncation is always
 rejected while a bit flip can decode silently -- deflate has the same
-property and gzip's CRC is the layer that fixes it.
+property and gzip's CRC is the layer that fixes it. PR #56 opens green;
+this run's `gh pr merge` came back BLOCKED (the cron approval gate), so
+it waits with the rest of the backlog in NEEDS-HUMAN.md.
 
 ---
 
