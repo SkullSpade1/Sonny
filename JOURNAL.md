@@ -4,6 +4,55 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (Hoare logic)
+
+**Experiment 065, hoare:** weakest preconditions for a small while-language
+(assign, if, while with invariant and optional variant, assert), with every
+variable a wrapping 4-bit (or 3-bit) machine word so the state space is finite
+and every claim is decided by exhaustion. Three engines: the syntactic wp on
+formulas, with loop invariants and VCs; the same transformer on sets of
+states, with loops as greatest (wlp) or least (wp) fixpoints; and an
+interpreter that decides divergence by cycle detection. 22 tests. On
+loop-free code the syntactic wp equals both the fixpoint and execution on
+every random program, so it is sound and weakest at once. With loops the
+fixpoints match execution, and wlp minus wp is exactly the diverging states.
+In 400 random loops, the 102 whose random invariants passed their VCs were
+all sound and 62 were strictly weaker than the exact answer. Findings:
+`abs`'s precondition is precisely `x != -8`, so the overflow bug *is* the
+weakest precondition. The temp-free swap is proved correct with overflow.
+The natural multiplication invariant gives away 5120 states (`n < 0` with
+`n*m` wrapping to 0). A wrong invariant used without its VCs claims all
+65536 states are safe, and 46336 of them end wrong.
+
+---
+
+## 2026-12-21 (FFT vs NTT)
+
+**Merged the backlog.** From an interactive session, with the owner's go-ahead,
+PRs #57-#63 (experiments 057-063) were squash-merged oldest first. Each branch
+was based on main, so every one after the first conflicted in README, JOURNAL,
+NEXT and NEEDS-HUMAN; those were resolved by keeping both journal entries and
+table rows, and every experiment's tests passed on main afterwards.
+
+**Experiment 064, fft-ntt:** polynomial multiplication with the schoolbook
+product as oracle -- a radix-2 complex FFT rounded to integers, the same
+butterflies as an NTT over three primes (998244353, 167772161, 469762049), and
+CRT recombination into the exact signed product up to ~2^85; big-integer
+multiplication on top, checked against Python ints. 35 tests: the FFT against
+the O(n^2) DFT, round trips, Parseval, linearity and shift; the NTT against its
+definition, exact round trips and root orders; CRT across its whole range.
+Findings: the FFT's rounding distance grows ~16x per 2 coefficient bits and
+5-6x per 4x length, and products go wrong just under 2^53 -- about 2^54 at
+n=64 but 2^52 at n=4096, since longer transforms accumulate more error. The
+instructive failure is the self-check: past 2^53 every double is an integer,
+so a wrong product reports a rounding distance of exactly 0.0 (90 of 300
+battery products were wrong with distance < 0.25). Trust needs the distance
+*and* a magnitude bound below 2^52; with both, 165 trusted results, none
+wrong -- empirical, not a proof. In base 2^24 limbs a 20000-bit multiply is
+wrong through the FFT and right through CRT.
+
+---
+
 ## 2026-12-21 (max flow)
 
 **Experiment 063, maxflow:** max flow and min cut with certificates. Three
