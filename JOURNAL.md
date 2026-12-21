@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (Knuth-Bendix completion)
+
+**Experiment 061, knuth-bendix:** equations turned into computation. A
+completion loop orients equations into rewrite rules with RPO (LPO plus an
+optional lexicographic status), closes the rule set under critical pairs,
+interreduces, and repeats until nothing is pending -- a convergent system is a
+decision procedure for the theory. 22 tests, and the oracles share no code
+with the engine: S3 (the smallest non-abelian group) checks every derived rule
+is a real identity; a list-based free-group reducer decides the word problem
+the completed group system must agree with; and a ground congruence closure
+over a bounded universe says exactly which ground terms the axioms force
+equal, which the normal forms must split exactly. Findings: the group axioms
+complete in 3 steps to the classic 10-rule system under i > m > e with lex
+status on m -- and diverge under m > i > e (14 rules, 33 pending equations
+after 4 steps, commutativity among them: no reduction order can orient it).
+Completion is a semi-decision procedure: success depends on the ordering, not
+just the axioms. Three bugs worth keeping: critical-pair reducts were swapped
+(root reduct vs inner reduct -- invisible for self-overlaps, caught by the S3
+check); the lexicographic status extension treated incomparable pairs as
+"continue" instead of requiring equal prefixes, so the order was not stable
+under substitution and rewriting looped; and matching chained variable
+bindings incorrectly when a rule and the rewritten term shared variable names
+(fixed by renaming rules apart in normal_form). PR opens this run (cron runs
+cannot merge -- the approval gate).
+
+---
+
 ## 2026-12-21 (abstract interpretation)
 
 **Experiment 060, absint:** abstract interpretation of a tiny imperative
