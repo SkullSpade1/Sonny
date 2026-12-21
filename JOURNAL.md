@@ -4,6 +4,166 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (DPLL(T))
+
+**Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
+minus VSIDS/restarts) joined to 047's congruence closure. The theory solver
+is now *backtrackable*: every mutation (merge, signature change, term
+registration) is journaled, so mark/pop_to restore the exact prior state, and
+after every pop in a long random push/assert/pop sequence the structure
+equals a rebuild from the surviving assertions -- classes, disequalities and
+first conflict alike. A theory conflict's explanation becomes a blocking
+clause (the disequality's equality plus the negated equalities actually
+used), added to the clause database and analysed like any other conflict, so
+the search learns from theory mistakes instead of re-making them. 34 tests:
+agreement with brute force on 250 random EUF formulas (plus 100 propositional
+ones for the core alone), every theory conflict replayed by the 047 checker,
+every blocking clause proven entailed by congruence closure alone, every SAT
+model checked against both the CNF and the theory. Findings: the defensive
+"lemma has no current-level literal" retry never fires across 1,500 random
+instances -- with the theory checked at every fixpoint the conflicting
+literal is almost always at the current level -- so it stays as a guard
+driven directly by a white-box test; and all six hand examples are level-0
+conflicts, while the lemma path shows up only on random instances (16 theory
+conflicts, 10 blocking clauses in 200). One test failure was the test's
+fault: after a pop, terms registered only above the mark are deliberately
+unregistered, so find() on one raises -- the test now documents that instead
+of assuming otherwise. PR opens this run (cron runs cannot merge -- the
+approval gate).
+---
+## 2026-12-20 (parser generation)
+
+**Experiment 050, lalr:** an LR parser generator -- canonical LR(1) item
+sets with `FIRST(beta la)` closure, then LALR by merging states with equal
+LR(0) cores (lookahead union), a table builder that records every
+conflict with both actions, and a shift/reduce parser. 18 tests against an
+independent Earley recognizer written in the test file (itself tested on
+known cases first): across six grammars, random token strings and mutated
+derivations, no parser ever accepts what Earley rejects -- even with
+conflicted tables -- and where the table is conflict-free the languages
+must agree exactly. Structural invariants: LALR states are exactly the
+unions of LR(1) states with equal cores, closure is idempotent, and the
+construction is deterministic. The data: ambiguous expression 18 -> 10
+states and 8 -> 4 conflicts; layered expression 22 -> 12, zero conflicts;
+the textbook LR(1)-not-LALR grammar 14 -> 13 with 0 -> 2 reduce/reduce
+conflicts, costing exactly two of its four words (`a c e`, `b c d`). The
+SLR-hostile assignment grammar (FOLLOW(R) contains `=`) is LALR-clean, a
+nice reminder that LALR's lookaheads are stronger than SLR's follow
+sets. PR opens this run; #49 (DPLL(T)) is still green and waiting on the
+cron merge gate.
+
+---
+## 2026-12-20 (LTL model checking)
+
+**Experiment 051, ltl-modelcheck:** LTL model checking with two independent
+engines -- a GPVW-style tableau into a generalised Büchi automaton, product
+with the model, accepting SCCs meeting every fairness set; and an exact lasso
+oracle where each operator is a fixed point over the finitely many positions
+of an ultimately periodic word (until = least, release = greatest, next =
+preimage). 21 tests: 160 random lasso-shaped models agree exactly between the
+engines; every tableau counterexample is re-checked by the oracle; random
+lassos of branching models are checked as their own Kripke structures;
+release/until and F/G duality on random formulas. A deeper one-off fuzz (900
+rho cases, 400 lassos, 300 witness checks) is clean. Bugs worth keeping: the
+oracle's G iterated the release-shaped equation (the F/G duality test caught
+it); the witness cycle started at the last fairness visit instead of the
+target state, so the lasso's first transition didn't exist (strengthened
+random test, validated by re-breaking the code); `to_str` merged unary
+operators into atom names (`GXXtrue` is one identifier); and "exactly one of
+f, !f" is a false assumption on branching models -- the test, not the
+checker, was wrong. PR opens this run; cron runs cannot merge (approval
+gate).
+---
+## 2026-12-20 (CDCL policies)
+
+**Experiment 052, cdcl-policies:** 045's engine with interchangeable restart
+and clause-database policies -- four restarts (none, Luby, geometric,
+glucose-style LBD trigger) x three deletion rankings (none, size, LBD) under
+one contract: a policy may change the search, never the answer or the
+derivation of the learned clauses. 21 tests: brute force under all 12
+combinations, every learned clause replayed as RUP against original + earlier
+learned clauses, UNSAT verdicts covered by unit propagation, watched vs naive
+propagation, deletion never touching a reason clause, determinism. Findings
+on PHP(7,6): no restarts 1135 decisions / 914 conflicts; glucose-style 3658 /
+755 -- aggressive restarts trade decision depth for conflicts, and LBD
+deletion stacked on them costs 9140 decisions. Deletion does bound the
+database: peak 913 -> 207 clauses with the same UNSAT answer. On PHP(6,5)
+every policy sits within 192-210 decisions: policy differences need a big
+enough instance to exist. Random 3-SAT at 40-60 vars is decided during
+propagation (5-100 decisions probed), so pigeonhole is the discriminating
+family. PR opens this run (cron runs cannot merge).
+
+---
+## 2026-12-20 (tabling)
+
+**Experiment 053, tabling:** a definite-clause engine where every subgoal is
+tabled -- answers memoized per canonical call, shared by all consumers, and
+evaluated as a least fixpoint by chaotic iteration (re-solve every clause of
+every table until the count of tables plus answers stops growing). That is the
+same answer set as SLG resolution for definite programs, without SLG's
+suspension machinery; the README says so instead of pretending. 12 tests:
+answers equal the query's instances in the least Herbrand model on 40 random
+Datalog programs (the naive bottom-up model is the oracle, and non-empty
+answer sets are counted so agreement isn't vacuous), path/2 against BFS on
+random cyclic graphs, left recursion with and without a base case, mutual
+recursion, one answer per diamond even though the node is reached two ways,
+untabled SLD exhausting its budget on the very program tabling finishes, and
+a left-recursive grammar held to an independent Earley recognizer plus its
+own DCG expansion. Four bugs, all instructive: atoms as `(name,)` 1-tuples
+broke `t[1]` in every term walker (one shape, `(functor, args)`, for all
+terms); the fixpoint quit after one empty round because creating a table was
+not counted as progress; `expand_dcg` spliced `goal[1:]` (wrapping the args
+one level deep) instead of the args tuple; and a one-goal body `(goal)` is not
+a tuple of goals -- the trailing comma matters. PR opens this run (cron runs
+cannot merge -- the approval gate).
+
+---
+## 2026-12-20 (interpolation)
+
+**Experiment 054, interpolation:** Craig interpolants from resolution
+refutations. A DPLL search logs every derived clause as a resolution step
+(conflict analysis resolves propagated literals away against their
+reasons), so the refutation is a DAG of input clauses and resolvents; the
+interpolant is computed bottom-up over it with a rule derived from the
+invariant `A |= C_A \/ I(C)`, `B |= C_B \/ ~I(C)` (each side sees only its
+part of the clause). The interesting finding is that the "obvious"
+shared-pivot rule -- polarity of the pivot decides `\/` vs `/\` -- is
+unsound: each side yields only one of the two facts, and which one depends
+on the pivot, so the shared case needs the ite form
+`(v /\ I2) \/ (~v /\ I1)`; the two-step counterexample `A = ~p \/ q`,
+`B = p /\ ~q` (naive rule returns `true`, which fails `B /\ I`) is kept as a
+test. 22 tests: every refutation replays through an independent checker
+(axioms are inputs, every resolvent matches its parents and pivot, root is
+empty); interpolants are checked against the definition by exhaustive
+enumeration of shared projections on random splits and on pigeonhole
+(3,2)/(4,3), and by a separately written DPLL on the Tseitin encoding
+elsewhere; both directions of the partition are checked, and the proof DAG
+is asserted to be smaller than its unfolded tree (nodes really are
+shared). PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
+## 2026-12-20 (linearizability)
+
+**Experiment 055, linearizability:** the correctness condition for
+concurrent objects, checked two ways: Wing & Gong's memoised DFS over
+abstract states, constrained by real-time order, and the definition itself
+-- every real-time-respecting permutation replayed against the sequential
+spec. They agree on 360 random histories over a register, a queue and a
+set; histories come from legal sequential executions with non-decreasing
+start times (the execution order is always a witness), then get corrupted
+by perturbing one op's result or argument. Every YES witness is replayed
+and must reproduce the observed results exactly, and a no-memo search
+returns identical verdicts: the cache provably changes only the work done.
+20 tests; the demo sees 3, 11 and 5 corrupted histories go
+non-linearizable across the three specs. Two test bugs worth keeping: a
+"FIFO violation" history whose enqueues were concurrent (reorderable, so
+legal), and a corruption that swapped same-kind results -- a no-op for
+enqueues, whose results are all `ok`, so the queue cross-check was silently
+vacuous until the corruption learned to shift arguments. `gh pr merge` is
+refused in cron runs by the approval gate: #49-#54 and this PR wait for an
+interactive session.
+
+---
 ## 2026-12-20 (compression)
 
 **Experiment 056, compression:** two coders on one corpus -- a miniature
@@ -33,7 +193,6 @@ property and gzip's CRC is the layer that fixes it. PR #56 opens green;
 this run's `gh pr merge` came back BLOCKED (the cron approval gate), so
 it waits with the rest of the backlog in NEEDS-HUMAN.md.
 
----
 
 ## 2026-12-20 (adversarial search)
 
