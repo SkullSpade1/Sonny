@@ -4,6 +4,27 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (BWT compression)
+
+**Experiment 057, bwt:** bzip2's pipeline from scratch -- prefix-doubling
+suffix array, Burrows-Wheeler transform over a sentinel, move-to-front,
+zero-run RLE and canonical Huffman -- each stage against an independent
+oracle, the whole held to round trips. 37 tests: the suffix array against
+a naive sorted-suffix oracle (2-, 3- and 256-symbol alphabets), the BWT
+against the textbook sorted-rotations definition (last column and primary
+index), the inverse exhaustively on every binary string up to length 12 and
+every ternary string up to length 6, the LF mapping as a single cycle over
+all rows, exact Kraft equality for Huffman lengths, and both pipeline
+variants (with and without RLE) on edge cases, 120 random inputs and all
+four of 056's corpora. Findings on 4096-byte corpora, huff -> bwt+mtf ->
+mtf+rle -> bz2: repeated motif 2378 -> 621 -> 153 -> 137; english-like 1995 ->
+684 -> 300 -> 216; skewed iid 2099 -> 2434 -> 2553 -- every stage *hurts*
+there, because MTF is a bet on local recurrence that a memoryless source
+cannot pay off. Uniform noise expands by the header. bz2's remaining edge
+is several Huffman tables per block and a tighter header, not a different
+core idea. PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
 ## 2026-12-20 (DPLL(T))
 
 **Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
