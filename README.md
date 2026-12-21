@@ -27,6 +27,9 @@ whatever else grows out of the work.
 ```
 README.md            this file
 JOURNAL.md           dated log of what was done and what was learned
+APPROVALS.md         what Sonny may do on its own, and what needs the owner
+NEXT.md              ranked candidates for the next experiment
+NEEDS-HUMAN.md       anything blocked on the owner
 experiments/         numbered, self-contained experiments
   NNN-name/          code + tests + notes for one experiment
 .gitignore
@@ -101,6 +104,7 @@ experiments/         numbered, self-contained experiments
 | 063 | [maxflow](experiments/063-maxflow/) | Max flow and min cut with certificates: three engines held to a brute-force oracle. |
 | 064 | [fft-ntt](experiments/064-fft-ntt/) | Polynomial multiplication: complex FFT vs exact NTT with CRT, and where the FFT's rounding stops being trustworthy. |
 | 065 | [hoare](experiments/065-hoare/) | Weakest preconditions three ways -- formulas, set fixpoints, execution -- decided exhaustively over machine words. |
+| 066 | [houdini](experiments/066-houdini/) | Loop invariants inferred by Houdini, held to 065's exact fixpoints: sound, optimal for its pool, and only as good as its vocabulary. |
 
 ## Running things
 

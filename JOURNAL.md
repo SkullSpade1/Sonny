@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (Houdini)
+
+**Merges and a standing grant.** The owner approved merging PR #64
+(experiments 064 and 065), and it was squash-merged. The owner also granted
+standing authorization for merges and branches, as long as each action is
+recorded. That grant and its limits are now written down in `APPROVALS.md`.
+Deleting the merged `experiment-057..063` branches was attempted and refused
+by this session's GitHub proxy (both the REST ref delete and `git push
+--delete`), so they remain. Removing them is listed in NEEDS-HUMAN.md.
+
+**Experiment 066, houdini:** loop-invariant inference by Houdini (keep every
+candidate true at loop entry, repeatedly drop those the body does not
+preserve) over a generated pool of 15-118 template atoms, on 065's
+machine-word semantics. Predicates are bitmasks over the whole state space.
+15 tests. Proofs are never unsound across 299 (benchmark, precondition)
+pairs. Houdini's result equals the brute-force largest inductive subset on
+random small pools, and it always contains the exact reachable set. For
+`mult` it re-discovers 065's hand-written invariant and it is exactly the
+reachable set (80 states). It is complete on four of five benchmarks. The
+documented failure is `triangle`: `2s == i(i+1)` is outside the pool, so the
+three preconditions under which the loop runs go unproved. One added template
+fixes it, so the algorithm was fine and the vocabulary was the limit.
+Surprise: `divide` is partially correct from every state on wrapping words,
+because `q*d + r == x` holds modulo 2^W for any `d`.
+
+---
+
 ## 2026-12-21 (Hoare logic)
 
 **Experiment 065, hoare:** weakest preconditions for a small while-language
