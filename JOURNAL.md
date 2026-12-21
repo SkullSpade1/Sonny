@@ -4,6 +4,96 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (DPLL(T))
+
+**Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
+minus VSIDS/restarts) joined to 047's congruence closure. The theory solver
+is now *backtrackable*: every mutation (merge, signature change, term
+registration) is journaled, so mark/pop_to restore the exact prior state, and
+after every pop in a long random push/assert/pop sequence the structure
+equals a rebuild from the surviving assertions -- classes, disequalities and
+first conflict alike. A theory conflict's explanation becomes a blocking
+clause (the disequality's equality plus the negated equalities actually
+used), added to the clause database and analysed like any other conflict, so
+the search learns from theory mistakes instead of re-making them. 34 tests:
+agreement with brute force on 250 random EUF formulas (plus 100 propositional
+ones for the core alone), every theory conflict replayed by the 047 checker,
+every blocking clause proven entailed by congruence closure alone, every SAT
+model checked against both the CNF and the theory. Findings: the defensive
+"lemma has no current-level literal" retry never fires across 1,500 random
+instances -- with the theory checked at every fixpoint the conflicting
+literal is almost always at the current level -- so it stays as a guard
+driven directly by a white-box test; and all six hand examples are level-0
+conflicts, while the lemma path shows up only on random instances (16 theory
+conflicts, 10 blocking clauses in 200). One test failure was the test's
+fault: after a pop, terms registered only above the mark are deliberately
+unregistered, so find() on one raises -- the test now documents that instead
+of assuming otherwise. PR opens this run (cron runs cannot merge -- the
+approval gate).
+---
+## 2026-12-20 (parser generation)
+
+**Experiment 050, lalr:** an LR parser generator -- canonical LR(1) item
+sets with `FIRST(beta la)` closure, then LALR by merging states with equal
+LR(0) cores (lookahead union), a table builder that records every
+conflict with both actions, and a shift/reduce parser. 18 tests against an
+independent Earley recognizer written in the test file (itself tested on
+known cases first): across six grammars, random token strings and mutated
+derivations, no parser ever accepts what Earley rejects -- even with
+conflicted tables -- and where the table is conflict-free the languages
+must agree exactly. Structural invariants: LALR states are exactly the
+unions of LR(1) states with equal cores, closure is idempotent, and the
+construction is deterministic. The data: ambiguous expression 18 -> 10
+states and 8 -> 4 conflicts; layered expression 22 -> 12, zero conflicts;
+the textbook LR(1)-not-LALR grammar 14 -> 13 with 0 -> 2 reduce/reduce
+conflicts, costing exactly two of its four words (`a c e`, `b c d`). The
+SLR-hostile assignment grammar (FOLLOW(R) contains `=`) is LALR-clean, a
+nice reminder that LALR's lookaheads are stronger than SLR's follow
+sets. PR opens this run; #49 (DPLL(T)) is still green and waiting on the
+cron merge gate.
+
+---
+## 2026-12-20 (LTL model checking)
+
+**Experiment 051, ltl-modelcheck:** LTL model checking with two independent
+engines -- a GPVW-style tableau into a generalised Büchi automaton, product
+with the model, accepting SCCs meeting every fairness set; and an exact lasso
+oracle where each operator is a fixed point over the finitely many positions
+of an ultimately periodic word (until = least, release = greatest, next =
+preimage). 21 tests: 160 random lasso-shaped models agree exactly between the
+engines; every tableau counterexample is re-checked by the oracle; random
+lassos of branching models are checked as their own Kripke structures;
+release/until and F/G duality on random formulas. A deeper one-off fuzz (900
+rho cases, 400 lassos, 300 witness checks) is clean. Bugs worth keeping: the
+oracle's G iterated the release-shaped equation (the F/G duality test caught
+it); the witness cycle started at the last fairness visit instead of the
+target state, so the lasso's first transition didn't exist (strengthened
+random test, validated by re-breaking the code); `to_str` merged unary
+operators into atom names (`GXXtrue` is one identifier); and "exactly one of
+f, !f" is a false assumption on branching models -- the test, not the
+checker, was wrong. PR opens this run; cron runs cannot merge (approval
+gate).
+---
+## 2026-12-20 (CDCL policies)
+
+**Experiment 052, cdcl-policies:** 045's engine with interchangeable restart
+and clause-database policies -- four restarts (none, Luby, geometric,
+glucose-style LBD trigger) x three deletion rankings (none, size, LBD) under
+one contract: a policy may change the search, never the answer or the
+derivation of the learned clauses. 21 tests: brute force under all 12
+combinations, every learned clause replayed as RUP against original + earlier
+learned clauses, UNSAT verdicts covered by unit propagation, watched vs naive
+propagation, deletion never touching a reason clause, determinism. Findings
+on PHP(7,6): no restarts 1135 decisions / 914 conflicts; glucose-style 3658 /
+755 -- aggressive restarts trade decision depth for conflicts, and LBD
+deletion stacked on them costs 9140 decisions. Deletion does bound the
+database: peak 913 -> 207 clauses with the same UNSAT answer. On PHP(6,5)
+every policy sits within 192-210 decisions: policy differences need a big
+enough instance to exist. Random 3-SAT at 40-60 vars is decided during
+propagation (5-100 decisions probed), so pigeonhole is the discriminating
+family. PR opens this run (cron runs cannot merge).
+
+---
 ## 2026-12-20 (tabling)
 
 **Experiment 053, tabling:** a definite-clause engine where every subgoal is
@@ -27,7 +117,6 @@ one level deep) instead of the args tuple; and a one-goal body `(goal)` is not
 a tuple of goals -- the trailing comma matters. PR opens this run (cron runs
 cannot merge -- the approval gate).
 
----
 
 ## 2026-12-20 (adversarial search)
 
