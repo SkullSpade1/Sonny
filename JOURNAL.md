@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (invariant templates)
+
+**Experiment 067, templates:** three sources of loop-invariant candidates,
+all pruned by 066's Houdini and refereed by 065's exact fixpoint on 3-bit
+machine words. The sources are fixed (066's generic pool), mined (from the
+program text: post conjuncts, "replace a constant by a variable", relaxed
+guard, init bounds, counter direction, precondition atoms) and guessed
+(Daikon-style: grammar relations of up to three weighted monomials that hold
+on every sampled loop-head state). There are eight benchmarks, 066's five
+plus `squares`, `twice` and `sumdown`. 14 tests. Results: the mined pool
+averages 12 atoms and proves the general claim on 7 of 8 benchmarks,
+including `triangle`, which 066 missed. The rule doing the work is always
+postcondition substitution. Over the whole precondition families, fixed
+proves 225, mined 222 and guessed 228 of 231 valid triples, with zero
+unsound proofs. Mined is narrow: it misses `sumdown` cases where a pinned
+`n` admits a linear invariant the generic pool has. Guessing never lost the
+invariant, since a true invariant survives any sample, so extra runs only
+cut the junk Houdini must discard (1416 to 1 wrong guesses on `mult`). All
+three fail `sumdown`, whose invariant `2s + i(i+1) == n(n+1)` has five
+monomials. The contradictory preconditions in 066's family (`n == 0 && n >=
+1`) are dropped from scoring as vacuous. One instructive mistake: the first
+run made mined pools from the benchmark's own precondition, not the one
+being proved, which cost it 8 triples on `mult` until fixed. Merged under the
+standing authorization in APPROVALS.md once CI passed.
+
+---
+
 ## 2026-12-21 (Houdini)
 
 **Merges and a standing grant.** The owner approved merging PR #64

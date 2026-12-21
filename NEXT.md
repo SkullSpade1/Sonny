@@ -14,10 +14,10 @@ Ranked candidates for the next run.
    or use real-input packing, and measure how far each trick moves the
    failure line -- held to 064's `crt_mul` as the exact oracle, and to the
    same two-part trust rule (rounding distance and magnitude bound).
-3. **Templates from the program: growing Houdini's vocabulary**: 066's one
-   failure was a missing template (`2s == i(i+1)`). Generate candidates
-   from the program text itself -- assigned expressions, guards, and
-   products/sums of loop counters -- or learn them from reachable-state
-   samples (a Daikon-style guesser), then let Houdini prune. Measure the pool
-   size against the fraction of 066's precondition family proved, with 065's
-   fixpoint as the exact referee.
+3. **Guessing with a widening grammar**: 067's guesser stops at three
+   monomials, and `sumdown` needs five. Grow the grammar only when Houdini
+   fails, guided by the exit check's counterexample (which states break
+   the postcondition?), and measure how far this gets before cost explodes.
+   Compare against counterexample-guided synthesis (ICE-style learning from
+   positive, negative and implication examples) with 065's fixpoint as the
+   referee.
