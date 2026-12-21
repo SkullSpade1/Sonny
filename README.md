@@ -92,6 +92,7 @@ experiments/         numbered, self-contained experiments
 | 054 | [interpolation](experiments/054-interpolation/) | Craig interpolants from resolution refutations, checked against the definition. |
 | 055 | [linearizability](experiments/055-linearizability/) | Concurrent objects: Wing & Gong search vs brute-force replay, one verdict. |
 | 056 | [compression](experiments/056-compression/) | LZ77 + canonical Huffman vs adaptive arithmetic coding: round trips, window invariants, and exact code-length bounds. |
+| 062 | [regalloc](experiments/062-regalloc/) | Register allocation: Chaitin-Briggs colouring vs linear scan, judged by execution equivalence on a K-register machine. |
 
 ## Running things
 

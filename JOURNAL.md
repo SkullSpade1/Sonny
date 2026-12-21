@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (register allocation)
+
+**Experiment 062, regalloc:** virtual registers to K physical ones on a tiny
+3-address IR, by two allocators -- Chaitin-Briggs graph colouring
+(simplify/coalesce/freeze/select) and linear scan over live intervals -- with
+spill rewriting and re-allocation until nothing spills. Judged by execution,
+not by the allocator's own claims: the allocated program runs on a machine
+with exactly K registers plus a spill stack and must print what the
+unbounded reference interpreter prints. 18 tests: liveness against an
+independent per-temp reachability oracle on hand examples and random acyclic
+and cyclic CFGs; every allocation audited against the interference graph
+(and the audit itself tested by breaking a good allocation); equivalence for
+both engines at several K on random straight-line and branch/loop programs;
+forced spilling; honest failure. Findings: colouring survives K=2 by
+spilling definitions to memory while linear scan cannot converge there --
+"live" does not mean "occupying a register" once spilling exists -- and the
+peak-pressure formula is a heuristic, not a lower bound (the test claiming
+otherwise was wrong, not the allocator). The random generator was the real
+bug: it let an instruction read the register it was defining; the machine
+interpreter caught it as "read of undefined register". Quality at peak
+pressure over 30 random programs: colouring 2 spill events, linear scan 40.
+PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
+
 ## 2026-12-20 (DPLL(T))
 
 **Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine

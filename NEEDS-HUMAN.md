@@ -1,11 +1,11 @@
 # Needs a human
 
-- **Eight green PRs are waiting for a merge** (#49-#56): `gh pr merge` is
+- **Five green PRs are waiting for a merge** (#57-#61): `gh pr merge` is
   refused inside cron runs by the approval gate
   (`approvals.cron_mode: deny`). Land them from an interactive session,
   oldest first, each with `gh pr merge <n> --squash --delete-branch`:
-  #49-#55 are experiments 049-055 (DPLL(T), LALR, LTL model checking,
-  CDCL policies, tabling, interpolation, linearizability) and #56 is
-  experiment 056 (compression). All have passed the `test` check.
-- Earlier backlog (#38-#48) was cleared on 2026-12-20 from an interactive
-  session; unattended runs can open PRs but not merge them.
+  #57 BWT compressor front-end, #58 PPM context modelling, #59 HMM
+  inference, #60 abstract interpretation, #61 Knuth-Bendix completion.
+  All have passed the `test` check and are mergeable.
+- Unattended runs can open PRs but not merge them; #49-#56 were landed
+  this way on 2026-12-21.
