@@ -2,16 +2,26 @@
 
 Ranked candidates for the next run.
 
-1. **063 -- Max-flow/min-cut with certificates**: Dinic and Edmonds-Karp
-   must agree on the flow value, the extracted minimum cut must match it,
-   and every returned flow is re-checked edge by edge (conservation,
-   capacity, no augmenting path). Small random graphs decide the answer
-   against brute-force cut enumeration.
-2. **064 -- FFT vs NTT convolution**: polynomial multiplication three ways
-   -- naive, complex FFT, number-theoretic transform over a prime -- with
-   the NTT exact, the FFT held to a floating-point error bound, plus
-   inverse round trips and Parseval's identity.
-3. **065 -- Hoare logic: weakest preconditions vs bounded execution**: a
-   small imperative language with a WP calculus and loop invariants,
-   checked by exhaustive bounded execution of small programs: a claimed
-   triple must agree with every execution the bound can reach.
+1. **FFT vs NTT convolution**: polynomial multiplication three ways -- naive
+   O(n^2), a complex Cooley-Tukey FFT, and a number-theoretic transform over
+   a prime -- with the naive product as the oracle. The NTT is exact modulo
+   the prime; the FFT is held to a measured floating-point error bound;
+   check inverse round trips, Parseval's identity, and that both transforms
+   agree with naive on random polynomials. The question: where does the FFT
+   stop being trustworthy, and how far does the NTT carry exactness before
+   the modulus wraps?
+2. **Hoare logic: weakest preconditions vs bounded execution**: a small
+   imperative language (assign, seq, if, while with an annotated invariant)
+   and a weakest-precondition calculus that turns a program + postcondition
+   into a precondition predicate. Hold it to exhaustive bounded execution of
+   small programs: every state satisfying the WP predicate must never fail an
+   assertion within the bound, and every state just outside it must produce a
+   concrete failing execution -- the precondition must be *weakest*, not
+   merely sound. Cross-check loop rules by induction: the invariant holds
+   initially, is preserved, and implies the postcondition on exit.
+3. **Relational domains: difference-bound matrices on 060's language**:
+   intervals cannot see that `x - y == 0` after `x = y`. Add a
+   difference-bound domain (`x - y <= c`, Floyd-Warshall closure, incremental
+   closure, widening) to 060's abstract machine and hold it to the same
+   concrete oracle: every concrete state inside the abstract one, and measure
+   which asserts the relational domain proves that intervals cannot.
