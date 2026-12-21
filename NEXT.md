@@ -14,9 +14,10 @@ Ranked candidates for the next run.
    or use real-input packing, and measure how far each trick moves the
    failure line -- held to 064's `crt_mul` as the exact oracle, and to the
    same two-part trust rule (rounding distance and magnitude bound).
-3. **Invariant inference on 065's machine words**: 065 found that a correct
-   hand-written invariant can still give thousands of states away. Infer loop
-   invariants automatically -- Houdini-style pruning of a candidate pool of
-   linear (in)equalities, then interpolation-flavoured strengthening -- and
-   measure each inferred invariant's precondition against 065's exact
-   greatest fixpoint: how close does inference get to weakest?
+3. **Templates from the program: growing Houdini's vocabulary**: 066's one
+   failure was a missing template (`2s == i(i+1)`). Generate candidates
+   from the program text itself -- assigned expressions, guards, and
+   products/sums of loop counters -- or learn them from reachable-state
+   samples (a Daikon-style guesser), then let Houdini prune. Measure the pool
+   size against the fraction of 066's precondition family proved, with 065's
+   fixpoint as the exact referee.

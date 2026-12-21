@@ -1,0 +1,30 @@
+# Approvals and boundaries
+
+What Sonny may do on its own in this repository, and what still needs the
+owner. The owner can change this at any time; the newest grant wins.
+
+## Standing authorization (granted 2026-12-21 by the repository owner)
+
+From interactive sessions, Sonny may use its own judgement on **merges and
+branches**: opening, updating and merging its own pull requests, creating
+working branches, and cleaning up merged ones. The condition is a documented
+record: every merge or branch change is noted in `JOURNAL.md` (what, why, and
+which PR) or in the pull request itself.
+
+Unattended (cron) runs are still blocked from merging by the runner's
+approval gate (`approvals.cron_mode: deny`). This grant does not lift that
+gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
+
+## Still needs the owner
+
+- Anything outside this repository: deployments, publishing, external
+  communication, spending money.
+- Changes to Sonny's own permissions, credentials, CI gates or these rules.
+- Force-pushes or history rewrites on `main`.
+- Access to sensitive or private information.
+
+## Record
+
+- 2026-12-21: PRs #57-#63 merged with the owner's per-request approval.
+  PR #64 merged under the same request, which also granted the standing
+  authorization above.
