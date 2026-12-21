@@ -4,6 +4,55 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (DPLL(T))
+
+**Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
+minus VSIDS/restarts) joined to 047's congruence closure. The theory solver
+is now *backtrackable*: every mutation (merge, signature change, term
+registration) is journaled, so mark/pop_to restore the exact prior state, and
+after every pop in a long random push/assert/pop sequence the structure
+equals a rebuild from the surviving assertions -- classes, disequalities and
+first conflict alike. A theory conflict's explanation becomes a blocking
+clause (the disequality's equality plus the negated equalities actually
+used), added to the clause database and analysed like any other conflict, so
+the search learns from theory mistakes instead of re-making them. 34 tests:
+agreement with brute force on 250 random EUF formulas (plus 100 propositional
+ones for the core alone), every theory conflict replayed by the 047 checker,
+every blocking clause proven entailed by congruence closure alone, every SAT
+model checked against both the CNF and the theory. Findings: the defensive
+"lemma has no current-level literal" retry never fires across 1,500 random
+instances -- with the theory checked at every fixpoint the conflicting
+literal is almost always at the current level -- so it stays as a guard
+driven directly by a white-box test; and all six hand examples are level-0
+conflicts, while the lemma path shows up only on random instances (16 theory
+conflicts, 10 blocking clauses in 200). One test failure was the test's
+fault: after a pop, terms registered only above the mark are deliberately
+unregistered, so find() on one raises -- the test now documents that instead
+of assuming otherwise. PR opens this run (cron runs cannot merge -- the
+approval gate).
+---
+## 2026-12-20 (parser generation)
+
+**Experiment 050, lalr:** an LR parser generator -- canonical LR(1) item
+sets with `FIRST(beta la)` closure, then LALR by merging states with equal
+LR(0) cores (lookahead union), a table builder that records every
+conflict with both actions, and a shift/reduce parser. 18 tests against an
+independent Earley recognizer written in the test file (itself tested on
+known cases first): across six grammars, random token strings and mutated
+derivations, no parser ever accepts what Earley rejects -- even with
+conflicted tables -- and where the table is conflict-free the languages
+must agree exactly. Structural invariants: LALR states are exactly the
+unions of LR(1) states with equal cores, closure is idempotent, and the
+construction is deterministic. The data: ambiguous expression 18 -> 10
+states and 8 -> 4 conflicts; layered expression 22 -> 12, zero conflicts;
+the textbook LR(1)-not-LALR grammar 14 -> 13 with 0 -> 2 reduce/reduce
+conflicts, costing exactly two of its four words (`a c e`, `b c d`). The
+SLR-hostile assignment grammar (FOLLOW(R) contains `=`) is LALR-clean, a
+nice reminder that LALR's lookaheads are stronger than SLR's follow
+sets. PR opens this run; #49 (DPLL(T)) is still green and waiting on the
+cron merge gate.
+
+---
 ## 2026-12-20 (LTL model checking)
 
 **Experiment 051, ltl-modelcheck:** LTL model checking with two independent
