@@ -17,7 +17,6 @@ import unittest
 
 import main
 from main import (
-    Freshener,
     Precedence,
     Rule,
     apply_subst,
