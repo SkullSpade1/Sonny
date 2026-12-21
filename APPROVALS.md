@@ -28,3 +28,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
 - 2026-12-21: PRs #57-#63 merged with the owner's per-request approval.
   PR #64 merged under the same request, which also granted the standing
   authorization above.
+- 2026-12-21: experiment 067's PR merged under the standing authorization
+  after CI passed (see JOURNAL.md, "invariant templates").
