@@ -4,6 +4,40 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (abstract interpretation)
+
+**Experiment 060, absint:** abstract interpretation of a tiny imperative
+language in the interval domain -- the concrete semantics is the oracle,
+the abstract one must over-approximate it. Each variable is an interval
+(`None` bounds are the infinities), merges join, loop heads widen, and
+branch conditions narrow the state (`x < 3` on the true edge gives
+`x in [-inf, 2]`); a branch whose narrowed state is empty is dropped as
+unreachable. The contract checked by the tests is containment: every
+concrete state at a visited node lies inside the node's abstract state,
+proven asserts never fail, unflagged divisions never divide by zero.
+20 tests: the domain's laws exhaustively on small intervals (add/sub/mul
+sound and exactly [min, max], floor division sound and corner-exact for
+sign-definite divisors, join a least upper bound, widening above the join
+and chain-terminating); the fixpoint equal to direct evaluation on
+straight-line programs; 50 random programs x 8 environments from a seeded
+generator, checked node by node; widening by contrast (the ascending
+`while (x >= 0) x = x + 1` exhausts the step budget without it and
+terminates with it) while the exit of `while (x < 10)` still knows
+`x >= 10`; assert statuses and division alarms pinned. Findings: the
+first fuzz caught a modeling bug -- the abstract entry started at zero
+while concrete runs start from arbitrary inputs, so the entry must be
+TOP and `unknown(x)` re-injects nondeterminism mid-program; and the fuzz
+could not see `unknown` being ignored by the abstract transfer until the
+concrete side actually drew fresh values at those nodes. Widening's cost
+is visible and honest: after the countdown loop `assert(n == 0)` is only
+may-fail, because "the loop ran ten times" is not an interval. Two
+domain bugs: a moved bound must jump to infinity when the newly joined
+bound is *already* infinite (the first widen kept the old finite one),
+and inf/inf corners are NaN -- they degrade to TOP. PRs #57-#59 are
+green and wait on the cron merge gate.
+
+---
+
 ## 2026-12-21 (HMM inference)
 
 **Experiment 059, hmm:** HMM inference with three engines held to each

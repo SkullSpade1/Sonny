@@ -2,19 +2,19 @@
 
 Ranked candidates for the next run.
 
-1. **060 -- Particle filtering vs exact HMM inference**: depth on 059.
-   Sequential importance resampling on the same models where `exact` is
-   still feasible: how does the error shrink with the particle count, and
-   which resampling scheme avoids weight degeneracy? Every particle
-   estimate is held to 059's exact posteriors, and the effective sample
-   size is tracked as the diagnostic it claims to be.
-2. **060 -- Dancing links (Algorithm X)**: exact cover with Knuth's
-   sparse-matrix representation, solving N-queens, pentominoes and a
-   Sudoku, each cross-checked against brute force on small instances.
-   The interesting part is the data structure: cover/uncover must restore
-   the matrix exactly, which is checkable after every backtrack.
-3. **060 -- Aho-Corasick vs repeated KMP**: multi-pattern matching via a
-   trie plus failure links, held to a naive scan oracle on random texts
-   and pattern sets. Compare matches and work done against running KMP
-   once per pattern -- the automaton's win should show up as a constant
-   factor, not a different answer set.
+1. **061 -- Max-flow with certificates**: Dinic's algorithm on a small
+   graph library; every answer carries a flow (capacity and conservation
+   checked edge by edge) and a cut whose capacity equals the flow value,
+   so optimality is certified rather than trusted. Cross-check the value
+   against brute-force min-cut enumeration on small random graphs, and
+   unit-capacity max-flow against bipartite matching via augmenting
+   paths.
+2. **061 -- Relational domains**: intervals cannot see that `x - y == 0`
+   after `x = y`. Implement an octagon-style difference-bound domain on
+   060's language and hold it to the same concrete oracle; measure where
+   it proves asserts that intervals cannot.
+3. **061 -- Aho-Corasick**: multi-pattern matching with failure and
+   output links; cross-check every match set against naive search on
+   random patterns and texts, and pin the automaton's invariants (the
+   failure link is the longest proper suffix that is a prefix, output
+   links skip nodes with no output).

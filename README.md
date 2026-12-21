@@ -95,6 +95,7 @@ experiments/         numbered, self-contained experiments
 | 057 | [bwt](experiments/057-bwt/) | BWT front-end: suffix array, move-to-front, zero-run RLE, canonical Huffman -- each stage against an oracle, measured against bz2. |
 | 058 | [ppm](experiments/058-ppm/) | Context modelling: PPM escape/backoff with exclusion vs order-0, held to exact probabilities. |
 | 059 | [hmm](experiments/059-hmm/) | HMM inference: Viterbi, scaled forward-backward, Baum-Welch -- each held to an exact rational enumeration oracle. |
+| 060 | [absint](experiments/060-absint/) | Abstract interpretation: interval fixpoints with widening, held to concrete runs. |
 
 ## Running things
 
