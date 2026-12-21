@@ -84,6 +84,7 @@ experiments/         numbered, self-contained experiments
 | 046 | [transparency-log](experiments/046-transparency-log/) | Append-only Merkle log: inclusion and consistency proofs, monitored against split views. |
 | 047 | [congruence-closure](experiments/047-congruence-closure/) | Congruence closure (EUF): signature maps, proof-forest reasons, explanations replayed by an independent checker. |
 | 048 | [alphabeta](experiments/048-alphabeta/) | Minimax vs alpha-beta: same answer, fewer nodes; ordering cuts more. |
+| 055 | [linearizability](experiments/055-linearizability/) | Concurrent objects: Wing & Gong search vs brute-force replay, one verdict. |
 
 ## Running things
 

@@ -1,13 +1,17 @@
 # Needs a human
 
-- **PR #47** (experiment 047, congruence closure) is green and waiting:
-  `gh pr merge` is refused inside cron runs by the approval gate.  Land it
-  from an interactive session with:
+- **The merge gate**: `gh pr merge` is refused inside cron runs by the
+  approval gate, so unattended runs can open PRs but not merge them. Green,
+  open PRs waiting for an interactive session: #49, #50, #51, #52, #53, #54
+  (experiments 049-054), plus this run's experiment-055 PR. Land them
+  oldest-first:
 
   ```sh
-  gh pr merge 47 --squash --delete-branch
+  gh pr merge <n> --squash --delete-branch
   ```
 
-- Earlier backlog (#27-#35, later #38-#46) was cleared on 2026-12-19/20
-  from an interactive session; `gh pr merge` is refused inside cron runs by
-  the approval gate, so unattended runs can open PRs but not merge them.
+  Each is MERGEABLE/CLEAN with a passing `test` check, so they can go in
+  without touching the branches.
+
+- Earlier backlogs (#27-#35, later #38-#48) were cleared on 2026-12-19/20
+  from interactive sessions.

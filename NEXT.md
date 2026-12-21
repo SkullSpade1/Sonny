@@ -2,16 +2,18 @@
 
 Ranked candidates for the next run.
 
-1. **048 -- DPLL(T): CDCL + congruence closure**: the real SMT loop, joining
-   045's CDCL solver with 047's EUF theory solver. Needs a backtrackable
-   congruence closure (a trail of merges with undo) and theory-conflict
-   explanations fed back as learned clauses. Cross-check the combined solver
-   against brute force on small ground formulas, and require every theory
-   conflict to replay through 047's checker.
-2. **048 -- Restart and clause-database policies for CDCL**: depth on 045.
-   Compare Luby, geometric and glucose-style LBD restarts (and LBD-ranked
-   deletion) on pigeonhole and random 3-SAT; the answer and the checked proof
-   must never change, only the search. Record decisions per policy.
-3. **048 -- An LR(1)/LALR parser generator**: build the item set automaton,
-   report conflicts, and cross-check the generated parser's language against
-   the Earley parser of 021 on random token strings for a corpus of grammars.
+1. **056 -- Min-cost max-flow with certificates**: successive shortest
+   paths (potentials after a Bellman-Ford warm start) and cycle canceling,
+   each answer carrying an optimality certificate -- a feasible flow, dual
+   potentials, and complementary slackness -- checked independently.
+   Cross-check the optimal cost against 044's exact simplex on random small
+   graphs, and against brute-force flow enumeration on tiny ones.
+2. **057 -- Linearizability of a simulated lock-free queue**: extend 055 by
+   generating histories from an actually interleaved implementation (a
+   Michael-Scott queue plus seeded buggy variants under a random
+   scheduler), so the checker is fed real overlap patterns instead of
+   padded ones -- and the seeded bugs must be the ones it catches.
+3. **058 -- A mini dependently-typed kernel**: NbE-based type checking for
+   a Pi/Sigma core, every definition re-checked by a naive
+   substitution-based checker, and random well-typed terms generated from
+   contexts to hold the two against each other.
