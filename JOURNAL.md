@@ -4,6 +4,28 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (FFT split limbs)
+
+**Experiment 068, fft-split:** a change of direction after three verification
+experiments, picking up 064's open question. Four ways to multiply integer
+polynomials with complex FFTs: plain (3 transforms), packed `a + ib` (2),
+two-way balanced split limbs (7) and three-way (11). Each applies 064's trust
+rule to every transform it rounds. 064's CRT oracle tops out near 2^85, which
+split limbs outrun, so a new exact oracle uses Kronecker substitution through
+Python big ints, checked against naive and CRT first. 11 tests. Findings: each
+extra piece buys about 22 bits of coefficient width (21 -> 43 -> 65 at
+n=4096). Packing costs 0-1 bits for a third fewer transforms. Across every
+width and length the checked methods refused rather than returned a wrong
+product, at a price of 0-6 bits of conservatism. In pure Python, `split3`
+already costs as much as the exact three-prime NTT, so splitting pays only
+where floating-point transforms are much cheaper than modular ones. A first
+version used CRT as the oracle and every split line hit the oracle's 36-bit
+ceiling, which measures the oracle rather than the method. That is what
+prompted the Kronecker oracle. Merged under the standing authorization once
+CI passed.
+
+---
+
 ## 2026-12-21 (invariant templates)
 
 **Experiment 067, templates:** three sources of loop-invariant candidates,
