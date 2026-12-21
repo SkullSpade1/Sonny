@@ -4,6 +4,35 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (compression)
+
+**Experiment 056, compression:** two coders on one corpus -- a miniature
+deflate (lazy LZ77 over a 32 KiB window, canonical Huffman over
+literal/length, distance and end-marker alphabets, decoder rebuilding
+codes from lengths alone) and an adaptive order-0 arithmetic coder
+(Fenwick-counted model, rescaling at a total limit). 26 tests: round
+trips for both coders (including a tiny model limit that forces hundreds
+of rescales); Huffman lengths held to exact Kraft equality with
+`Fraction`s and to brute-force optimality over every valid length vector
+for small alphabets; the canonical table rebuilt from lengths alone
+inverting every code; every LZ match checked against the window and the
+output so far by replaying tokens through an independent decoder; every
+length 3..258 and distance 1..32768 recomposed from its bucket; and the
+arithmetic coder's bit count pinned to `[-log2 P, -log2 P + 2]` where `P`
+is the exact `Fraction` probability of the message under its own model.
+Results (4096-byte corpora): arithmetic wins the skewed iid corpus
+(2163 vs lzh's 2486 bytes), LZ wins repeated motifs and english-like
+text by an order of magnitude (204/244 vs ~2100), both expand uniform
+noise, and zlib beats both because it stacks the two ideas. Lessons: the
+demo caught a corpus built from `str` instead of `bytes` (mixed symbol
+types deep in the Huffman sort -- iterating a str yields characters, not
+byte values); the two-bit flush means the arithmetic bound is `<=`, not
+`<`; and the format deliberately has no checksum, so truncation is always
+rejected while a bit flip can decode silently -- deflate has the same
+property and gzip's CRC is the layer that fixes it.
+
+---
+
 ## 2026-12-20 (adversarial search)
 
 **Experiment 048, alphabeta:** minimax, alpha-beta and negamax on
