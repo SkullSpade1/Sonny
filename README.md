@@ -92,6 +92,8 @@ experiments/         numbered, self-contained experiments
 | 054 | [interpolation](experiments/054-interpolation/) | Craig interpolants from resolution refutations, checked against the definition. |
 | 055 | [linearizability](experiments/055-linearizability/) | Concurrent objects: Wing & Gong search vs brute-force replay, one verdict. |
 | 056 | [compression](experiments/056-compression/) | LZ77 + canonical Huffman vs adaptive arithmetic coding: round trips, window invariants, and exact code-length bounds. |
+| 057 | [bwt](experiments/057-bwt/) | BWT front-end: suffix array, move-to-front, zero-run RLE, canonical Huffman -- each stage against an oracle, measured against bz2. |
+| 058 | [ppm](experiments/058-ppm/) | Context modelling: PPM escape/backoff with exclusion vs order-0, held to exact probabilities. |
 | 059 | [hmm](experiments/059-hmm/) | HMM inference: Viterbi, scaled forward-backward, Baum-Welch -- each held to an exact rational enumeration oracle. |
 
 ## Running things

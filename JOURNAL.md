@@ -30,6 +30,53 @@ BLOCKED again this run (approval gate), recorded in NEEDS-HUMAN.md.
 
 ---
 
+## 2026-12-21 (PPM context modelling)
+
+**Experiment 058, ppm:** one arithmetic coder, two models -- adaptive
+order-0 counts against PPM (escape method C, full update, exclusion,
+order -1 uniform over what is left). On 4096-symbol corpora: English-like
+text 2264 -> 570 bytes (ord0 -> ppm2), a Markov-2 source 946 -> 14,
+repeated motif 2414 -> 103, uniform noise 4145 -> 4621 (expansion is the
+honest answer when there is nothing to learn). zlib still wins the
+repeated motif (79): literal repetition is the match finder's home turf.
+PPM-3 is worse than PPM-2 on English text -- sparse contexts pay more
+escape than they earn. 30 tests, exact Fractions rather than floats: the
+model's probability function is held to an independent naive
+implementation that rescans the history, the emitted bit string to the
+exact interval of a Fraction reference encoder, and the bit count to
+P * 2^L <= 4 (the two-bit termination slack). Two instructive failures:
+the first version had no exclusion, and the sum-to-one test caught that
+its per-level distributions leak mass (a symbol already coded above never
+receives the escaped mass -- 3/4 of it on a 2-symbol alphabet); and the
+"code is never shorter than its information content" assertion was
+simply false -- the code can run up to two bits past the ideal, so the
+test now asserts only the provable side. One documented corner: when
+every symbol has been seen above, the last escape mass is dead; the test
+asserts the exact identity sum(p) + escape_mass == 1 there. PR opens this
+run (cron runs cannot merge -- the approval gate).
+---
+
+## 2026-12-20 (BWT compression)
+
+**Experiment 057, bwt:** bzip2's pipeline from scratch -- prefix-doubling
+suffix array, Burrows-Wheeler transform over a sentinel, move-to-front,
+zero-run RLE and canonical Huffman -- each stage against an independent
+oracle, the whole held to round trips. 37 tests: the suffix array against
+a naive sorted-suffix oracle (2-, 3- and 256-symbol alphabets), the BWT
+against the textbook sorted-rotations definition (last column and primary
+index), the inverse exhaustively on every binary string up to length 12 and
+every ternary string up to length 6, the LF mapping as a single cycle over
+all rows, exact Kraft equality for Huffman lengths, and both pipeline
+variants (with and without RLE) on edge cases, 120 random inputs and all
+four of 056's corpora. Findings on 4096-byte corpora, huff -> bwt+mtf ->
+mtf+rle -> bz2: repeated motif 2378 -> 621 -> 153 -> 137; english-like 1995 ->
+684 -> 300 -> 216; skewed iid 2099 -> 2434 -> 2553 -- every stage *hurts*
+there, because MTF is a bet on local recurrence that a memoryless source
+cannot pay off. Uniform noise expands by the header. bz2's remaining edge
+is several Huffman tables per block and a tighter header, not a different
+core idea. PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
 ## 2026-12-20 (DPLL(T))
 
 **Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
