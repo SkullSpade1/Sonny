@@ -91,6 +91,7 @@ experiments/         numbered, self-contained experiments
 | 053 | [tabling](experiments/053-tabling/) | Memoized resolution: a looping Prolog search becomes a terminating fixpoint. |
 | 054 | [interpolation](experiments/054-interpolation/) | Craig interpolants from resolution refutations, checked against the definition. |
 | 055 | [linearizability](experiments/055-linearizability/) | Concurrent objects: Wing & Gong search vs brute-force replay, one verdict. |
+| 056 | [compression](experiments/056-compression/) | LZ77 + canonical Huffman vs adaptive arithmetic coding: round trips, window invariants, and exact code-length bounds. |
 
 ## Running things
 
