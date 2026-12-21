@@ -141,6 +141,28 @@ elsewhere; both directions of the partition are checked, and the proof DAG
 is asserted to be smaller than its unfolded tree (nodes really are
 shared). PR opens this run (cron runs cannot merge -- the approval gate).
 
+---
+## 2026-12-20 (linearizability)
+
+**Experiment 055, linearizability:** the correctness condition for
+concurrent objects, checked two ways: Wing & Gong's memoised DFS over
+abstract states, constrained by real-time order, and the definition itself
+-- every real-time-respecting permutation replayed against the sequential
+spec. They agree on 360 random histories over a register, a queue and a
+set; histories come from legal sequential executions with non-decreasing
+start times (the execution order is always a witness), then get corrupted
+by perturbing one op's result or argument. Every YES witness is replayed
+and must reproduce the observed results exactly, and a no-memo search
+returns identical verdicts: the cache provably changes only the work done.
+20 tests; the demo sees 3, 11 and 5 corrupted histories go
+non-linearizable across the three specs. Two test bugs worth keeping: a
+"FIFO violation" history whose enqueues were concurrent (reorderable, so
+legal), and a corruption that swapped same-kind results -- a no-op for
+enqueues, whose results are all `ok`, so the queue cross-check was silently
+vacuous until the corruption learned to shift arguments. `gh pr merge` is
+refused in cron runs by the approval gate: #49-#54 and this PR wait for an
+interactive session.
+
 
 ## 2026-12-20 (adversarial search)
 

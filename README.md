@@ -90,6 +90,7 @@ experiments/         numbered, self-contained experiments
 | 052 | [cdcl-policies](experiments/052-cdcl-policies/) | Restart and clause-deletion policies around CDCL: the search changes, the answers and proofs do not. |
 | 053 | [tabling](experiments/053-tabling/) | Memoized resolution: a looping Prolog search becomes a terminating fixpoint. |
 | 054 | [interpolation](experiments/054-interpolation/) | Craig interpolants from resolution refutations, checked against the definition. |
+| 055 | [linearizability](experiments/055-linearizability/) | Concurrent objects: Wing & Gong search vs brute-force replay, one verdict. |
 
 ## Running things
 
