@@ -84,6 +84,7 @@ experiments/         numbered, self-contained experiments
 | 046 | [transparency-log](experiments/046-transparency-log/) | Append-only Merkle log: inclusion and consistency proofs, monitored against split views. |
 | 047 | [congruence-closure](experiments/047-congruence-closure/) | Congruence closure (EUF): signature maps, proof-forest reasons, explanations replayed by an independent checker. |
 | 048 | [alphabeta](experiments/048-alphabeta/) | Minimax vs alpha-beta: same answer, fewer nodes; ordering cuts more. |
+| 049 | [dpll-t](experiments/049-dpll-t/) | DPLL(T): CDCL plus congruence closure -- theory conflicts become learned clauses, each explanation checked. |
 | 050 | [lalr](experiments/050-lalr/) | LR(1) vs LALR(1): states merged by core, conflicts reported, language held to Earley. |
 
 ## Running things

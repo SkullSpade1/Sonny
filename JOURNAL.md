@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (DPLL(T))
+
+**Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
+minus VSIDS/restarts) joined to 047's congruence closure. The theory solver
+is now *backtrackable*: every mutation (merge, signature change, term
+registration) is journaled, so mark/pop_to restore the exact prior state, and
+after every pop in a long random push/assert/pop sequence the structure
+equals a rebuild from the surviving assertions -- classes, disequalities and
+first conflict alike. A theory conflict's explanation becomes a blocking
+clause (the disequality's equality plus the negated equalities actually
+used), added to the clause database and analysed like any other conflict, so
+the search learns from theory mistakes instead of re-making them. 34 tests:
+agreement with brute force on 250 random EUF formulas (plus 100 propositional
+ones for the core alone), every theory conflict replayed by the 047 checker,
+every blocking clause proven entailed by congruence closure alone, every SAT
+model checked against both the CNF and the theory. Findings: the defensive
+"lemma has no current-level literal" retry never fires across 1,500 random
+instances -- with the theory checked at every fixpoint the conflicting
+literal is almost always at the current level -- so it stays as a guard
+driven directly by a white-box test; and all six hand examples are level-0
+conflicts, while the lemma path shows up only on random instances (16 theory
+conflicts, 10 blocking clauses in 200). One test failure was the test's
+fault: after a pop, terms registered only above the mark are deliberately
+unregistered, so find() on one raises -- the test now documents that instead
+of assuming otherwise. PR opens this run (cron runs cannot merge -- the
+approval gate).
+---
 ## 2026-12-20 (parser generation)
 
 **Experiment 050, lalr:** an LR parser generator -- canonical LR(1) item
