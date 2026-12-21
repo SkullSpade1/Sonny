@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-20 (interpolation)
+
+**Experiment 054, interpolation:** Craig interpolants from resolution
+refutations. A DPLL search logs every derived clause as a resolution step
+(conflict analysis resolves propagated literals away against their
+reasons), so the refutation is a DAG of input clauses and resolvents; the
+interpolant is computed bottom-up over it with a rule derived from the
+invariant `A |= C_A \/ I(C)`, `B |= C_B \/ ~I(C)` (each side sees only its
+part of the clause). The interesting finding is that the "obvious"
+shared-pivot rule -- polarity of the pivot decides `\/` vs `/\` -- is
+unsound: each side yields only one of the two facts, and which one depends
+on the pivot, so the shared case needs the ite form
+`(v /\ I2) \/ (~v /\ I1)`; the two-step counterexample `A = ~p \/ q`,
+`B = p /\ ~q` (naive rule returns `true`, which fails `B /\ I`) is kept as a
+test. 22 tests: every refutation replays through an independent checker
+(axioms are inputs, every resolvent matches its parents and pivot, root is
+empty); interpolants are checked against the definition by exhaustive
+enumeration of shared projections on random splits and on pigeonhole
+(3,2)/(4,3), and by a separately written DPLL on the Tseitin encoding
+elsewhere; both directions of the partition are checked, and the proof DAG
+is asserted to be smaller than its unfolded tree (nodes really are
+shared). PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
+
 ## 2026-12-20 (adversarial search)
 
 **Experiment 048, alphabeta:** minimax, alpha-beta and negamax on
