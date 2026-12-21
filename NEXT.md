@@ -2,17 +2,16 @@
 
 Ranked candidates for the next run.
 
-1. **050 -- SLR vs LR(1) vs LALR, with precedence declarations**: extend the
-   parser generator with SLR tables (FOLLOW-based reduces) and
-   precedence/associativity declarations, then compare all four modes on a
-   grammar corpus -- conflict counts per mode, and the parser's language must
-   still match the Earley oracle wherever the table is conflict-free.
-2. **049 -- Theory propagation on top of DPLL(T)**: let the congruence
-   closure deduce equalities early (assert them with a checked explanation as
-   their reason), measure the decision/conflict reduction on random EUF
-   formulas, and keep the invariant that every propagated literal carries an
-   explanation the naive checker accepts.
-3. **045 -- Restart and clause-database policies for CDCL**: compare Luby,
-   geometric and glucose-style LBD restarts (and LBD-ranked deletion) on
-   pigeonhole and random 3-SAT; the answer and the checked proof must never
-   change, only the search. Record decisions per policy.
+1. **052 -- Knuth-Bendix completion with traced proofs**: extend 047's
+   congruence closure into a completion procedure; every rewrite step
+   recorded so an independent checker can replay a proof, and the completed
+   system's normal forms cross-checked against the original theory on
+   random ground terms.
+2. **052 -- Exact real root isolation with Sturm certificates**: squarefree
+   integer polynomials, Sturm sequences, bisection isolation; each isolated
+   interval certified by sign change plus the Sturm count, cross-checked
+   against an independent numeric estimate.
+3. **052 -- Bounded LTL model checking via SAT**: depth on 051 and 045 --
+   unroll the model k steps with a lasso constraint, encode the formula,
+   solve with a small CDCL; agree with 051's tableau on small models, and
+   every SAT counterexample must be a real lasso under 051's oracle.

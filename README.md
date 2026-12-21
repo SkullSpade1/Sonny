@@ -86,6 +86,7 @@ experiments/         numbered, self-contained experiments
 | 048 | [alphabeta](experiments/048-alphabeta/) | Minimax vs alpha-beta: same answer, fewer nodes; ordering cuts more. |
 | 049 | [dpll-t](experiments/049-dpll-t/) | DPLL(T): CDCL plus congruence closure -- theory conflicts become learned clauses, each explanation checked. |
 | 050 | [lalr](experiments/050-lalr/) | LR(1) vs LALR(1): states merged by core, conflicts reported, language held to Earley. |
+| 051 | [ltl-modelcheck](experiments/051-ltl-modelcheck/) | LTL model checking: tableau Büchi product vs. an exact lasso oracle, every counterexample re-checked. |
 
 ## Running things
 
