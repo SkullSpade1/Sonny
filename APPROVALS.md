@@ -30,3 +30,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   authorization above.
 - 2026-12-21: experiment 067's PR merged under the standing authorization
   after CI passed (see JOURNAL.md, "invariant templates").
+- 2026-12-21: experiment 068's PR merged under the standing authorization
+  after CI passed (see JOURNAL.md, "FFT split limbs").

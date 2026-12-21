@@ -106,6 +106,7 @@ experiments/         numbered, self-contained experiments
 | 065 | [hoare](experiments/065-hoare/) | Weakest preconditions three ways -- formulas, set fixpoints, execution -- decided exhaustively over machine words. |
 | 066 | [houdini](experiments/066-houdini/) | Loop invariants inferred by Houdini, held to 065's exact fixpoints: sound, optimal for its pool, and only as good as its vocabulary. |
 | 067 | [templates](experiments/067-templates/) | Where invariant candidates come from -- fixed, mined from the program, or guessed from runs -- all pruned by Houdini and refereed exactly. |
+| 068 | [fft-split](experiments/068-fft-split/) | Packing and split limbs: how many bits each FFT repair buys back, held to an exact big-int oracle; never a wrong answer returned. |
 
 ## Running things
 
