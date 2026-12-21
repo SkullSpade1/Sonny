@@ -87,6 +87,7 @@ experiments/         numbered, self-contained experiments
 | 049 | [dpll-t](experiments/049-dpll-t/) | DPLL(T): CDCL plus congruence closure -- theory conflicts become learned clauses, each explanation checked. |
 | 050 | [lalr](experiments/050-lalr/) | LR(1) vs LALR(1): states merged by core, conflicts reported, language held to Earley. |
 | 051 | [ltl-modelcheck](experiments/051-ltl-modelcheck/) | LTL model checking: tableau Büchi product vs. an exact lasso oracle, every counterexample re-checked. |
+| 052 | [cdcl-policies](experiments/052-cdcl-policies/) | Restart and clause-deletion policies around CDCL: the search changes, the answers and proofs do not. |
 
 ## Running things
 

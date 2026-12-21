@@ -2,16 +2,21 @@
 
 Ranked candidates for the next run.
 
-1. **052 -- Knuth-Bendix completion with traced proofs**: extend 047's
-   congruence closure into a completion procedure; every rewrite step
-   recorded so an independent checker can replay a proof, and the completed
-   system's normal forms cross-checked against the original theory on
-   random ground terms.
-2. **052 -- Exact real root isolation with Sturm certificates**: squarefree
-   integer polynomials, Sturm sequences, bisection isolation; each isolated
-   interval certified by sign change plus the Sturm count, cross-checked
-   against an independent numeric estimate.
-3. **052 -- Bounded LTL model checking via SAT**: depth on 051 and 045 --
-   unroll the model k steps with a lasso constraint, encode the formula,
-   solve with a small CDCL; agree with 051's tableau on small models, and
-   every SAT counterexample must be a real lasso under 051's oracle.
+1. **053 -- Nelson-Oppen theory combination**: join the EUF solver of 047
+   with a second theory (difference logic, or 044's simplex over rationals).
+   Each theory answers satisfiability and reports the equalities it entails;
+   the combination loops until the shared equality set is stable.  Cross-check
+   the combined solver against brute force on small formulas, and require
+   every theory conflict to replay through each theory's own explanation
+   checker.  This is the natural next floor above 049's DPLL(T).
+2. **053 -- Incremental SAT with assumptions and cores**: extend the CDCL
+   engine with `solve(assumptions)`, clause reuse across calls, and failed-
+   assumption core extraction.  Every UNSAT-under-assumptions result must be
+   covered by a RUP replay of the learned clauses plus the assumption
+   decisions; cross-check the cores against brute force (a core must be
+   UNSAT, and dropping any assumption from it must be SAT when minimal).
+3. **053 -- Canonical LR(1) vs LALR(1)**: complete the parser family.  Build
+   the LR(1) item automaton (closure over lookaheads), then compare state
+   counts, conflict sets and accepted language against 050's LALR generator
+   and 021's Earley parser on the same grammar corpus.  LALR merges states and
+   can invent reduce/reduce conflicts that LR(1) does not have -- exhibit one.

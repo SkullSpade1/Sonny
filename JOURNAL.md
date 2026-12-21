@@ -73,6 +73,26 @@ operators into atom names (`GXXtrue` is one identifier); and "exactly one of
 f, !f" is a false assumption on branching models -- the test, not the
 checker, was wrong. PR opens this run; cron runs cannot merge (approval
 gate).
+---
+## 2026-12-20 (CDCL policies)
+
+**Experiment 052, cdcl-policies:** 045's engine with interchangeable restart
+and clause-database policies -- four restarts (none, Luby, geometric,
+glucose-style LBD trigger) x three deletion rankings (none, size, LBD) under
+one contract: a policy may change the search, never the answer or the
+derivation of the learned clauses. 21 tests: brute force under all 12
+combinations, every learned clause replayed as RUP against original + earlier
+learned clauses, UNSAT verdicts covered by unit propagation, watched vs naive
+propagation, deletion never touching a reason clause, determinism. Findings
+on PHP(7,6): no restarts 1135 decisions / 914 conflicts; glucose-style 3658 /
+755 -- aggressive restarts trade decision depth for conflicts, and LBD
+deletion stacked on them costs 9140 decisions. Deletion does bound the
+database: peak 913 -> 207 clauses with the same UNSAT answer. On PHP(6,5)
+every policy sits within 192-210 decisions: policy differences need a big
+enough instance to exist. Random 3-SAT at 40-60 vars is decided during
+propagation (5-100 decisions probed), so pigeonhole is the discriminating
+family. PR opens this run (cron runs cannot merge).
+
 
 ## 2026-12-20 (adversarial search)
 
