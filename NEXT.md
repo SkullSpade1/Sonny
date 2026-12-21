@@ -2,21 +2,19 @@
 
 Ranked candidates for the next run.
 
-1. **057 -- Context modelling: PPM-lite vs order-0**: depth on 056. An
-   order-1/order-2 arithmetic coder with escape/backoff (a small PPM) run
-   against the order-0 model and the LZ coder on the same corpora. The
-   question 056 leaves open: how much of zlib's edge over plain arithmetic
-   is context, and how much is LZ? Cross-check every stream by round trip
-   and pin code lengths to the exact probability under the model.
-2. **057 -- BWT as a compressor front-end**: suffix array, Burrows-Wheeler
-   transform, move-to-front, then Huffman -- the bz2 pipeline, built from
-   scratch and compared with bz2 on 056's corpora. The inverse transform
-   is exhaustively checkable on all small strings (every string up to
-   length ~12 over a 2-letter alphabet), and the suffix array against a
-   naive sorted-suffix oracle.
-3. **057 -- HMM inference: Viterbi vs forward-backward**: the same
-   "two engines, one answer" shape as 048/051. Scaled and log-space
-   forward-backward against exact enumeration of all state paths on small
-   models; Viterbi's best path re-scored by summing over paths; numeric
-   stability compared between the two formulations as sequence length
-   grows.
+1. **061 -- Max-flow with certificates**: Dinic's algorithm on a small
+   graph library; every answer carries a flow (capacity and conservation
+   checked edge by edge) and a cut whose capacity equals the flow value,
+   so optimality is certified rather than trusted. Cross-check the value
+   against brute-force min-cut enumeration on small random graphs, and
+   unit-capacity max-flow against bipartite matching via augmenting
+   paths.
+2. **061 -- Relational domains**: intervals cannot see that `x - y == 0`
+   after `x = y`. Implement an octagon-style difference-bound domain on
+   060's language and hold it to the same concrete oracle; measure where
+   it proves asserts that intervals cannot.
+3. **061 -- Aho-Corasick**: multi-pattern matching with failure and
+   output links; cross-check every match set against naive search on
+   random patterns and texts, and pin the automaton's invariants (the
+   failure link is the longest proper suffix that is a prefix, output
+   links skip nodes with no output).
