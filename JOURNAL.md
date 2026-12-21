@@ -4,6 +4,28 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (Hoare logic)
+
+**Experiment 065, hoare:** weakest preconditions for a small while-language
+(assign, if, while with invariant and optional variant, assert), with every
+variable a wrapping 4-bit (or 3-bit) machine word so the state space is finite
+and every claim is decided by exhaustion. Three engines: the syntactic wp on
+formulas, with loop invariants and VCs; the same transformer on sets of
+states, with loops as greatest (wlp) or least (wp) fixpoints; and an
+interpreter that decides divergence by cycle detection. 22 tests. On
+loop-free code the syntactic wp equals both the fixpoint and execution on
+every random program, so it is sound and weakest at once. With loops the
+fixpoints match execution, and wlp minus wp is exactly the diverging states.
+In 400 random loops, the 102 whose random invariants passed their VCs were
+all sound and 62 were strictly weaker than the exact answer. Findings:
+`abs`'s precondition is precisely `x != -8`, so the overflow bug *is* the
+weakest precondition. The temp-free swap is proved correct with overflow.
+The natural multiplication invariant gives away 5120 states (`n < 0` with
+`n*m` wrapping to 0). A wrong invariant used without its VCs claims all
+65536 states are safe, and 46336 of them end wrong.
+
+---
+
 ## 2026-12-21 (FFT vs NTT)
 
 **Merged the backlog.** From an interactive session, with the owner's go-ahead,

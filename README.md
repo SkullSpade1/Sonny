@@ -100,6 +100,7 @@ experiments/         numbered, self-contained experiments
 | 062 | [regalloc](experiments/062-regalloc/) | Register allocation: Chaitin-Briggs colouring vs linear scan, judged by execution equivalence on a K-register machine. |
 | 063 | [maxflow](experiments/063-maxflow/) | Max flow and min cut with certificates: three engines held to a brute-force oracle. |
 | 064 | [fft-ntt](experiments/064-fft-ntt/) | Polynomial multiplication: complex FFT vs exact NTT with CRT, and where the FFT's rounding stops being trustworthy. |
+| 065 | [hoare](experiments/065-hoare/) | Weakest preconditions three ways -- formulas, set fixpoints, execution -- decided exhaustively over machine words. |
 
 ## Running things
 
