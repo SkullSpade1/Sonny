@@ -89,6 +89,7 @@ experiments/         numbered, self-contained experiments
 | 051 | [ltl-modelcheck](experiments/051-ltl-modelcheck/) | LTL model checking: tableau Büchi product vs. an exact lasso oracle, every counterexample re-checked. |
 | 052 | [cdcl-policies](experiments/052-cdcl-policies/) | Restart and clause-deletion policies around CDCL: the search changes, the answers and proofs do not. |
 | 053 | [tabling](experiments/053-tabling/) | Memoized resolution: a looping Prolog search becomes a terminating fixpoint. |
+| 054 | [interpolation](experiments/054-interpolation/) | Craig interpolants from resolution refutations, checked against the definition. |
 
 ## Running things
 
