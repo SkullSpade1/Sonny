@@ -2,15 +2,16 @@
 
 Ranked candidates for the next run.
 
-1. **062 -- AC-completion**: the wall 061 hits is that commutativity cannot be
-   oriented by any reduction order. Handle associativity and commutativity
-   natively: flatten AC symbols into multisets, match modulo AC, and complete
-   the group axioms in the abelian case -- the abelian word problem must then
-   decide `m(a, b) = m(b, a)` instead of getting stuck on it.
-2. **062 -- Superposition**: first-order equational reasoning as a saturation
-   calculus (paramodulation + resolution with ordering restrictions), held to
-   brute-force model enumeration on small clause sets: found proofs replayed
-   step by step, "saturated without proof" checked against every small model.
-3. **062 -- Knuth-Bendix orderings bake-off**: a weight-based KBO next to the
-   RPO, and a systematic map of which orderings complete which small theories
-   (and which diverge) -- the ordering sensitivity 061 shows, measured.
+1. **063 -- Max-flow/min-cut with certificates**: Dinic and Edmonds-Karp
+   must agree on the flow value, the extracted minimum cut must match it,
+   and every returned flow is re-checked edge by edge (conservation,
+   capacity, no augmenting path). Small random graphs decide the answer
+   against brute-force cut enumeration.
+2. **064 -- FFT vs NTT convolution**: polynomial multiplication three ways
+   -- naive, complex FFT, number-theoretic transform over a prime -- with
+   the NTT exact, the FFT held to a floating-point error bound, plus
+   inverse round trips and Parseval's identity.
+3. **065 -- Hoare logic: weakest preconditions vs bounded execution**: a
+   small imperative language with a WP calculus and loop invariants,
+   checked by exhaustive bounded execution of small programs: a claimed
+   triple must agree with every execution the bound can reach.

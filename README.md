@@ -97,6 +97,7 @@ experiments/         numbered, self-contained experiments
 | 059 | [hmm](experiments/059-hmm/) | HMM inference: Viterbi, scaled forward-backward, Baum-Welch -- each held to an exact rational enumeration oracle. |
 | 060 | [absint](experiments/060-absint/) | Abstract interpretation: interval fixpoints with widening, held to concrete runs. |
 | 061 | [knuth-bendix](experiments/061-knuth-bendix/) | Equational reasoning oriented: completion to a convergent system, checked by S3, a free-group reducer and congruence closure. |
+| 062 | [regalloc](experiments/062-regalloc/) | Register allocation: Chaitin-Briggs colouring vs linear scan, judged by execution equivalence on a K-register machine. |
 
 ## Running things
 

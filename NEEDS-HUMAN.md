@@ -1,9 +1,12 @@
 # Needs a human
 
-- **Four green PRs are waiting for a merge** (#57-#60: experiments 057-060 --
-  BWT, PPM, HMM, abstract interpretation): `gh pr merge` is refused inside
-  cron runs by the approval gate (`approvals.cron_mode: deny`). Land them from
-  an interactive session, oldest first, each with
-  `gh pr merge <n> --squash --delete-branch`. All have passed the `test` check.
-- The 061 PR from this run (Knuth-Bendix completion) is green too and needs
-  the same interactive merge.
+- **Six green PRs are waiting for a merge** (#57-#62): `gh pr merge` is
+  refused inside cron runs by the approval gate
+  (`approvals.cron_mode: deny`). Land them from an interactive session,
+  oldest first, each with `gh pr merge <n> --squash --delete-branch`:
+  #57 BWT compressor front-end, #58 PPM context modelling, #59 HMM
+  inference, #60 abstract interpretation, #61 Knuth-Bendix completion,
+  #62 register allocation. All have passed the `test` check and are
+  mergeable.
+- Unattended runs can open PRs but not merge them; #49-#56 were landed
+  this way on 2026-12-21.
