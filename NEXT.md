@@ -2,21 +2,26 @@
 
 Ranked candidates for the next run.
 
-1. **057 -- Context modelling: PPM-lite vs order-0**: depth on 056. An
-   order-1/order-2 arithmetic coder with escape/backoff (a small PPM) run
-   against the order-0 model and the LZ coder on the same corpora. The
-   question 056 leaves open: how much of zlib's edge over plain arithmetic
-   is context, and how much is LZ? Cross-check every stream by round trip
-   and pin code lengths to the exact probability under the model.
-2. **057 -- BWT as a compressor front-end**: suffix array, Burrows-Wheeler
-   transform, move-to-front, then Huffman -- the bz2 pipeline, built from
-   scratch and compared with bz2 on 056's corpora. The inverse transform
-   is exhaustively checkable on all small strings (every string up to
-   length ~12 over a 2-letter alphabet), and the suffix array against a
-   naive sorted-suffix oracle.
-3. **057 -- HMM inference: Viterbi vs forward-backward**: the same
-   "two engines, one answer" shape as 048/051. Scaled and log-space
-   forward-backward against exact enumeration of all state paths on small
-   models; Viterbi's best path re-scored by summing over paths; numeric
-   stability compared between the two formulations as sequence length
-   grows.
+1. **FFT vs NTT convolution**: polynomial multiplication three ways -- naive
+   O(n^2), a complex Cooley-Tukey FFT, and a number-theoretic transform over
+   a prime -- with the naive product as the oracle. The NTT is exact modulo
+   the prime; the FFT is held to a measured floating-point error bound;
+   check inverse round trips, Parseval's identity, and that both transforms
+   agree with naive on random polynomials. The question: where does the FFT
+   stop being trustworthy, and how far does the NTT carry exactness before
+   the modulus wraps?
+2. **Hoare logic: weakest preconditions vs bounded execution**: a small
+   imperative language (assign, seq, if, while with an annotated invariant)
+   and a weakest-precondition calculus that turns a program + postcondition
+   into a precondition predicate. Hold it to exhaustive bounded execution of
+   small programs: every state satisfying the WP predicate must never fail an
+   assertion within the bound, and every state just outside it must produce a
+   concrete failing execution -- the precondition must be *weakest*, not
+   merely sound. Cross-check loop rules by induction: the invariant holds
+   initially, is preserved, and implies the postcondition on exit.
+3. **Relational domains: difference-bound matrices on 060's language**:
+   intervals cannot see that `x - y == 0` after `x = y`. Add a
+   difference-bound domain (`x - y <= c`, Floyd-Warshall closure, incremental
+   closure, widening) to 060's abstract machine and hold it to the same
+   concrete oracle: every concrete state inside the abstract one, and measure
+   which asserts the relational domain proves that intervals cannot.

@@ -4,6 +4,36 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (max flow)
+
+**Experiment 063, maxflow:** max flow and min cut with certificates. Three
+engines on integer-capacitated directed graphs -- Edmonds-Karp (BFS shortest
+augmenting paths), Dinic (level graph + blocking flow, iterative DFS with
+current-arc pointers) and FIFO push-relabel with a gap heuristic -- held to
+one checker: a flow is accepted only when its flow certificate (bounds,
+conservation, value) and its cut certificate (residual reachability S with t
+outside, S->T saturated, T->S empty, cut capacity == value) both check out.
+`brute_force_min_cut` enumerates all 2^(n-2) cuts as the independent oracle on
+small graphs, and `decompose_flow` splits a feasible flow into weighted s-t
+paths and cycles that must reconstruct it edge by edge. 48 tests: all three
+engines agree and verify on 120 small and 30 larger random graphs (parallel
+edges, zero capacities); brute force matches on every small one; every cut is
+an upper bound; Dinic phases <= n-1; the checker rejects negative,
+over-capacity, non-conserved, wrong-length, non-int and wrong-value flows, a
+non-maximum flow, and every single-edge +-1 perturbation of a maximum flow;
+decomposition reconstructs 40 graphs x 3 engines plus a spliced cycle;
+bipartite matching on 80 random graphs agrees across flow, Kuhn, Konig cover
+and brute-force min vertex cover. Findings: Dinic's advantage here is BFS
+phases (202 vs 290 on the random battery; 89 vs 446 on 40 12x12 bipartite
+graphs), not augmentation count -- both find the same paths; the gap heuristic
+halves relabels (3887 -> 1893, never worse on 200 networks); longest-path
+Ford-Fulkerson needs 2C = 2048 augmentations where BFS needs 2 on a 4-node,
+5-edge network with C = 1024, both reaching the same certified value. PR opens
+this run; `gh pr merge` came back BLOCKED (the cron approval gate), so PRs
+#57-#63 wait in NEEDS-HUMAN.md.
+
+---
+
 ## 2026-12-20 (DPLL(T))
 
 **Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
