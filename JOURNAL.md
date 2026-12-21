@@ -4,6 +4,32 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-21 (HMM inference)
+
+**Experiment 059, hmm:** HMM inference with three engines held to each
+other -- Viterbi (max-product in log space), scaled forward-backward
+(likelihood, gamma, xi), and exact enumeration over every path in
+`Fraction` arithmetic as the oracle, plus a log-space and a naive forward
+pass so the stability claim is measured. 22 tests on 40 random rational
+models: the Viterbi score equals log of the best path's exact probability
+and its path re-scores to exactly that value; scaled and log-space forward
+both equal log P(obs) from enumeration, and each scaling factor equals the
+exact conditional P(obs_0..t)/P(obs_0..t-1); every gamma and xi matches the
+exact path-mass ratio to 1e-9, with xi's marginals reproducing gamma. At
+4000 observations of probability 1/1000 the naive product underflows to
+exactly 0.0 while both scaled formulations agree with the true loglik
+(-27631.0211) to 1e-9. Baum-Welch (EM on the same posteriors) never
+decreases the likelihood across 10 iterations and keeps every row
+stochastic. One conceptual finding: the Viterbi path and the per-step
+posterior argmax are different answers to different questions, and they
+disagree on 268 of 500 random small models (53.6%) -- the demo prints a
+witness where the joint best path is strictly more probable than the path
+of marginal winners. PR opens this run; #57 (BWT) and #58 (PPM) are still
+green and waiting on the cron merge gate, and `gh pr merge` came back
+BLOCKED again this run (approval gate), recorded in NEEDS-HUMAN.md.
+
+---
+
 ## 2026-12-21 (PPM context modelling)
 
 **Experiment 058, ppm:** one arithmetic coder, two models -- adaptive
