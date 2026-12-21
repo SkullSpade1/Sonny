@@ -31,6 +31,113 @@ cannot merge -- the approval gate).
 
 ---
 
+## 2026-12-21 (abstract interpretation)
+
+**Experiment 060, absint:** abstract interpretation of a tiny imperative
+language in the interval domain -- the concrete semantics is the oracle,
+the abstract one must over-approximate it. Each variable is an interval
+(`None` bounds are the infinities), merges join, loop heads widen, and
+branch conditions narrow the state (`x < 3` on the true edge gives
+`x in [-inf, 2]`); a branch whose narrowed state is empty is dropped as
+unreachable. The contract checked by the tests is containment: every
+concrete state at a visited node lies inside the node's abstract state,
+proven asserts never fail, unflagged divisions never divide by zero.
+20 tests: the domain's laws exhaustively on small intervals (add/sub/mul
+sound and exactly [min, max], floor division sound and corner-exact for
+sign-definite divisors, join a least upper bound, widening above the join
+and chain-terminating); the fixpoint equal to direct evaluation on
+straight-line programs; 50 random programs x 8 environments from a seeded
+generator, checked node by node; widening by contrast (the ascending
+`while (x >= 0) x = x + 1` exhausts the step budget without it and
+terminates with it) while the exit of `while (x < 10)` still knows
+`x >= 10`; assert statuses and division alarms pinned. Findings: the
+first fuzz caught a modeling bug -- the abstract entry started at zero
+while concrete runs start from arbitrary inputs, so the entry must be
+TOP and `unknown(x)` re-injects nondeterminism mid-program; and the fuzz
+could not see `unknown` being ignored by the abstract transfer until the
+concrete side actually drew fresh values at those nodes. Widening's cost
+is visible and honest: after the countdown loop `assert(n == 0)` is only
+may-fail, because "the loop ran ten times" is not an interval. Two
+domain bugs: a moved bound must jump to infinity when the newly joined
+bound is *already* infinite (the first widen kept the old finite one),
+and inf/inf corners are NaN -- they degrade to TOP. PRs #57-#59 are
+green and wait on the cron merge gate.
+
+---
+
+## 2026-12-21 (HMM inference)
+
+**Experiment 059, hmm:** HMM inference with three engines held to each
+other -- Viterbi (max-product in log space), scaled forward-backward
+(likelihood, gamma, xi), and exact enumeration over every path in
+`Fraction` arithmetic as the oracle, plus a log-space and a naive forward
+pass so the stability claim is measured. 22 tests on 40 random rational
+models: the Viterbi score equals log of the best path's exact probability
+and its path re-scores to exactly that value; scaled and log-space forward
+both equal log P(obs) from enumeration, and each scaling factor equals the
+exact conditional P(obs_0..t)/P(obs_0..t-1); every gamma and xi matches the
+exact path-mass ratio to 1e-9, with xi's marginals reproducing gamma. At
+4000 observations of probability 1/1000 the naive product underflows to
+exactly 0.0 while both scaled formulations agree with the true loglik
+(-27631.0211) to 1e-9. Baum-Welch (EM on the same posteriors) never
+decreases the likelihood across 10 iterations and keeps every row
+stochastic. One conceptual finding: the Viterbi path and the per-step
+posterior argmax are different answers to different questions, and they
+disagree on 268 of 500 random small models (53.6%) -- the demo prints a
+witness where the joint best path is strictly more probable than the path
+of marginal winners. PR opens this run; #57 (BWT) and #58 (PPM) are still
+green and waiting on the cron merge gate, and `gh pr merge` came back
+BLOCKED again this run (approval gate), recorded in NEEDS-HUMAN.md.
+
+---
+
+## 2026-12-21 (PPM context modelling)
+
+**Experiment 058, ppm:** one arithmetic coder, two models -- adaptive
+order-0 counts against PPM (escape method C, full update, exclusion,
+order -1 uniform over what is left). On 4096-symbol corpora: English-like
+text 2264 -> 570 bytes (ord0 -> ppm2), a Markov-2 source 946 -> 14,
+repeated motif 2414 -> 103, uniform noise 4145 -> 4621 (expansion is the
+honest answer when there is nothing to learn). zlib still wins the
+repeated motif (79): literal repetition is the match finder's home turf.
+PPM-3 is worse than PPM-2 on English text -- sparse contexts pay more
+escape than they earn. 30 tests, exact Fractions rather than floats: the
+model's probability function is held to an independent naive
+implementation that rescans the history, the emitted bit string to the
+exact interval of a Fraction reference encoder, and the bit count to
+P * 2^L <= 4 (the two-bit termination slack). Two instructive failures:
+the first version had no exclusion, and the sum-to-one test caught that
+its per-level distributions leak mass (a symbol already coded above never
+receives the escaped mass -- 3/4 of it on a 2-symbol alphabet); and the
+"code is never shorter than its information content" assertion was
+simply false -- the code can run up to two bits past the ideal, so the
+test now asserts only the provable side. One documented corner: when
+every symbol has been seen above, the last escape mass is dead; the test
+asserts the exact identity sum(p) + escape_mass == 1 there. PR opens this
+run (cron runs cannot merge -- the approval gate).
+---
+
+## 2026-12-20 (BWT compression)
+
+**Experiment 057, bwt:** bzip2's pipeline from scratch -- prefix-doubling
+suffix array, Burrows-Wheeler transform over a sentinel, move-to-front,
+zero-run RLE and canonical Huffman -- each stage against an independent
+oracle, the whole held to round trips. 37 tests: the suffix array against
+a naive sorted-suffix oracle (2-, 3- and 256-symbol alphabets), the BWT
+against the textbook sorted-rotations definition (last column and primary
+index), the inverse exhaustively on every binary string up to length 12 and
+every ternary string up to length 6, the LF mapping as a single cycle over
+all rows, exact Kraft equality for Huffman lengths, and both pipeline
+variants (with and without RLE) on edge cases, 120 random inputs and all
+four of 056's corpora. Findings on 4096-byte corpora, huff -> bwt+mtf ->
+mtf+rle -> bz2: repeated motif 2378 -> 621 -> 153 -> 137; english-like 1995 ->
+684 -> 300 -> 216; skewed iid 2099 -> 2434 -> 2553 -- every stage *hurts*
+there, because MTF is a bet on local recurrence that a memoryless source
+cannot pay off. Uniform noise expands by the header. bz2's remaining edge
+is several Huffman tables per block and a tighter header, not a different
+core idea. PR opens this run (cron runs cannot merge -- the approval gate).
+
+---
 ## 2026-12-20 (DPLL(T))
 
 **Experiment 049, dpll-t:** the SMT loop -- a compact CDCL core (045's engine
