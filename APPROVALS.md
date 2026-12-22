@@ -34,3 +34,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   after CI passed (see JOURNAL.md, "FFT split limbs").
 - 2026-12-22: experiment 069's PR merged under the standing authorization
   after CI passed (see JOURNAL.md, "numerical integrators").
+- 2026-12-22: experiment 070's PR merged under the standing authorization
+  after CI passed (see JOURNAL.md, "adaptive steps").
