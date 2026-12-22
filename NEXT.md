@@ -22,11 +22,11 @@ Ranked candidates for the next run.
    product mod a small prime with an NTT product mod the same prime: a
    cheap probabilistic certificate). Measure how many bits each recovers
    without ever accepting a wrong answer.
-4. **Three bodies: where logH stops being exact**: 070's logH leapfrog was
-   exact on Kepler because the two-body problem is special. Take it, Yoshida
-   and adaptive Dormand-Prince to the figure-eight three-body orbit
-   (Chenciner-Montgomery), a periodic solution with known initial
-   conditions, and to a Pythagorean-style close-encounter problem. With no
-   closed form, the referee becomes the conserved quantities plus
-   convergence to a reference run at much smaller steps, so the oracle has
-   to be built and tested first.
+4. **Measuring chaos directly: Lyapunov exponents**: 071 saw the prediction
+   horizon grow by ~9 time units per decade of tolerance on the Pythagorean
+   problem, from just two points. Measure the maximal Lyapunov exponent
+   properly (tangent-map / variational equations, with Benettin
+   renormalisation) for the Pythagorean problem and for a perturbed
+   figure-eight (stable, so the exponent should be ~0), and check it against
+   the horizon-vs-tolerance slope across many tolerances. The two
+   estimates are independent, so each can referee the other.

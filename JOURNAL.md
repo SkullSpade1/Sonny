@@ -4,6 +4,32 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-22 (three bodies)
+
+**Experiment 071, three-body:** integrators on problems with no closed form,
+so the oracle had to be built and tested first. It uses conservation laws,
+the figure-eight's choreography symmetry (checked against the run itself,
+and shown to reject a 1%-perturbed start), and agreement between references
+at different tolerances or from different algorithms. Two problems: the
+figure-eight and the Pythagorean 3-4-5 problem. 12 tests. Findings: the
+figure-eight oracle bottoms out at 3e-8, the precision of the published
+initial conditions. At ~600 force evaluations per period Yoshida beats Verlet
+~100x in energy and RK4 is worst everywhere (a caveat: Dormand-Prince ran at
+1012, not tuned to the budget). On the Pythagorean problem every fixed-step
+method dies at the first close encounter before t = 2. Adaptive
+Dormand-Prince's agreement horizon grows with tolerance (18.8 at 1e-6, 44.7
+at 1e-9), as chaos predicts. The finest logH run agrees with the 1e-13
+reference until t = 60.6, extending trust past where the two Dormand-Prince
+references split. Both show the mass-3 body ejected near t = 60.6, which
+matches the published outcome as described in Musielak & Quarles' review.
+logH needed 10-130x the evaluations here: with three bodies close together
+the potential is large everywhere. Corrections along the way: the first
+escape test fired at t = 1.9 on a momentary swing-out, so it now requires a
+bound pair and a 10x distance ratio. The demo's slowest run moved behind a
+`--long` flag. Merged under the standing authorization once CI passed.
+
+---
+
 ## 2026-12-22 (adaptive steps)
 
 **Experiment 070, adaptive:** 069's follow-up. Fixed-step Verlet, adaptive
