@@ -22,3 +22,9 @@ Ranked candidates for the next run.
    product mod a small prime with an NTT product mod the same prime: a
    cheap probabilistic certificate). Measure how many bits each recovers
    without ever accepting a wrong answer.
+4. **Adaptive stepping vs symplecticity**: 069 compared fixed steps only.
+   Give RK4 an embedded error estimate (RK45 / Dormand-Prince) and Verlet an
+   adaptive step (which breaks symplecticity unless done by time
+   transformation, e.g. Sundman), and rerun 069's high-eccentricity Kepler
+   orbits: does adaptivity rescue RK4's long-run energy, and what does it
+   cost Verlet its exact shadow energy? 069's oracles carry over unchanged.

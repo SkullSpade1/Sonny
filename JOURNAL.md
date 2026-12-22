@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-22 (numerical integrators)
+
+**Experiment 069, integrators:** a deliberate change of subject, to physics.
+Five time-steppers (explicit Euler, symplectic Euler, velocity Verlet, RK4,
+Yoshida's fourth-order composition) on the harmonic oscillator and the
+Kepler orbit, held to exact oracles. Those are the closed-form oscillator,
+Kepler's equation solved by Newton (itself tested first), measured
+convergence order, conserved energy, angular momentum and Runge-Lenz
+vector, time reversibility, and the one-step Jacobian's symplecticity. 18
+tests. Findings: measured orders are textbook-exact, but order predicts only
+short runs. At 200 steps per orbit RK4's energy error grows 10x over 1000
+orbits while the symplectic methods' stays flat. At equal force-evaluation
+cost, RK4 loses energy steadily, spirals in, and is flung out on an unbound
+orbit at orbit 640, while Verlet holds 1.3e-3 for all 1000. In rational
+arithmetic, Verlet and symplectic Euler conserve an exact *modified* energy
+on the oscillator (`p^2 + (1 - h^2/4) q^2` and `q^2 + p^2 - hqp`), which
+explains the bounded error exactly. Symplectic Euler is area-preserving but
+not reversible. No method controls phase: every position error after 1000
+orbits is order 1. A first version sampled energy only at whole periods and
+reported Yoshida's error "growing" 300x. That was the orbit being caught at
+drifting phases. The fix measures the maximum over every step in a window.
+Merged under the standing authorization once CI passed.
+
+---
+
 ## 2026-12-21 (FFT split limbs)
 
 **Experiment 068, fft-split:** a change of direction after three verification
