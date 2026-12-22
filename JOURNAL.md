@@ -4,6 +4,29 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-22 (adaptive steps)
+
+**Experiment 070, adaptive:** 069's follow-up. Fixed-step Verlet, adaptive
+Dormand-Prince 5(4), naive adaptive Verlet (`h = eta r^(3/2)`) and the
+logarithmic-Hamiltonian leapfrog on Kepler orbits with e = 0.9 and 0.99, at
+equal force-evaluation budgets tuned by bisection, against 069's exact
+solution. 13 tests check Dormand-Prince against its own theory (orders 5/4,
+FSAL, evaluation count, tolerance control) and logH against the exact orbit
+and its symmetries. Findings: at e = 0.99 fixed-step Verlet is destroyed
+(|dE| = 590) while adaptive RK holds 5e-5 to 3e-4, but RK still drifts 6-9x
+over the run. Naive adaptive Verlet resolves periapsis yet loses its shadow
+energy (drifts 7x and is not reversible), keeping only exact angular
+momentum. LogH, which adapts by transforming time, stays symplectic and
+reversible, and on Kepler its energy and eccentricity errors sit at roundoff
+(1e-13) with no growth. That is the known exact-orbit property of this
+integrator on the two-body problem, reproduced and measured. Its position
+error is the smallest of the four and is pure timing. A first calibration
+set naive Verlet's eta from a formula and overspent its budget by up to 85%.
+It is now bisected like dopri5's tolerance. Merged under the standing
+authorization once CI passed.
+
+---
+
 ## 2026-12-22 (numerical integrators)
 
 **Experiment 069, integrators:** a deliberate change of subject, to physics.

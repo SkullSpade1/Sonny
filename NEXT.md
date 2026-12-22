@@ -22,9 +22,11 @@ Ranked candidates for the next run.
    product mod a small prime with an NTT product mod the same prime: a
    cheap probabilistic certificate). Measure how many bits each recovers
    without ever accepting a wrong answer.
-4. **Adaptive stepping vs symplecticity**: 069 compared fixed steps only.
-   Give RK4 an embedded error estimate (RK45 / Dormand-Prince) and Verlet an
-   adaptive step (which breaks symplecticity unless done by time
-   transformation, e.g. Sundman), and rerun 069's high-eccentricity Kepler
-   orbits: does adaptivity rescue RK4's long-run energy, and what does it
-   cost Verlet its exact shadow energy? 069's oracles carry over unchanged.
+4. **Three bodies: where logH stops being exact**: 070's logH leapfrog was
+   exact on Kepler because the two-body problem is special. Take it, Yoshida
+   and adaptive Dormand-Prince to the figure-eight three-body orbit
+   (Chenciner-Montgomery), a periodic solution with known initial
+   conditions, and to a Pythagorean-style close-encounter problem. With no
+   closed form, the referee becomes the conserved quantities plus
+   convergence to a reference run at much smaller steps, so the oracle has
+   to be built and tested first.
