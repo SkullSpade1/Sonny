@@ -1,0 +1,161 @@
+"""Tests for 071-three-body.
+
+With no closed-form solution, the oracle itself is the first thing tested:
+the force law against the potential, the choreography check against a
+synthetic exact choreography and a deliberately broken one, the escape test
+against hand-built configurations, and reference runs against each other.
+"""
+import math
+import unittest
+
+from adaptive import dopri5
+from main import (
+    FIG8_PERIOD, NBody, agreement_horizon, choreography_defect, conservation,
+    escaper, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
+    reference_grid, return_defect,
+)
+
+
+class TestSystem(unittest.TestCase):
+    def test_accel_is_minus_grad_potential(self):
+        sys = NBody((1.0, 2.0, 3.5))
+        q = (0.3, -0.2, 1.1, 0.4, -0.7, 0.9)
+        a = sys.accel(q)
+        eps = 1e-6
+        for k in range(6):
+            qp = list(q)
+            qm = list(q)
+            qp[k] += eps
+            qm[k] -= eps
+            # potential energy is -U; force = -grad(-U) = grad U; a = F / m
+            dU = (sys.potential_u(tuple(qp)) - sys.potential_u(tuple(qm))) / (2 * eps)
+            self.assertAlmostEqual(a[k], dU / sys.m[k // 2], places=6)
+
+    def test_newtons_third_law(self):
+        sys = NBody((3.0, 4.0, 5.0))
+        a = sys.accel((1.0, 3.0, -2.0, -1.0, 1.0, -1.0))
+        fx = sum(sys.m[i] * a[2 * i] for i in range(3))
+        fy = sum(sys.m[i] * a[2 * i + 1] for i in range(3))
+        self.assertAlmostEqual(fx, 0.0, places=12)
+        self.assertAlmostEqual(fy, 0.0, places=12)
+
+    def test_initial_conditions(self):
+        sys, q, v = figure_eight()
+        self.assertAlmostEqual(sys.momentum(v)[0], 0.0, places=12)
+        self.assertAlmostEqual(sys.momentum(v)[1], 0.0, places=12)
+        self.assertAlmostEqual(sys.angular_momentum(q, v), 0.0, places=7)
+        sys, q, v = pythagorean()
+        # centre of mass at the origin, sides 3, 4, 5 opposite masses 3, 4, 5
+        self.assertAlmostEqual(sum(sys.m[i] * q[2 * i] for i in range(3)), 0.0)
+        self.assertAlmostEqual(sum(sys.m[i] * q[2 * i + 1] for i in range(3)), 0.0)
+        for i in range(3):
+            j, k = [x for x in range(3) if x != i]
+            side = math.hypot(q[2 * j] - q[2 * k], q[2 * j + 1] - q[2 * k + 1])
+            self.assertAlmostEqual(side, sys.m[i], places=12)
+
+
+class TestChoreographyOracle(unittest.TestCase):
+    def test_synthetic_choreography_scores_zero(self):
+        T = 3.0
+        samples = []
+        for k in range(301):
+            t = k * T / 300
+            q = ()
+            for b in range(3):
+                th = 2 * math.pi * (t / T + b / 3)
+                q += (math.cos(th), math.sin(th))
+            samples.append((t, q))
+        # body b leads by b/3 of a period here, so body 1 at t equals body 2
+        # at t - T/3; reverse the order to match the oracle's convention
+        rev = [(t, q[4:6] + q[2:4] + q[0:2]) for t, q in samples]
+        self.assertLess(choreography_defect(rev, T), 1e-12)
+        self.assertGreater(choreography_defect(samples, T), 0.5)
+
+    def test_figure_eight_is_a_choreography(self):
+        sys, q0, v0 = figure_eight()
+        grid = reference_grid(sys, q0, v0, FIG8_PERIOD, 1e-10, FIG8_PERIOD / 150)
+        samples = [(t, q) for t, q, _ in grid]
+        self.assertLess(choreography_defect(samples, FIG8_PERIOD), 1e-6)
+        _, qT, vT = grid[-1]
+        self.assertLess(return_defect(q0, v0, qT, vT), 1e-6)
+
+    def test_broken_initial_conditions_are_caught(self):
+        sys, q0, v0 = figure_eight()
+        v0 = (v0[0] * 1.01,) + v0[1:]
+        grid = reference_grid(sys, q0, v0, FIG8_PERIOD, 1e-10, FIG8_PERIOD / 150)
+        samples = [(t, q) for t, q, _ in grid]
+        self.assertGreater(choreography_defect(samples, FIG8_PERIOD), 1e-3)
+
+
+class TestIntegrators(unittest.TestCase):
+    def test_conservation_on_figure_eight(self):
+        sys, q0, v0 = figure_eight()
+        h = FIG8_PERIOD / 300
+        results = {}
+        for m in ('verlet', 'yoshida4', 'rk4'):
+            obs, worst = conservation(sys, q0, v0)
+            fixed(m, sys, q0, v0, h, 300 * 5, observe=obs)
+            results[m] = worst
+        for m in ('verlet', 'yoshida4'):
+            self.assertLess(results[m]['L'], 1e-12, m)
+        self.assertGreater(results['rk4']['L'], 1e-10)
+        for m in results:
+            self.assertLess(results[m]['P'], 1e-12, m)  # every method here
+        self.assertLess(results['yoshida4']['E'], results['verlet']['E'])
+
+    def test_logh_energy_and_return(self):
+        sys, q0, v0 = figure_eight()
+        obs, worst = conservation(sys, q0, v0)
+        q, v, t, steps = logh_nbody(sys, q0, v0, FIG8_PERIOD, 0.003, observe=obs)
+        self.assertLess(worst['E'], 1e-5)
+        self.assertLess(worst['L'], 1e-12)
+
+    def test_logh_reversible(self):
+        sys, q0, v0 = pythagorean()
+        q, v, t, n = logh_nbody(sys, q0, v0, 1.0, 0.005)
+        # run the same number of steps back with the momentum flipped
+        E0 = sys.energy(q0, v0)
+        v = tuple(-x for x in v)
+        for _ in range(n):
+            dt = 0.0025 / (sys.kinetic(v) - E0)
+            q = tuple(x + dt * u for x, u in zip(q, v))
+            a = sys.accel(q)
+            dtk = 0.005 / sys.potential_u(q)
+            v = tuple(u + dtk * w for u, w in zip(v, a))
+            dt = 0.0025 / (sys.kinetic(v) - E0)
+            q = tuple(x + dt * u for x, u in zip(q, v))
+        self.assertLess(max(abs(a - b) for a, b in zip(q, q0)), 1e-10)
+
+
+class TestPythagorean(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sys, cls.q0, cls.v0 = pythagorean()
+        cls.ref = reference_grid(cls.sys, cls.q0, cls.v0, 5.0, 1e-12, 0.1)
+
+    def test_references_agree_early(self):
+        other = reference_grid(self.sys, self.q0, self.v0, 5.0, 1e-9, 0.1)
+        self.assertIsNone(agreement_horizon(self.ref, other, 1e-4))
+
+    def test_fixed_steps_fail_at_the_first_close_encounter(self):
+        bad = pyth_run(self.sys, self.q0, self.v0, 'verlet', 1e-3, self.ref, t_end=5.0)
+        good = pyth_run(self.sys, self.q0, self.v0, 'dopri5', 1e-9, self.ref, t_end=5.0)
+        self.assertNotEqual(bad['horizon'], '5 (all)')
+        self.assertLess(float(bad['horizon']), 3.0)
+        self.assertEqual(good['horizon'], '5 (all)')  # never left the band
+        self.assertGreater(bad['dE'], 1.0)
+        self.assertLess(good['dE'], 1e-5)
+
+    def test_escaper(self):
+        sys = NBody((3.0, 4.0, 5.0))
+        # a tight 4-5 binary and body 3 far away flying outward fast
+        q = (50.0, 0.0, -0.2, 0.0, 0.16, 0.0)
+        v = (5.0, 0.0, 0.0, -3.0, 0.0, 2.4)
+        self.assertEqual(escaper(sys, q, v), 0)
+        # same, but body 3 falling back in: not escaping
+        v2 = (-5.0,) + v[1:]
+        self.assertIsNone(escaper(sys, q, v2))
+
+
+if __name__ == '__main__':
+    unittest.main()

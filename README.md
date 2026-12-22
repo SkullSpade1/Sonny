@@ -109,6 +109,7 @@ experiments/         numbered, self-contained experiments
 | 068 | [fft-split](experiments/068-fft-split/) | Packing and split limbs: how many bits each FFT repair buys back, held to an exact big-int oracle; never a wrong answer returned. |
 | 069 | [integrators](experiments/069-integrators/) | Euler, Verlet, RK4, Yoshida on Kepler orbits: order vs conservation, exact shadow energies, and RK4's equal-cost collapse. |
 | 070 | [adaptive](experiments/070-adaptive/) | Adaptive Dormand-Prince vs naive adaptive Verlet vs the logH leapfrog on e = 0.99 orbits: adapting through time keeps symplecticity and hits roundoff. |
+| 071 | [three-body](experiments/071-three-body/) | Figure-eight and Pythagorean three-body problems: an oracle built from symmetry and agreement, and chaos as a prediction horizon. |
 
 ## Running things
 
