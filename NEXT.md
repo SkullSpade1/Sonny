@@ -27,6 +27,6 @@ Ranked candidates for the next run.
    so each segment needs a time correction as well as a position one
    (Quinlan & Tremaine 1992 did this for N-body orbits). Refine short
    segments of 071's Pythagorean orbit using 072's tangent machinery, with
-   a direct high-precision integration (Decimal Taylor series, or a
-   very-high-order fixed step) as the referee. Expect glitches at close
+   074's Decimal Taylor integrator as the referee (the true orbit is now
+   known to 20+ digits). Expect glitches at close
    encounters, the three-body version of 073's tangencies.

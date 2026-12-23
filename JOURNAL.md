@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-23 (Taylor reference)
+
+**Experiment 074, taylor:** a prerequisite for shadowing the three-body
+problem (NEXT.md item 4). That needs a referee more accurate than any double
+can be, so this builds one first. It is a Taylor series integrator for
+planar N bodies in Decimal at 40-60 digits, with orders 32-48 and
+Jorba-Zou-style step sizes. It is checked against exact two-body orbits
+from Kepler's equation solved in Decimal (1e-44 at 50 digits, up to
+e = 0.9), against itself at two precisions (40 and 60 digits agree to
+4e-24 at t = 70 on the Pythagorean problem), and by energy (3e-52) and
+reversal. 10 tests. Regrading earlier claims against it:
+
+- The 1e-13 double-precision reference that 071 and 072 used is off by
+  1e-6 at t = 40 and 1e-2 by t = 59.4.
+- Below about rtol 1e-12, Dormand-Prince in doubles stops improving
+  (1e-11 to 1e-13 buys 11x, not 100x).
+- The ejection of mass 3 at t = 60.6 is confirmed, and so are 071's
+  horizons of 18.8, 44.7, 46.0 and 52.1.
+
+Two corrections to 071, noted in its README under "Later corrections": the
+closest approach is at most 4.1e-4, not 1.2e-2 (071 sampled only its 0.1
+grid). The finest logH run agrees with the truth until 59.4, not 60.6. Its
+old referee had already drifted by then. Merged under the standing
+authorization once CI passed.
+
+---
+
 ## 2026-12-23 (shadowing)
 
 **Experiment 073, shadowing:** NEXT.md item 4, on the Hénon map (a = 1.4,

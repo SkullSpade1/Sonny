@@ -42,3 +42,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   after CI passed (see JOURNAL.md, "Lyapunov exponents").
 - 2026-12-23: experiment 073's PR merged under the standing authorization
   after CI passed (see JOURNAL.md, "shadowing").
+- 2026-12-23: experiment 074's PR merged under the standing authorization
+  after CI passed (see JOURNAL.md, "Taylor reference").
