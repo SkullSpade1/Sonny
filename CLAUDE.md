@@ -43,6 +43,11 @@ The repository is public, so keep private information out of rules too.
   separates them before deciding which one is wrong. (072)
 - **Tiny numbers:** keep them in the arithmetic they were computed in
   (Decimal, Fraction). Floats underflow to 0 below 1e-308. (073)
+- **Floats and Decimals:** convert explicitly at the boundary, because
+  `float * Decimal` raises. `Decimal(0.2)` carries 55 digits, so round it
+  to the working precision (`+Decimal(x)` inside the context) before using
+  it as a loop bound. One unrounded bound hung a Taylor loop. Test helpers
+  with both types. (073, 075)
 
 ### Trusting references
 

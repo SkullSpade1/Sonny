@@ -4,6 +4,46 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-23 (shadowing the three-body orbit)
+
+**Experiment 075, flow-shadow:** NEXT.md item 4. Cheap Dormand-Prince runs
+of the Pythagorean problem were refined, with 12x12 segment Jacobians, into
+true orbits. Each Newton step takes the minimum-norm correction, solved as a
+block-tridiagonal system in O(N), with per-segment re-timing (Quinlan &
+Tremaine). Errors are measured first in doubles, then with 074's Taylor
+flow at 34 digits. The referee is a 40-digit integration from the refined
+start. 10 tests. Findings: the rtol 1e-6 run, whose own start goes wrong
+at t = 18.8, stays within 3.6e-3 of a true orbit to t = 30. The 1e-7 run
+(wrong at 27.8) stays within 3.4e-4 to t = 40, and the 1e-8 run (wrong at
+40.2) within 3.7e-5 to t = 50. The shadow distance is flat in time and
+falls 10x per decade of tolerance. The referee reproduces each refined
+orbit to 1e-20 or better. At rtol 1e-6 the shadow distance exceeds the
+4.1e-4 closest approach, so that run is faithful to the large-scale motion
+but not to the encounter's geometry.
+
+Mistakes and what they taught:
+
+- The first refinement accepted a Newton step only if it lowered the
+  largest one-step error. On long windows Newton first makes that error
+  *worse* (6e-6 to 3e-5) and then collapses it (1.6e-9), so the guard
+  stalled. It now takes full steps unless the error grows more than 10x.
+- With uniform 0.2 segments and no re-timing, the 1e-6 and 1e-7 runs
+  could not be refined at all, and the error grew at the t = 15.8
+  encounter. Cutting encounter segments into 8 and re-timing fixed both.
+- A `float * Decimal` TypeError (the same family as 073's mixed-type
+  distance bug).
+- A hang: re-timed segment lengths became `Decimal(float)` with 55
+  digits, and 074's `Taylor.run` loop `while t < t_end` can never reach a
+  bound with more digits than its working precision. Found when the test
+  suite ran past 10 minutes. Fixed by rounding the lengths to the working
+  precision.
+
+The last two became one CLAUDE.md rule ("Floats and Decimals"), and the
+retimed short-window test covers the hang. Merged under the standing
+authorization once CI passed.
+
+---
+
 ## 2026-12-23 (learning from mistakes)
 
 **Process: CLAUDE.md.** The owner asked for a standing, automatic way to
