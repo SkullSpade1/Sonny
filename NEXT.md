@@ -22,11 +22,12 @@ Ranked candidates for the next run.
    product mod a small prime with an NTT product mod the same prime: a
    cheap probabilistic certificate). Measure how many bits each recovers
    without ever accepting a wrong answer.
-4. **Measuring chaos directly: Lyapunov exponents**: 071 saw the prediction
-   horizon grow by ~9 time units per decade of tolerance on the Pythagorean
-   problem, from just two points. Measure the maximal Lyapunov exponent
-   properly (tangent-map / variational equations, with Benettin
-   renormalisation) for the Pythagorean problem and for a perturbed
-   figure-eight (stable, so the exponent should be ~0), and check it against
-   the horizon-vs-tolerance slope across many tolerances. The two
-   estimates are independent, so each can referee the other.
+4. **Shadowing: is there a true orbit near the wrong one?** 072 showed every
+   Pythagorean run is wrong after a computable time. The shadowing lemma
+   (Hammel, Yorke & Grebogi) says a true orbit may still stay close to a
+   noisy numerical one for much longer. Implement a refinement-based
+   shadowing check on a chaotic map first (the standard map or Henon, where
+   exact rational arithmetic can referee it), measure shadowing distance and
+   duration against noise level, then try short segments of the Pythagorean
+   orbit using 072's tangent machinery. Expect glitches at close
+   encounters, where the hyperbolicity the lemma needs fails.

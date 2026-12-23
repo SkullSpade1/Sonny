@@ -110,6 +110,7 @@ experiments/         numbered, self-contained experiments
 | 069 | [integrators](experiments/069-integrators/) | Euler, Verlet, RK4, Yoshida on Kepler orbits: order vs conservation, exact shadow energies, and RK4's equal-cost collapse. |
 | 070 | [adaptive](experiments/070-adaptive/) | Adaptive Dormand-Prince vs naive adaptive Verlet vs the logH leapfrog on e = 0.99 orbits: adapting through time keeps symplecticity and hits roundoff. |
 | 071 | [three-body](experiments/071-three-body/) | Figure-eight and Pythagorean three-body problems: an oracle built from symmetry and agreement, and chaos as a prediction horizon. |
+| 072 | [lyapunov](experiments/072-lyapunov/) | Lyapunov growth from tangent equations and shadow orbits, checked on known answers; the growth curve predicts 071's horizons. |
 
 ## Running things
 
