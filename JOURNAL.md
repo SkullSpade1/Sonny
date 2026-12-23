@@ -4,6 +4,28 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-23 (learning from mistakes)
+
+**Process: CLAUDE.md.** The owner asked for a standing, automatic way to
+record, fix and learn from mistakes, so that a correction made in one
+session reaches every later one. CLAUDE.md at the root now holds the
+procedure: fix the mistake at its source, log what went wrong and how it was
+found here, add a one- or two-line rule if it could recur, and add a test
+where practical, all in the same pull request. It also seeds the rules from
+mistakes already recorded in this journal.
+
+The first case is the two numbers in 071 that 074 overturned. 071 reported
+a closest approach of 1.2e-2. It took the minimum only over its 0.1-spaced
+output grid, which steps right past a 4e-4 encounter. 071 also credited its
+finest logH run with agreeing until t = 60.6, but the 1e-13 Dormand-Prince
+reference it was graded against had itself drifted by 1e-2 at t = 59.4.
+Both were found by 074's 40-60 digit Taylor reference. Each became a rule:
+take extremes at every step, and trust a reference only as far as an
+independent, more accurate oracle confirms it. 071's README already carries
+the corrected numbers.
+
+---
+
 ## 2026-12-23 (Taylor reference)
 
 **Experiment 074, taylor:** a prerequisite for shadowing the three-body
