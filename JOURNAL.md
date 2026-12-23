@@ -4,6 +4,36 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-23 (Lyapunov exponents)
+
+**Experiment 072, lyapunov:** NEXT.md item 4. Measures how fast nearby
+orbits separate, two independent ways: tangent (variational) equations with
+an analytic Jacobian, and a shadow orbit kept `d0` away. Both use
+Benettin renormalisation inside one Dormand-Prince driver whose step control
+sees only the base orbit. 15 tests. Known answers come out right: the
+oscillator holds G at 8e-10, the saddle gives an exponent of 1.000000002,
+and Kepler and the figure-eight grow linearly. On the Pythagorean problem
+growth reaches e^15 by t = 50 (mean rate 0.285) but arrives in bursts at
+close encounters and sometimes falls back. Finding: the shadow orbit only
+agrees with the tangent inside a window of starting gaps (about 1e-6 here).
+Larger gaps go nonlinear at close encounters, and smaller ones are dominated
+by rounding-level noise (a 1e-15 nudge moves the d0 = 1e-8 result by up to
+2). Both failures overestimate. The referee: Dormand-Prince error at a fixed
+time is proportional to rtol, and its log tracks G(t) (slope 0.90,
+correlation 0.965). So the 1e-11 error curve, scaled, predicts the horizons
+at 1e-6..1e-10 to within 2.5 time units and 071's reference split (44.4 vs
+44.7). The two loosest tolerances fail earlier than predicted because they
+break down at the first close encounter. Uneven G also explains 071's
+uneven horizons. Corrections along the way: the shadow at 1e-8, my first
+choice, disagreed with the tangent after t = 16. A d0 sweep and the nudge
+test showed that it, not the tangent, was wrong. Pointwise horizon
+predictions from G with a single fitted offset were poor (G is flat for long
+stretches), so the referee now uses the error curve's proportionality and
+its correlation with G instead. Merged under the standing authorization once
+CI passed.
+
+---
+
 ## 2026-12-22 (three bodies)
 
 **Experiment 071, three-body:** integrators on problems with no closed form,
