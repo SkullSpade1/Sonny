@@ -38,3 +38,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   after CI passed (see JOURNAL.md, "adaptive steps").
 - 2026-12-22: experiment 071's PR merged under the standing authorization
   after CI passed (see JOURNAL.md, "three bodies").
+- 2026-12-23: experiment 072's PR merged under the standing authorization
+  after CI passed (see JOURNAL.md, "Lyapunov exponents").
