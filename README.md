@@ -112,6 +112,7 @@ experiments/         numbered, self-contained experiments
 | 071 | [three-body](experiments/071-three-body/) | Figure-eight and Pythagorean three-body problems: an oracle built from symmetry and agreement, and chaos as a prediction horizon. |
 | 072 | [lyapunov](experiments/072-lyapunov/) | Lyapunov growth from tangent equations and shadow orbits, checked on known answers; the growth curve predicts 071's horizons. |
 | 073 | [shadowing](experiments/073-shadowing/) | Hénon map: a wrong double-precision orbit is shadowed by a true one, found by Newton refinement and refereed by direct high-precision iteration; failures sit at near-tangencies. |
+| 074 | [taylor](experiments/074-taylor/) | Taylor-series N-body integrator in 40-60 digit Decimal: a Pythagorean reference with 20+ correct digits to t = 70, used to regrade 071 and 072. |
 
 ## Running things
 

@@ -142,3 +142,18 @@ python3 main.py --long   # adds the finest logH run, ~15 minutes
 ```sh
 python3 -m unittest discover -v
 ```
+
+## Later corrections (from 074)
+
+074 integrated the Pythagorean problem with a Taylor series method at 40-60
+digits, a reference with more than 20 correct digits to t = 70. Graded
+against it, two numbers above change:
+
+- **Closest approach.** The closest approach is at most 4.1e-4, not 1.2e-2.
+  This experiment measured only on its 0.1-spaced grid.
+- **Finest logH horizon.** The finest logH run (h = 2e-4) agrees with the
+  true orbit until t = 59.4, not 60.6. The 1e-13 reference was itself off
+  by 1e-2 by t = 59.4.
+
+The other horizons and the ejection of mass 3 at t = 60.6 are confirmed.
+
