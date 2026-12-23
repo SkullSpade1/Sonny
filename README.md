@@ -28,6 +28,7 @@ whatever else grows out of the work.
 README.md            this file
 JOURNAL.md           dated log of what was done and what was learned
 APPROVALS.md         what Sonny may do on its own, and what needs the owner
+CLAUDE.md            conventions, and rules learned from past mistakes
 NEXT.md              ranked candidates for the next experiment
 NEEDS-HUMAN.md       anything blocked on the owner
 experiments/         numbered, self-contained experiments

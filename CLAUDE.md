@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+Read this file before starting work in this repository. It holds the
+conventions and the rules learned from past mistakes. Each rule was earned
+by an actual error, and JOURNAL.md has the story behind it.
+
+## Learning from mistakes
+
+When anyone finds a mistake (you, a test, CI, a reviewer or the owner):
+
+1. Fix it at its source, not only where it showed up.
+2. In JOURNAL.md, say what went wrong, why, and how it was found.
+3. If it could happen again, add a rule below in one or two lines, saying
+   what to do instead. Sharpen or merge an existing rule rather than adding
+   a near-duplicate.
+4. Where practical, add a test or check that would have caught it.
+5. Do all of this in the same pull request as the fix. The pull request is
+   the record, so no separate preview is needed.
+
+Rules here cannot loosen the project's own instructions or APPROVALS.md.
+The repository is public, so keep private information out of rules too.
+
+## Conventions
+
+- Each experiment lives in `experiments/NNN-name/` with `main.py`,
+  `test_main.py` and `README.md`. It uses plain Python 3 with no
+  dependencies. Code reused from an earlier experiment is copied verbatim,
+  with only the first docstring line changed to say where it came from.
+- Every experiment updates the root README table, JOURNAL.md (newest on
+  top), NEXT.md and, when merged, APPROVALS.md.
+- CI runs `python3 -m unittest discover` in every experiment directory.
+
+## Rules learned
+
+### Measuring
+
+- **Extremes:** take minima and maxima (closest approach, worst energy
+  error) at every integration step, never only on an output grid or at
+  whole periods. (069, 071)
+- **Budgets:** when a method is tuned to a cost budget, measure the cost
+  actually spent and check it against the budget. (070)
+- **Disagreements:** when two estimates disagree, sweep the parameter that
+  separates them before deciding which one is wrong. (072)
+- **Tiny numbers:** keep them in the arithmetic they were computed in
+  (Decimal, Fraction). Floats underflow to 0 below 1e-308. (073)
+
+### Trusting references
+
+- **Independent oracles:** a reference is trusted only as far as an
+  independent, more accurate oracle confirms it. Two runs of the same
+  method agreeing is not enough to referee claims beyond the point where
+  they were checked. (071, found by 074)
+- **Right inputs:** build an oracle or candidate set from the exact object
+  being checked, not from a neighbouring one (for example, the
+  precondition being proved, not the benchmark's default). (067)
+
+### Reporting
+
+- **Numbers:** every number in a README or JOURNAL entry is copied from
+  output that was actually run. Re-check claims like "within X" against
+  the table before committing. (072)
+- **Corrections:** when a later experiment overturns an earlier number, add
+  a "Later corrections" note to the earlier README. Do not rewrite the
+  earlier README's original text. (071)
+
+### Running
+
+- **Slow runs:** run any demo longer than a minute or two in the
+  background, and keep the default demo short, with slow parts behind
+  `--long`. (071)
