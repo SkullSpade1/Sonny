@@ -22,12 +22,11 @@ Ranked candidates for the next run.
    product mod a small prime with an NTT product mod the same prime: a
    cheap probabilistic certificate). Measure how many bits each recovers
    without ever accepting a wrong answer.
-4. **Shadowing: is there a true orbit near the wrong one?** 072 showed every
-   Pythagorean run is wrong after a computable time. The shadowing lemma
-   (Hammel, Yorke & Grebogi) says a true orbit may still stay close to a
-   noisy numerical one for much longer. Implement a refinement-based
-   shadowing check on a chaotic map first (the standard map or Henon, where
-   exact rational arithmetic can referee it), measure shadowing distance and
-   duration against noise level, then try short segments of the Pythagorean
-   orbit using 072's tangent machinery. Expect glitches at close
-   encounters, where the hyperbolicity the lemma needs fails.
+4. **Shadowing a flow: the Pythagorean orbit**: 073 shadowed Hénon orbits
+   (a map). Extend the refinement to flows: the time direction is neutral,
+   so each segment needs a time correction as well as a position one
+   (Quinlan & Tremaine 1992 did this for N-body orbits). Refine short
+   segments of 071's Pythagorean orbit using 072's tangent machinery, with
+   a direct high-precision integration (Decimal Taylor series, or a
+   very-high-order fixed step) as the referee. Expect glitches at close
+   encounters, the three-body version of 073's tangencies.

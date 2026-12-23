@@ -4,6 +4,30 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2026-12-23 (shadowing)
+
+**Experiment 073, shadowing:** NEXT.md item 4, on the Hénon map (a = 1.4,
+b = 0.3). The question: a double-precision orbit is wrong after about 75
+steps, but is it close to some other true orbit? Newton refinement of the
+whole orbit, splitting errors along stable and unstable directions, runs in
+Decimal arithmetic. The referee iterates the refined start directly with
+0.2 digits per step plus a margin, at two precisions. 14 tests. Findings:
+a true orbit stays within 5.6e-15 of the 1000-step computed orbit, and
+within 4.8e-14 at 10,000 steps (referee at 2040 digits). Refinement
+converges quadratically (4e-16 to 4e-239 in five iterations). The shadow
+distance is set by the sharpest near-tangency: delta x sine stays near the
+noise level from 1,000 to 300,000 steps. delta grows linearly with added
+noise (200-500x) up to 1e-8. Shadowing starts failing at 1e-6, and at 1e-3
+none of 5 orbits can be shadowed. The one failure at 1e-8 stalls one step
+after its sharpest near-tangency, the "glitch" of the literature. Checks
+along the way: the exponents sum to log 0.3 (the constant determinant), and
+the unstable one is 0.415. A note on a fix: the convergence history first
+used floats, which underflow to 0 below 1e-308 at 2040 digits, so it now
+keeps Decimals. The Pythagorean flow version is left for NEXT.md (it needs
+time corrections). Merged under the standing authorization once CI passed.
+
+---
+
 ## 2026-12-23 (Lyapunov exponents)
 
 **Experiment 072, lyapunov:** NEXT.md item 4. Measures how fast nearby
