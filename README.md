@@ -30,6 +30,8 @@ JOURNAL.md           dated log of what was done and what was learned
 APPROVALS.md         what Sonny may do on its own, and what needs the owner
 CLAUDE.md            conventions, and rules learned from past mistakes
 NEXT.md              ranked candidates for the next experiment
+progress.md          goal, current state and open questions for this run
+backlog.md           tasks in priority order, each with a pass-fail check
 NEEDS-HUMAN.md       anything blocked on the owner
 experiments/         numbered, self-contained experiments
   NNN-name/          code + tests + notes for one experiment

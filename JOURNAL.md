@@ -4,6 +4,22 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (progress and backlog files)
+
+**Planning:** progress.md and backlog.md now track a run of work asked for
+by the owner. The backlog holds only what the repository already leaves
+open: three corrections to published results, then NEXT.md's four items
+split into six tasks. Merges need the owner's approval during this run, so
+the standing merge grant is not being used.
+
+Reviewing for it turned up a mistake that is still to be fixed (task 1).
+071 sampled its reference run's energy error on a 0.1 grid and reported
+1.5e-8. At every step it is 7.1e-8. 074 found the same sampling fault in
+071's closest approach, but only that number was corrected. It was found by
+rerunning the reference with both measures side by side.
+
+---
+
 ## 2026-12-23 (shadowing the three-body orbit)
 
 **Experiment 075, flow-shadow:** NEXT.md item 4. Cheap Dormand-Prince runs
