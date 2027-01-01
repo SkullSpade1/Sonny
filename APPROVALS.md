@@ -54,3 +54,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   unchanged.
 - 2027-01-01: PRs #76, #77 and #78 merged under that authority, in that
   order, after CI passed (see JOURNAL.md, "merging the first three").
+- 2027-01-01: PR #79 (backlog task 3) merged under the same authority after
+  CI passed (see JOURNAL.md, "equal-cost comparisons").

@@ -183,3 +183,42 @@ Two tests now compare these extremes with an independent every-step maximum
 (14 tests in all). The copies of `main.py` in 072, 074 and 075
 (`threebody.py`) have the same change. None of them prints `max|dE|`, so
 their results are not affected.
+
+## Later corrections (2027-01-01, equal cost)
+
+Finding 2 called the figure-eight comparison unfair to the other methods,
+because Dormand-Prince spent 1012 force evaluations per period instead of
+600. It is now tuned to the budget over all 100 periods. Sampling the last
+period for the choreography check had also restarted the integrator 300 times
+and cost 5700 evaluations. The samples are now taken inside each step
+without touching the run or its count.
+
+| dopri5 | Evals/T | `max\|dE\|` | `max\|dL\|` | Choreo | Return |
+|---|---|---|---|---|---|
+| published, rtol 1e-7 | 1012 | 5.7e-6 | 4.8e-8 | 3.6e-5 | 2.6e-3 |
+| equal cost, rtol 1.2e-6 | 600 | 6.5e-5 | 5.0e-7 | 4.0e-4 | 3.0e-2 |
+
+**This reverses part of finding 2.** Dormand-Prince does not come out ahead
+on choreography and return. That lead was bought with the extra evaluations.
+At equal cost:
+
+- Yoshida beats it on every measure except linear momentum, which every
+  method keeps to roundoff: about 70x in energy, 3x in choreography and 2x
+  in return.
+- logH beats it about 30x in energy and 2x in return.
+- It is level with plain Verlet. Its choreography and return are slightly
+  better than Verlet's here (4.0e-4 against 5.3e-4, and 3.0e-2 against
+  3.8e-2), but tolerances from 1.1e-6 to 1.3e-6, which spend 600 to 620
+  evaluations, put it on either side of Verlet.
+- RK4 is still worst on energy, choreography and return. Angular momentum is
+  the exception to "worst on every measure": Dormand-Prince's 5.0e-7 is now
+  larger than RK4's 2.7e-7.
+
+So the heading of finding 2, that structure wins at equal cost on the smooth
+orbit, now holds for Dormand-Prince too. The note under Limits about the
+unequal cost no longer applies. Every other number in the output is the same.
+
+Two new tests check that every row is within 5% of budget over 10 periods,
+and that sampling does not change the run (16 tests in all). The copies of
+`main.py` in 072, 074 and 075 (`threebody.py`) have the same change. They do
+not use the figure-eight table, so their results are not affected.

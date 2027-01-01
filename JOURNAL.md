@@ -4,6 +4,38 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (equal-cost comparisons)
+
+**Corrections, backlog task 3:** two tables said "equal cost" and were not.
+Both are now tuned over the whole run, and every row is within 1% of budget.
+
+- **071, a finding reversed.** On the figure-eight, Dormand-Prince spent 1012
+  evaluations per period against 600 and looked best on choreography and
+  return. At 600 its energy error is 6.5e-5 rather than 5.7e-6, its
+  choreography defect 4.0e-4 rather than 3.6e-5, and its return defect 3.0e-2
+  rather than 2.6e-3. Yoshida and logH beat it, and it is level with plain
+  Verlet. RK4 is no longer worst on angular momentum: Dormand-Prince is.
+- **070, no conclusion changed.** Naive adaptive Verlet spent 834 of 1000 at
+  e = 0.99. At 999 its late energy error is 2.0e-2 rather than 3.2e-2, still
+  about 50 times Dormand-Prince's.
+
+Why it happened: 070 tuned on two orbits and assumed the cost would hold,
+but a method that drifts in energy also drifts in cost. 071 reused a fixed
+tolerance that was never tuned, and its sampling restarted the integrator
+300 times in the last period, which was counted as part of the method's
+cost. Both READMEs admitted the mismatch without fixing it. The project
+review found them by comparing the cost columns with the budgets.
+
+CLAUDE.md's "Budgets" rule now says to tune over the whole run and to keep
+sampling out of it. Three new tests: two check every row's cost against its
+budget, and both fail on the old code; the third checks that sampling leaves
+the run unchanged. Long tuning runs start from the two-orbit answer, which
+keeps 070's demo at about a minute. The copies in 071, 072, 074 and 075 are
+updated to stay verbatim. Merged as PR #79 under the owner's merge authority
+once CI passed.
+
+---
+
 ## 2027-01-01 (merging the first three)
 
 **Merges:** the owner gave Claude merge and close authority on all but the

@@ -235,7 +235,7 @@ def run(method, e, orbits, budget):
         evals = n
     elif method == 'dopri5':
         # pick the tolerance whose cost matches the budget (searched once)
-        rtol = dopri_tolerance_for(e, budget)
+        rtol = dopri_tolerance_for(e, budget, orbits)
         res = {}
 
         def obs(t, q, p):
@@ -245,7 +245,7 @@ def run(method, e, orbits, budget):
         t = res['t']
         evals = F.calls
     elif method == 'naive_av':
-        eta = naive_eta_for(e, budget)
+        eta = naive_eta_for(e, budget, orbits)
         res = {}
 
         def obs(t, q, p):
@@ -272,19 +272,23 @@ def run(method, e, orbits, budget):
 _TOL_CACHE = {}
 
 
-def dopri_tolerance_for(e, budget):
+def dopri_tolerance_for(e, budget, orbits=2):
     """The rtol at which dopri5 spends about `budget` evaluations per orbit
-    (bisection on log rtol over a two-orbit trial)."""
-    key = (e, budget)
+    (bisection on log rtol over a trial of `orbits` orbits).  Tune over the
+    run being scored: as its energy drifts, so does its cost per orbit."""
+    key = (e, budget, orbits)
     if key in _TOL_CACHE:
         return _TOL_CACHE[key]
     q0, p0 = Kepler.initial(e)
-    lo, hi = -14.0, -2.0  # log10 rtol
-    for _ in range(18):
+    lo, hi, rounds = -14.0, -2.0, 18  # log10 rtol
+    if orbits > 2:  # long trials are slow: search near the two-orbit answer
+        mid = math.log10(dopri_tolerance_for(e, budget))
+        lo, hi, rounds = mid - 0.3, mid + 0.3, 10
+    for _ in range(rounds):
         mid = (lo + hi) / 2
         F = Counted(Kepler.force)
-        dopri5(F, q0, p0, 2 * 2 * math.pi, rtol=10 ** mid, atol=10 ** mid * 1e-2)
-        if F.calls / 2 > budget:
+        dopri5(F, q0, p0, orbits * 2 * math.pi, rtol=10 ** mid, atol=10 ** mid * 1e-2)
+        if F.calls / orbits > budget:
             lo = mid
         else:
             hi = mid
@@ -292,18 +296,21 @@ def dopri_tolerance_for(e, budget):
     return 10 ** hi
 
 
-def naive_eta_for(e, budget):
+def naive_eta_for(e, budget, orbits=2):
     """The eta at which naive adaptive Verlet takes about `budget` steps per
-    orbit (bisection on log eta over a two-orbit trial)."""
-    key = ('naive', e, budget)
+    orbit (bisection on log eta over a trial of `orbits` orbits)."""
+    key = ('naive', e, budget, orbits)
     if key in _TOL_CACHE:
         return _TOL_CACHE[key]
     q0, p0 = Kepler.initial(e)
-    lo, hi = -6.0, 0.0  # log10 eta
-    for _ in range(30):
+    lo, hi, rounds = -6.0, 0.0, 30  # log10 eta
+    if orbits > 2:  # long trials are slow: search near the two-orbit answer
+        mid = math.log10(naive_eta_for(e, budget))
+        lo, hi, rounds = mid - 0.3, mid + 0.3, 10
+    for _ in range(rounds):
         mid = (lo + hi) / 2
-        _, _, steps = naive_adaptive_verlet(Kepler.force, q0, p0, 4 * math.pi, 10 ** mid)
-        if steps / 2 > budget:
+        _, _, steps = naive_adaptive_verlet(Kepler.force, q0, p0, orbits * 2 * math.pi, 10 ** mid)
+        if steps / orbits > budget:
             lo = mid
         else:
             hi = mid
@@ -352,7 +359,7 @@ def main():
             print(f'  {m:<9} {r["evals"]:>11.0f} {r["first"]:>14.1e} {r["last"]:>13.1e} '
                   f'{r["shape"]:>10.1e} {r["pos"]:>9.1e} {r["dL"]:>9.1e}')
         print(f'  (first / last = the first and last tenth of the run; '
-              f'dopri5 rtol tuned to the budget: {dopri_tolerance_for(e, budget):.1e})')
+              f'dopri5 rtol tuned to the budget: {dopri_tolerance_for(e, budget, orbits):.1e})')
         print()
 
     print('time reversibility, e = 0.9, two orbits out and back:')

@@ -23,7 +23,7 @@ main.py; Dormand-Prince comes from adaptive.py unchanged.
 """
 import math
 
-from adaptive import Counted, dopri5
+from adaptive import Counted, dopri5, dp_step
 from integrators import rk4, verlet, yoshida4
 
 # ---------------------------------------------------------------------------
@@ -287,51 +287,18 @@ def main(long=False):
     print()
     orbits = 100
     budget = 600  # force evaluations per period
+    rtol = None  # the one dopri5 was tuned to
     print(f'figure-eight, {orbits} periods, ~{budget} force evaluations per period:')
     print(f'  {"method":<9} {"evals/T":>8} {"max|dE|":>9} {"max|dL|":>9} '
           f'{"max|dP|":>9} {"choreo @end":>12} {"return @end":>12}')
     for method in ('verlet', 'yoshida4', 'rk4', 'dopri5', 'logh'):
-        obs, worst = conservation(sys, q0, v0)
-        samples = []
-        if method in ('verlet', 'yoshida4', 'rk4'):
-            per = {'verlet': 1, 'yoshida4': 3, 'rk4': 4}[method]
-            n_per = budget // per
-            # round to a multiple of 3 so the choreography shift is exact
-            n_per -= n_per % 3
-            h = T / n_per
-            last = []
-
-            def ob(t, q, v):
-                obs(t, q, v)
-                if t > (orbits - 1) * T - 1e-9:
-                    last.append((t, q))
-            q, v, evals = fixed(method, sys, q0, v0, h, n_per * orbits, observe=ob)
-            ev = evals / orbits
-            samples = last
-        elif method == 'dopri5':
-            from adaptive import Counted as C
-            q, v = q0, v0
-            rtol = 1e-7
-            F = C(sys.accel)
-            q, v, _, _ = dopri5(F, q0, v0, (orbits - 1) * T, rtol=rtol,
-                                atol=rtol * 1e-2, observe=obs)
-            n = 300
-            for k in range(n):
-                q, v, _, _ = dopri5(F, q, v, T / n, rtol=rtol, atol=rtol * 1e-2,
-                                    observe=obs)
-                samples.append(((orbits - 1) * T + (k + 1) * T / n, q))
-            ev = F.calls / orbits
-        else:
-            h = logh_h_for(sys, q0, v0, T, budget)
-            q, v, t, steps = logh_nbody(sys, q0, v0, orbits * T, h, observe=obs)
-            ev = steps / orbits
-            samples = None
-        ch = (choreography_defect(samples, T) if samples and len(samples) > 3
-              else float('nan'))
-        print(f'  {method:<9} {ev:>8.0f} {worst["E"]:>9.1e} {worst["L"]:>9.1e} '
-              f'{worst["P"]:>9.1e} {ch:>12.1e} {return_defect(q0, v0, q, v):>12.1e}')
+        r = fig8_run(method, orbits, budget)
+        rtol = r.get('rtol', rtol)
+        print(f'  {method:<9} {r["evals"]:>8.0f} {r["E"]:>9.1e} {r["L"]:>9.1e} '
+              f'{r["P"]:>9.1e} {r["choreo"]:>12.1e} {r["return"]:>12.1e}')
     print('  (choreography defect over the last period; logh lands on its own '
-          'time grid, so only its return is scored)')
+          'time grid, so only its return is scored; dopri5 rtol tuned to the '
+          f'budget: {rtol:.1e})')
 
     print()
     print('Pythagorean problem (masses 3, 4, 5 at rest), to t = 70:')
@@ -367,6 +334,61 @@ def main(long=False):
               f'{res["horizon"]:>13} {res["dE"]:>9.1e} {res["ejected"]:>8}')
 
 
+def fig8_run(method, orbits, budget):
+    """Run one method on the figure-eight at ~budget force evaluations per
+    period.  Returns the evaluations spent per period, the worst drift of E,
+    L and P, the choreography defect of the last period and the return
+    defect at the end."""
+    sys, q0, v0 = figure_eight()
+    T = FIG8_PERIOD
+    obs, worst = conservation(sys, q0, v0)
+    samples = []
+    if method in ('verlet', 'yoshida4', 'rk4'):
+        per = {'verlet': 1, 'yoshida4': 3, 'rk4': 4}[method]
+        n_per = budget // per
+        # round to a multiple of 3 so the choreography shift is exact
+        n_per -= n_per % 3
+        h = T / n_per
+
+        def ob(t, q, v):
+            obs(t, q, v)
+            if t > (orbits - 1) * T - 1e-9:
+                samples.append((t, q))
+        q, v, evals = fixed(method, sys, q0, v0, h, n_per * orbits, observe=ob)
+    elif method == 'dopri5':
+        rtol = dopri_rtol_for(sys, q0, v0, orbits * T, budget * orbits)
+        F = Counted(sys.accel)
+        n = 300
+        prev = (0.0, q0 + v0)
+
+        def ob(t, q, v):
+            # Sample inside each step with a shorter step from its start.
+            # That is only for scoring, so it is not counted and does not
+            # touch the run.
+            nonlocal prev
+            obs(t, q, v)
+            ta, ya = prev
+            while len(samples) <= n:
+                tg = (orbits - 1 + len(samples) / n) * T
+                if tg > t + 1e-9:
+                    break
+                y, _, _ = dp_step(sys.accel, ya, tg - ta)
+                samples.append((tg, y[:len(q)]))
+            prev = (t, q + v)
+        q, v, _, _ = dopri5(F, q0, v0, orbits * T, rtol=rtol, atol=rtol * 1e-2,
+                            observe=ob)
+        evals = F.calls
+    else:
+        h = logh_h_for(sys, q0, v0, T, budget)
+        q, v, t, evals = logh_nbody(sys, q0, v0, orbits * T, h, observe=obs)
+    ch = choreography_defect(samples, T) if len(samples) > 3 else float('nan')
+    out = {'evals': evals / orbits, 'E': worst['E'], 'L': worst['L'],
+           'P': worst['P'], 'choreo': ch, 'return': return_defect(q0, v0, q, v)}
+    if method == 'dopri5':
+        out['rtol'] = rtol
+    return out
+
+
 def logh_h_for(sys, q0, v0, T, budget):
     """Fictitious step giving ~budget steps per period (bisection)."""
     lo, hi = -6.0, 0.0
@@ -374,6 +396,19 @@ def logh_h_for(sys, q0, v0, T, budget):
         mid = (lo + hi) / 2
         _, _, _, steps = logh_nbody(sys, q0, v0, T, 10 ** mid)
         if steps > budget:
+            lo = mid
+        else:
+            hi = mid
+    return 10 ** hi
+
+
+def dopri_rtol_for(sys, q0, v0, t_end, evals):
+    """The rtol at which dopri5 spends ~evals force evaluations to t_end
+    (bisection over the whole run)."""
+    lo, hi = -12.0, -4.0
+    for _ in range(18):
+        mid = (lo + hi) / 2
+        if adaptive_rk(sys, q0, v0, t_end, 10 ** mid)[2] > evals:
             lo = mid
         else:
             hi = mid
