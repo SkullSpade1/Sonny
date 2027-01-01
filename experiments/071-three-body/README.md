@@ -157,3 +157,29 @@ against it, two numbers above change:
 
 The other horizons and the ejection of mass 3 at t = 60.6 are confirmed.
 
+
+## Later corrections (2027-01-01)
+
+The same 0.1 grid had also been used for `max|dE|` in the Pythagorean part,
+for the reference run and for the fixed-step rows. The Dormand-Prince and
+logH rows already used every step, so the column mixed two measures. The
+code now takes every extreme at every integration step. Rerunning the demo
+changes these numbers:
+
+| Number | Published | At every step |
+|---|---|---|
+| reference (1e-13), `max\|dE\|` | 1.5e-8 | 7.1e-8 |
+| reference (1e-13), closest approach | 1.2e-2 | 4.1e-4 |
+| Verlet, h = 1e-3, `max\|dE\|` | 1.4e3 | 1.5e3 |
+| Verlet, h = 1e-4, `max\|dE\|` | 2.2e4 | 2.3e4 |
+
+The closest approach now agrees with 074's, which is already noted above.
+Every other number in the output is the same, and so are the findings.
+Finding 3's "about 0.01 apart" is right for the encounter it describes: the
+first one, at t = 1.88, where the 1e-13 reference comes within 9.7e-3. The
+4.1e-4 approach is a later one, at t = 15.8.
+
+Two tests now compare these extremes with an independent every-step maximum
+(14 tests in all). The copies of `main.py` in 072, 074 and 075
+(`threebody.py`) have the same change. None of them prints `max|dE|`, so
+their results are not affected.
