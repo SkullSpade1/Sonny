@@ -22,25 +22,20 @@ A negative result passes a check as long as it is measured and reported.
 
 ### New experiments
 
-6. **Compare that with ICE-style learning.** *(recorded: NEXT.md item 1,
-   second half)* Uses experiment 077.
-   - **Check:** one table gives triples proved, time and candidates tried
-     for both methods on the same eight benchmarks, with no unsound proof.
-
-7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md item 2)*
+7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md item 1)*
    - **Check:** the new experiment gives the bits recovered over 068's
      rule by the a-priori bound and by the residue check, for each method
      and length in 068's table. Against the exact oracle, no wrong product
      is accepted, including products corrupted on purpose.
 
 8. **Shadow 075's runs through the ejection at t = 60.6.** *(recorded:
-   075's limits and NEXT.md item 3)* Uses task 2's every-step distance.
+   075's limits and NEXT.md item 2)* Uses task 2's every-step distance.
    - **Check:** for each of 075's three tolerances over t = 0..70, the
      output gives converged or not, the shadow distance, and the body
      ejected by the cheap run and by its shadow.
 
 9. **Compare integrators by shadow distance at equal cost.** *(recorded:
-   NEXT.md item 3)* Blocked by task 8.
+   NEXT.md item 2)* Blocked by task 8.
    - **Check:** one table gives the cost actually spent (within 5% of each
      other) and the shadow distance for Dormand-Prince, encounter-adapted
      Verlet and logH, and says whether the runs that eject the right body
@@ -104,3 +99,12 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** the README gives the time and number of candidates at
      each size for `sumdown`. Across all eight benchmarks and six seeds the
      referee finds no unsound proof.
+
+6. **Compare that with ICE-style learning.** *(recorded: NEXT.md)* Finished
+   2027-01-01 as experiment 078. Given the same sampled runs, both methods
+   prove all 231 valid triples and refute all 75 invalid ones. ICE tries 1.0
+   million candidates to 077's 2.8 million, and takes 1.6 s to 3.1 s. Without
+   sampled runs ICE gives up on 35 invalid triples.
+   - **Check passed:** one table in the README gives triples proved, time and
+     candidates tried for both methods on the eight benchmarks. The referee
+     finds no unsound proof.

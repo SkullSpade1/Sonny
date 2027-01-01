@@ -4,6 +4,31 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (ICE-style learning)
+
+**Experiment 078, backlog task 6:** 077's guess-and-prune search against a
+learner that proposes one invariant at a time and is told why it fails.
+
+- **Same verdicts.** Given the same sampled runs, both prove all 231 valid
+  triples and refute all 75 invalid ones. 065's referee finds none wrong.
+- **ICE tries fewer candidates:** 1.0 million against 2.8 million, in 1.6 s
+  against 3.1 s. The saving comes from stopping at the first good atom of
+  the last size, so it depends on the order. Shuffled orders give 0.59 to
+  1.94 million.
+- **Sampled runs matter more than the method.** Without them ICE gives up on
+  35 invalid triples and tries 102.6 million candidates.
+
+A mistake found in 077: its README said that the failed `mult` search spends
+almost all its time enumerating relations. Nobody had timed it. It showed up
+when ICE looked at the same 3 million relations in about 2 s. Timed, 173 of
+181 s went on evaluating the relations that fit in every state. 077's README
+has a correction, and CLAUDE.md a rule to time the parts before naming the
+slow one. No test would catch a wrong sentence, so none was added.
+
+Merged as PR #82 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-01 (growing the grammar)
 
 **Experiment 077, backlog task 5:** 067's guesser, starting at one monomial

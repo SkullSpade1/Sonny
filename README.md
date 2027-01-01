@@ -119,6 +119,7 @@ experiments/         numbered, self-contained experiments
 | 075 | [flow-shadow](experiments/075-flow-shadow/) | Shadowing the Pythagorean three-body orbit: minimum-norm Newton with re-timing finds true orbits that stay near wrong Dormand-Prince runs far past their horizons, refereed at 40 digits. |
 | 076 | [dbm](experiments/076-dbm/) | Difference-bound matrices on 060's language: proves `x - y == 0` after `x = y`, held to the same concrete runs; on random programs the relations add almost nothing. |
 | 077 | [growing](experiments/077-growing/) | 067's guesser, one monomial longer each time Houdini fails: proves `sumdown` at five terms, and shows that growing for a false triple is what costs. |
+| 078 | [ice](experiments/078-ice/) | 077 against ICE-style learning from counterexamples: the same 231 proofs from fewer candidates, but only when it also gets sampled runs. |
 
 ## Running things
 

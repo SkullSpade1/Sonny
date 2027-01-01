@@ -49,6 +49,8 @@ The repository is public, so keep private information out of rules too.
 - **Failed searches:** before enlarging a search that failed, check again,
   with fresh samples, that there is something to find. Look into any single
   case that dominates the run time. (077)
+- **Where time goes:** time the parts of a slow run before saying which one
+  is slow. (077, found by 078)
 - **Tiny numbers:** keep them in the arithmetic they were computed in
   (Decimal, Fraction). Floats underflow to 0 below 1e-308. (073)
 - **Floats and Decimals:** convert explicitly at the boundary, because
