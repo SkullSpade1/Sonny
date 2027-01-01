@@ -116,6 +116,65 @@ class TestShadowing(unittest.TestCase):
         self.assertLess(to_refined, 1e-15)
         self.assertLess(to_cheap, 2 * self.res['delta'] + 1e-15)
 
+    def test_every_step_is_never_below_segment_ends(self):
+        steps = [self.dt] * (len(self.cheap) - 1)
+        shadow = M.referee(self.sys, self.res['orbit'][0], 2.0, self.res['steps'],
+                           prec=30, order=24)
+        ends = M.gaps_by_time(shadow, self.cheap, self.res['steps'])
+        inside = M.gaps_inside(self.sys, shadow, self.cheap, steps, self.res['steps'],
+                               1e-5, prec=30, order=24)
+        both = M.every_step(ends, inside)
+        self.assertGreater(len(inside), 2 * len(steps))
+        self.assertGreaterEqual(max(g for _, g in both), max(g for _, g in ends))
+        # the inside points reach each segment end and agree with it there
+        for t, g in ends[1:]:
+            at = min(inside, key=lambda z: abs(z[0] - t))
+            self.assertAlmostEqual(at[0], t, delta=1e-8)
+            self.assertAlmostEqual(at[1], g, delta=1e-12)
+
+    def test_a_peak_inside_a_segment_is_seen(self):
+        # one segment through the t = 3.8 encounter: the gap peaks
+        # there at over twice its value at t = 4
+        start = list(self.q) + list(self.v)
+        cheap = M.pseudo_orbit_on(self.sys, self.q, self.v, [4.0], 1e-5)
+        shadow = M.referee(self.sys, start, 4.0, [4.0], prec=30, order=24)
+        ends = M.gaps_by_time(shadow, cheap, [4.0])
+        inside = M.gaps_inside(self.sys, shadow, cheap, [4.0], [4.0], 1e-5, prec=30, order=24)
+        t, gap, _, _ = max(inside, key=lambda z: z[1])
+        self.assertGreater(gap, 2 * max(g for _, g in ends))
+        # independent check of the peak: both orbits integrated straight to it
+        seen = []
+        M.dopri5(self.sys.accel, self.q, self.v, 4.0, rtol=1e-5, atol=1e-7,
+                 observe=lambda s, q, v: seen.append((s, q)))
+        s, q = min(seen, key=lambda z: abs(z[0] - t))
+        true = M.taylor_flow(M.Taylor(self.sys.m, prec=30, order=24),
+                             [Decimal(x) for x in start], s)
+        self.assertAlmostEqual(gap, max(abs(float(a) - b) for a, b in zip(true[:6], q)),
+                               delta=1e-12)
+
+    def test_closest_encounter_matches_direct_integration(self):
+        start = list(self.q) + list(self.v)
+        cheap = M.pseudo_orbit_on(self.sys, self.q, self.v, [2.0], 1e-5)
+        shadow = [[Decimal(x) for x in start]]
+        t, _, apart, pair_gap = min(
+            M.gaps_inside(self.sys, shadow, cheap, [2.0], [2.0], 1e-5, prec=30, order=24),
+            key=lambda z: z[2])
+        seen = []
+        M.dopri5(self.sys.accel, self.q, self.v, 2.0, rtol=1e-5, atol=1e-7,
+                 observe=lambda s, q, v: seen.append((s, q)))
+        s, q = min(seen, key=lambda z: self.sys.min_distance(z[1]))
+        self.assertAlmostEqual(t, s, delta=1e-12)
+        self.assertAlmostEqual(apart, self.sys.min_distance(q), delta=1e-15)
+        true = [float(x) for x in M.taylor_flow(
+            M.Taylor(self.sys.m, prec=30, order=24), shadow[0], s)[:6]]
+        i, j = min(((0, 1), (0, 2), (1, 2)),
+                   key=lambda p: (q[2 * p[0]] - q[2 * p[1]]) ** 2
+                   + (q[2 * p[0] + 1] - q[2 * p[1] + 1]) ** 2)
+        direct = max(abs((true[2 * j + c] - true[2 * i + c]) - (q[2 * j + c] - q[2 * i + c]))
+                     for c in (0, 1))
+        self.assertAlmostEqual(pair_gap, direct, delta=1e-12)
+        self.assertGreater(pair_gap, 1e-9)
+
     def test_a_true_orbit_barely_moves(self):
         truth = M.referee(self.sys, list(self.q) + list(self.v), 1.0, self.dt, prec=30, order=24)
         res = M.refine_flow(self.sys, [[float(x) for x in p] for p in truth], self.dt,

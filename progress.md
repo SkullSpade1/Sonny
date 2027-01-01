@@ -39,9 +39,14 @@ draft pull requests are waiting for review.
   reference energy error, 1.5e-8, was sampled on a 0.1 grid. Taken at every
   step it is 7.1e-8. Task 1 fixed it, along with two Verlet rows and two
   statements in 072.
-- Tasks finished: 1 of 9. Draft pull requests waiting for review: 2 (the
-  one that adds these files, and task 1). A third stops the run.
-- Next: task 2.
+- Task 2 found that 075's published shadow distances hold at every step,
+  but two statements built on them were wrong. Both are corrected.
+- Tasks finished: 2 of 9. The run stopped on 2027-01-01 with three drafts
+  waiting for review. The owner then gave Claude merge authority, and the
+  three were merged in order: #76 (these files), #77 (task 1) and #78
+  (task 2). No pull request is waiting.
+- Next: task 3, making the equal-cost comparisons in 070 and 071 equal. It
+  has not been started.
 
 ## Decisions I made
 
@@ -51,7 +56,10 @@ draft pull requests are waiting for review.
   without asking.
 - Each task gets the simplest version that meets its check, on a new branch
   with a draft pull request. Only observed results are reported.
-- These need the owner's approval: merging, force-pushing, deleting data,
+- Claude may merge and close pull requests, for "all but the most critical
+  decisions" (2027-01-01). This replaces the merge approval first set for
+  this run.
+- These still need the owner's approval: force-pushing, deleting data,
   changing CI or permissions, spending money or using paid APIs,
   publishing, deploying, contacting anyone, changing the goal, scope or
   architecture, and touching credentials.
@@ -64,19 +72,18 @@ draft pull requests are waiting for review.
 
 ### Choices Claude made
 
-- The newer approval list wins over the 2026-12-21 merge grant for this
-  run, so nothing is merged. APPROVALS.md is unchanged.
+- "The most critical decisions" is read as anything on the approval list
+  above. A pull request that needs one of those waits for the owner.
 - Corrections to published results come before new experiments.
 - The new experiments come from [NEXT.md](NEXT.md), in its order. Items too
   big for one pull request are split.
 - Each task branch starts from the previous one, and its pull request
-  targets that branch. This is because nothing merges during the run and
-  every task edits these two files. Merge them oldest first.
+  targets that branch, when that one is not merged yet. Tasks 1 and 2 were
+  stacked this way and merged oldest first, with merge commits so that no
+  branch had to be rewritten. Otherwise a task starts from `main`.
 
 ## Open questions
 
 1. Is the definition of done above right?
-2. Does the new approval list replace the 2026-12-21 merge grant for good,
-   or only for this run? If for good, APPROVALS.md needs updating.
-3. The root README says Sonny is built on Nous Research's stack. Is that
+2. The root README says Sonny is built on Nous Research's stack. Is that
    still true? Nothing in the repository confirms or contradicts it.

@@ -48,3 +48,9 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   after CI passed (see JOURNAL.md, "learning from mistakes").
 - 2026-12-23: experiment 075's PR merged under the standing authorization
   after CI passed (see JOURNAL.md, "shadowing the three-body orbit").
+- 2027-01-01: the owner first asked to approve every merge in the current
+  run, then gave Claude merge and close authority "on all but the most
+  critical decisions". The limits under "Still needs the owner" are
+  unchanged.
+- 2027-01-01: PRs #76, #77 and #78 merged under that authority, in that
+  order, after CI passed (see JOURNAL.md, "merging the first three").

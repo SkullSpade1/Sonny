@@ -37,6 +37,7 @@ The referee is 074's integrator again: start from the refined p_0 and
 integrate at 40 digits, with no reference to the refinement, and measure how
 far that true orbit ever gets from the cheap run.
 """
+import math
 import sys as _sys
 from decimal import Decimal, localcontext
 
@@ -384,6 +385,59 @@ def gaps_by_time(a, b, dt, d=6):
             for t, pa, pb in zip(times, a, b)]
 
 
+def taylor_at(tay, state, times):
+    """Positions of the true orbit from `state` at increasing times (floats
+    or Decimals, all >= 0), read off the Taylor polynomials."""
+    d = len(state) // 2
+    with localcontext() as ctx:
+        ctx.prec = tay.prec
+        q, v = list(state[:d]), list(state[d:])
+        t, out, todo = Decimal(0), [], [+Decimal(s) for s in times]
+        while len(out) < len(todo):
+            X, V = tay.coefficients(q, v)
+            h = tay.step_size(X, V)
+            while len(out) < len(todo) and todo[len(out)] <= t + h:
+                out.append([tay.evaluate(x, todo[len(out)] - t) for x in X])
+            q = [tay.evaluate(x, h) for x in X]
+            v = [tay.evaluate(u, h) for u in V]
+            t += h
+    return out
+
+
+def gaps_inside(sys, shadow, cheap, steps, retimed, rtol, prec=40, order=32, d=6):
+    """Compare the two orbits at every integration step of the cheap run, not
+    only at segment ends: [(shadow time, gap, apart, pair_gap)].  gap is the
+    position gap of gaps_by_time, apart is the distance between the cheap
+    run's two closest bodies, and pair_gap is how far that pair's separation
+    vector is from the shadow's (largest component).
+
+    Each segment of the cheap run is repeated from its start, which
+    reproduces it exactly.  A step at fraction s of the cheap segment is
+    paired with the shadow at fraction s of the re-timed segment, so at a
+    segment end the pairing is the one gaps_by_time uses."""
+    tay = Taylor(sys.m, prec=prec, order=order)
+    starts = grid_times(retimed, len(retimed))
+    out = []
+    for k, (h, hr) in enumerate(zip(steps, retimed)):
+        seen = []
+        dopri5(sys.accel, tuple(cheap[k][:d]), tuple(cheap[k][d:]), h, rtol=rtol,
+               atol=rtol * 1e-2, observe=lambda t, q, v: seen.append((t / h, q)))
+        times = [Decimal(s) * Decimal(hr) for s, _ in seen]
+        for t, (_, q), true_q in zip(times, seen, taylor_at(tay, shadow[k], times)):
+            off = [float(a - Decimal(b)) for a, b in zip(true_q, q)]
+            apart, i, j = min((math.hypot(q[2 * j] - q[2 * i], q[2 * j + 1] - q[2 * i + 1]), i, j)
+                              for i in range(d // 2) for j in range(i + 1, d // 2))
+            out.append((starts[k] + float(t), max(abs(x) for x in off), apart,
+                        max(abs(off[2 * j + c] - off[2 * i + c]) for c in (0, 1))))
+    return out
+
+
+def every_step(ends, inside):
+    """All measured (time, gap) points: segment ends, the start included,
+    and the cheap run's steps inside the segments."""
+    return sorted(ends + [(t, g) for t, g, _, _ in inside])
+
+
 # ---------------------------------------------------------------------------
 # Demo
 
@@ -400,6 +454,7 @@ def shadow_run(sys, q0, v0, rtol, t_end, split=True, retime=True, log=None):
     shadow = referee(sys, res['orbit'][0], t_end, res['steps'])
     truth = referee(sys, list(q0) + list(v0), t_end, steps)
     return {'res': res, 'segments': len(steps),
+            'inside': gaps_inside(sys, shadow, cheap, steps, res['steps'], rtol),
             'to_cheap': gaps_by_time(shadow, cheap, res['steps']),
             'to_refined': max(g for _, g in gaps_by_time(shadow, res['orbit'], res['steps'])),
             'same_start': gaps_by_time(truth, cheap, steps)}
@@ -429,7 +484,13 @@ def main(long=False):
               + ''.join(f'{nearest(out["same_start"], t):>7.0e}' for t in times))
         print('      shadowing true orbit          '
               + ''.join(f'{nearest(out["to_cheap"], t):>7.0e}' for t in times))
-        print(f'    shadow distance (max) {max(g for _, g in out["to_cheap"]):.1e}')
+        for name, gaps in (('at segment ends', out['to_cheap']),
+                           ('at every step', every_step(out['to_cheap'], out['inside']))):
+            print(f'    shadow distance {name:<16}max {max(g for _, g in gaps):.1e}, '
+                  f'min {min(g for _, g in gaps):.1e}')
+        t, g, apart, pair_gap = min(out['inside'], key=lambda z: z[2])
+        print(f'    closest encounter, t = {t:.1f}: bodies {apart:.1e} apart, shadow {g:.1e} away, '
+              f'separation off by {pair_gap:.1e}')
     if long:
         print('\n  without the two fixes (uniform 0.2 segments, no re-timing), rtol 1e-6:')
         out = shadow_run(sys, q0, v0, 1e-6, 30.0, split=False, retime=False)
