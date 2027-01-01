@@ -22,38 +22,31 @@ A negative result passes a check as long as it is measured and reported.
 
 ### New experiments
 
-4. **Difference-bound matrices on 060's language.** *(recorded: NEXT.md
-   item 1)*
-   - **Check:** a new experiment tests that every concrete state from
-     060's random programs lies inside the abstract one, with no violations.
-     Its README lists which asserts the relational domain proves and
-     intervals cannot, including `x - y == 0` after `x = y`.
-
 5. **Grow 067's guessing grammar when Houdini fails.** *(recorded: NEXT.md
-   item 2, first half)*
+   item 1, first half)*
    - **Check:** the new experiment reports whether `sumdown` is proved,
      with the time and number of candidates at each grammar size. Across
      all eight benchmarks, 065's exact referee finds no unsound proof.
 
-6. **Compare that with ICE-style learning.** *(recorded: NEXT.md item 2,
+6. **Compare that with ICE-style learning.** *(recorded: NEXT.md item 1,
    second half)* Blocked by task 5.
    - **Check:** one table gives triples proved, time and candidates tried
      for both methods on the same eight benchmarks, with no unsound proof.
 
-7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md item 3)*
+7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md item 2)*
    - **Check:** the new experiment gives the bits recovered over 068's
      rule by the a-priori bound and by the residue check, for each method
      and length in 068's table. Against the exact oracle, no wrong product
      is accepted, including products corrupted on purpose.
 
 8. **Shadow 075's runs through the ejection at t = 60.6.** *(recorded:
-   075's limits and NEXT.md item 4)* Uses task 2's every-step distance.
+   075's limits and NEXT.md item 3)* Uses task 2's every-step distance.
    - **Check:** for each of 075's three tolerances over t = 0..70, the
      output gives converged or not, the shadow distance, and the body
      ejected by the cheap run and by its shadow.
 
 9. **Compare integrators by shadow distance at equal cost.** *(recorded:
-   NEXT.md item 4)* Blocked by task 8.
+   NEXT.md item 3)* Blocked by task 8.
    - **Check:** one table gives the cost actually spent (within 5% of each
      other) and the shadow distance for Dormand-Prince, encounter-adapted
      Verlet and logH, and says whether the runs that eject the right body
@@ -100,3 +93,12 @@ A negative result passes a check as long as it is measured and reported.
      600, and 070's naive adaptive Verlet 999 of 1000 at e = 0.99. Tests hold
      every row within 5% on shorter runs and fail on the old code. Both
      READMEs say what changed.
+
+4. **Difference-bound matrices on 060's language.** *(recorded: NEXT.md)*
+   Finished 2027-01-01 as experiment 076. The relational domain proves eight
+   benchmark asserts that intervals cannot, and clears one division alarm.
+   On 3000 random programs it gains 38 asserts over 060, but 37 of those
+   come from better expression handling rather than from relations.
+   - **Check passed:** all 23794 concrete states from 060's random programs
+     lie inside the abstract ones, with no violations. The README lists the
+     asserts, including `x - y == 0` after `x = y`.

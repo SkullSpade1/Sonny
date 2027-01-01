@@ -28,8 +28,9 @@ draft pull requests are waiting for review.
 
 ## Current state
 
-- 75 experiments (001-075) are merged into `main` at `4dbca5a`.
-- All 75 test suites pass on `main`: 1489 tests, about a minute in total,
+- When this run started, 75 experiments (001-075) were merged into `main` at
+  `4dbca5a`. Experiment 076 has been added since.
+- All 75 test suites passed on that commit: 1489 tests, about a minute in total,
   run on 2027-01-01 with Python 3.13. CI on the same commit is green with
   Python 3.12.
 - Before this run there were no open pull requests or issues.
@@ -44,12 +45,17 @@ draft pull requests are waiting for review.
 - Task 3 made the equal-cost tables in 070 and 071 equal. That reversed part
   of a finding in 071: Dormand-Prince's lead on the figure-eight came from
   overspending. 070's conclusions stand.
-- Tasks finished: 3 of 9. The run stopped on 2027-01-01 with three drafts
+- Task 4 added experiment 076, difference-bound matrices. Every concrete
+  state checked lies inside the abstract one. It proves eight benchmark
+  asserts that intervals cannot, but on random programs relations add only
+  one assert beyond better expression handling.
+- Tasks finished: 4 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
-  (task 2). Task 3 followed as #79. No pull request is waiting.
-- Next: task 4, difference-bound matrices on 060's language. It has not been
-  started.
+  (task 2). Task 3 followed as #79 and task 4 as #80. No pull request
+  is waiting.
+- Next: task 5, growing 067's guessing grammar when Houdini fails. It has not
+  been started.
 
 ## Decisions I made
 
