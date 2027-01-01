@@ -205,13 +205,17 @@ def conservation(sys, q0, v0):
 # References on a time grid, and how far they agree
 
 
-def reference_grid(sys, q, v, t_end, rtol, dt_grid):
-    """Dense output the cheap way: integrate grid point to grid point."""
+def reference_grid(sys, q, v, t_end, rtol, dt_grid, observe=None):
+    """Dense output the cheap way: integrate grid point to grid point.
+
+    observe is called after every integration step, for extremes that fall
+    between grid points; its t counts from the last grid point."""
     out = [(0.0, q, v)]
     t = 0.0
     n = round(t_end / dt_grid)
     for k in range(1, n + 1):
-        q, v, _, _ = dopri5(sys.accel, q, v, dt_grid, rtol=rtol, atol=rtol * 1e-2)
+        q, v, _, _ = dopri5(sys.accel, q, v, dt_grid, rtol=rtol, atol=rtol * 1e-2,
+                            observe=observe)
         out.append((k * dt_grid, q, v))
     return out
 
@@ -333,16 +337,13 @@ def main(long=False):
     print('Pythagorean problem (masses 3, 4, 5 at rest), to t = 70:')
     sys, q0, v0 = pythagorean()
     print(f'  E = {sys.energy(q0, v0):.6f}')
-    grids = {}
-    for rtol in (1e-10, 1e-13):
-        grids[rtol] = reference_grid(sys, q0, v0, 70.0, rtol, 0.1)
+    obs, worst = conservation(sys, q0, v0)  # of the 1e-13 run, at every step
+    grids = {1e-10: reference_grid(sys, q0, v0, 70.0, 1e-10, 0.1),
+             1e-13: reference_grid(sys, q0, v0, 70.0, 1e-13, 0.1, observe=obs)}
     hz = agreement_horizon(grids[1e-10], grids[1e-13], 1e-3)
     print(f'  references at rtol 1e-10 and 1e-13 agree to 1e-3 until t = '
           f'{hz if hz is not None else "70 (all of it)"}')
     _, qf, vf = grids[1e-13][-1]
-    obs, worst = conservation(sys, q0, v0)
-    for t, q, v in grids[1e-13]:
-        obs(t, q, v)
     t_esc = next((t for t, q, v in grids[1e-13] if escaper(sys, q, v) is not None), None)
     print(f'  reference (1e-13): first unbound at t = {t_esc}')
     print(f'  reference (1e-13): ejected body = mass '
@@ -398,7 +399,7 @@ def pyth_run(sys, q0, v0, method, setting, ref, t_end=70.0, tol=1e-2):
         h = setting
         per = round(dtg / h)
         for k in range(1, len(ref)):
-            q, v, ev = fixed(method, sys, q, v, dtg / per, per, observe=obs, every=per)
+            q, v, ev = fixed(method, sys, q, v, dtg / per, per, observe=obs)
             evals += ev
             check(k, q)
             if not all(math.isfinite(x) for x in q):
