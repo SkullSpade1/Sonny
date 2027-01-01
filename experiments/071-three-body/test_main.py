@@ -11,8 +11,8 @@ import unittest
 from adaptive import dopri5
 from integrators import rk4, verlet, yoshida4
 from main import (
-    FIG8_PERIOD, NBody, agreement_horizon, choreography_defect, conservation,
-    escaper, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
+    FIG8_PERIOD, NBody, adaptive_rk, agreement_horizon, choreography_defect,
+    conservation, dopri_rtol_for, escaper, fig8_run, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
     reference_grid, return_defect,
 )
 
@@ -126,6 +126,24 @@ class TestIntegrators(unittest.TestCase):
             dt = 0.0025 / (sys.kinetic(v) - E0)
             q = tuple(x + dt * u for x, u in zip(q, v))
         self.assertLess(max(abs(a - b) for a, b in zip(q, q0)), 1e-10)
+
+
+class TestEqualCost(unittest.TestCase):
+    def test_every_figure_eight_row_spends_its_budget(self):
+        for m in ('verlet', 'yoshida4', 'rk4', 'dopri5', 'logh'):
+            spent = fig8_run(m, 10, 600)['evals']
+            self.assertLess(abs(spent / 600 - 1), 0.05, (m, spent))
+
+    def test_sampling_does_not_change_the_dopri5_run(self):
+        r = fig8_run('dopri5', 3, 1500)
+        sys, q0, v0 = figure_eight()
+        T = FIG8_PERIOD
+        rtol = dopri_rtol_for(sys, q0, v0, 3 * T, 4500)
+        q, v, evals = adaptive_rk(sys, q0, v0, 3 * T, rtol)
+        self.assertEqual(r['evals'], evals / 3)
+        self.assertEqual(r['return'], return_defect(q0, v0, q, v))
+        # the sampled curve is the orbit: a real choreography to 1e-5
+        self.assertLess(r['choreo'], 1e-5)
 
 
 class TestPythagorean(unittest.TestCase):

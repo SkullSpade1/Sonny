@@ -107,3 +107,40 @@ python3 main.py
 ```sh
 python3 -m unittest discover -v
 ```
+
+## Later corrections (2027-01-01)
+
+The table above is not at equal cost. Step parameters were tuned on the
+first two orbits, but these methods drift in energy, so their cost per orbit
+drifts too. Naive adaptive Verlet spent 834 of its 1000 evaluations at
+e = 0.99 and 383 of 400 at e = 0.9. The parameters are now tuned over the
+whole run, and every row lands within 1% of its budget. The rows that change:
+
+| e | Method | Evals/orbit | `max\|dE\|` first | `max\|dE\|` last | Ecc drift | Pos err | `max\|dL\|` |
+|---|---|---|---|---|---|---|---|
+| 0.9 | dopri5, was | 392 | 4.3e-4 | 3.8e-3 | 1.1e-3 | 1.7 | 5.6e-4 |
+| 0.9 | dopri5, now | 399 | 3.0e-4 | 3.2e-3 | 9.6e-4 | 1.9 | 5.9e-4 |
+| 0.9 | naive_av, was | 383 | 2.5e-3 | 1.7e-2 | 3.6e-3 | 0.24 | 1.2e-14 |
+| 0.9 | naive_av, now | 400 | 2.2e-3 | 1.5e-2 | 3.0e-3 | 1.3 | 1.3e-14 |
+| 0.99 | dopri5, was | 1026 | 5.3e-5 | 3.4e-4 | 6.5e-6 | 0.74 | 3.0e-6 |
+| 0.99 | dopri5, now | 999 | 5.9e-5 | 3.8e-4 | 7.0e-6 | 0.79 | 3.5e-6 |
+| 0.99 | naive_av, was | 834 | 6.5e-3 | 3.2e-2 | 4.9e-4 | 1.2 | 4.5e-15 |
+| 0.99 | naive_av, now | 999 | 4.3e-3 | 2.0e-2 | 3.0e-4 | 1.5 | 5.2e-15 |
+
+**No conclusion changes.** The ranking by energy error is the same at both
+eccentricities. Two figures in the findings move a little: Dormand-Prince's
+energy error at e = 0.99 is between 6e-5 and 4e-4 (finding 1), and it grows
+6-11x over the run rather than 6-9x (finding 2). Naive adaptive Verlet had
+been handicapped by about a third in energy error at e = 0.99. At equal cost
+it is still about 50 times worse than Dormand-Prince there.
+
+The final position errors of the two drifting methods at e = 0.9 should not
+be compared. They are phase errors that have wrapped around the orbit:
+changing eta or rtol so that the cost moves by a few percent sends them
+anywhere from 0.2 to 2.0. logH's 0.15 is still the smallest.
+
+A new test holds every method within 5% of budget over 30 orbits at
+e = 0.99, where the old tuning gives 851 of 1000 (14 tests in all). The
+copies of `main.py` in 071, 072, 074 and 075 (`adaptive.py`) have the same
+change. They do not use the tuning functions, so their results are not
+affected.

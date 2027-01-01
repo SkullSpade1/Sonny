@@ -41,12 +41,15 @@ draft pull requests are waiting for review.
   statements in 072.
 - Task 2 found that 075's published shadow distances hold at every step,
   but two statements built on them were wrong. Both are corrected.
-- Tasks finished: 2 of 9. The run stopped on 2027-01-01 with three drafts
+- Task 3 made the equal-cost tables in 070 and 071 equal. That reversed part
+  of a finding in 071: Dormand-Prince's lead on the figure-eight came from
+  overspending. 070's conclusions stand.
+- Tasks finished: 3 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
-  (task 2). No pull request is waiting.
-- Next: task 3, making the equal-cost comparisons in 070 and 071 equal. It
-  has not been started.
+  (task 2). Task 3 followed as #79. No pull request is waiting.
+- Next: task 4, difference-bound matrices on 060's language. It has not been
+  started.
 
 ## Decisions I made
 

@@ -122,6 +122,13 @@ class TestComparison(unittest.TestCase):
         self.assertGreater(naive_eta_for(0.9, 400), 0)
         self.assertGreater(dopri_tolerance_for(0.9, 400), 0)
 
+    def test_cost_spent_over_the_whole_run_is_within_5_percent(self):
+        # A step parameter tuned on the first two orbits drifts off budget
+        # as the orbit itself drifts, so this needs more than a few orbits.
+        for m in ('verlet', 'dopri5', 'naive_av', 'logh'):
+            spent = run(m, 0.99, 30, 1000)['evals']
+            self.assertLess(abs(spent / 1000 - 1), 0.05, (m, spent))
+
     def test_equal_cost_ranking_at_high_eccentricity(self):
         rs = {m: run(m, 0.9, 30, 400) for m in ('verlet', 'dopri5', 'naive_av', 'logh')}
         self.assertLess(rs['logh']['last'], 1e-10)

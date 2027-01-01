@@ -20,17 +20,6 @@ A negative result passes a check as long as it is measured and reported.
 
 ## To do
 
-### Corrections to published results
-
-3. **Make the equal-cost comparisons equal.** *(inferred)*
-   - In 071's figure-eight table Dormand-Prince spent 1012 force
-     evaluations per period against a budget of 600, which its README calls
-     unfair. In 070 at e = 0.99, naive adaptive Verlet spent 834 of 1000.
-     CLAUDE.md says to check the cost actually spent.
-   - **Check:** both rows are rerun within 5% of budget over the full run,
-     a test enforces that on a shorter run, and both READMEs say which
-     conclusions changed, if any.
-
 ### New experiments
 
 4. **Difference-bound matrices on 060's language.** *(recorded: NEXT.md
@@ -102,3 +91,12 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** the demo prints both for all three tolerances, a
      test confirms that the second is never smaller, and the README has a
      dated corrections section.
+
+3. **Make the equal-cost comparisons equal.** *(inferred)* Finished
+   2027-01-01. 071's finding is partly reversed: at 600 evaluations per
+   period Dormand-Prince no longer leads on choreography and return, and is
+   level with plain Verlet. 070's conclusions stand.
+   - **Check passed:** over the full runs 071's Dormand-Prince spends 600 of
+     600, and 070's naive adaptive Verlet 999 of 1000 at e = 0.99. Tests hold
+     every row within 5% on shorter runs and fail on the old code. Both
+     READMEs say what changed.

@@ -41,8 +41,9 @@ The repository is public, so keep private information out of rules too.
   compute ranges from all the data. (069, 071, missed by 074, 075)
 - **Same moment:** compare two scales at the same time and place, not one
   run's overall maximum with a local minimum. (075)
-- **Budgets:** when a method is tuned to a cost budget, measure the cost
-  actually spent and check it against the budget. (070)
+- **Budgets:** tune a cost budget over the whole run being scored, and test
+  that every row spends within 5% of it. Sampling must not add steps to the
+  run. Fix an unequal row instead of footnoting it. (070, 071)
 - **Disagreements:** when two estimates disagree, sweep the parameter that
   separates them before deciding which one is wrong. (072)
 - **Tiny numbers:** keep them in the arithmetic they were computed in
