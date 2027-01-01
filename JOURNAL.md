@@ -27,7 +27,7 @@ A surprise: at 48 of 32600 nodes the matrix gives *looser* intervals than
 visiting schedule, so a loop head can be widened earlier. With widening off
 it does not happen, and a test holds that. No assert was lost.
 
-Merged as PR #@@ under the owner's merge authority once CI passed.
+Merged as PR #80 under the owner's merge authority once CI passed.
 
 ---
 

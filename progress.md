@@ -52,7 +52,7 @@ draft pull requests are waiting for review.
 - Tasks finished: 4 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
-  (task 2). Task 3 followed as #79 and task 4 as #@@. No pull request
+  (task 2). Task 3 followed as #79 and task 4 as #80. No pull request
   is waiting.
 - Next: task 5, growing 067's guessing grammar when Houdini fails. It has not
   been started.
