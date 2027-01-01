@@ -56,3 +56,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   order, after CI passed (see JOURNAL.md, "merging the first three").
 - 2027-01-01: PR #79 (backlog task 3) merged under the same authority after
   CI passed (see JOURNAL.md, "equal-cost comparisons").
+- 2027-01-01: PR #@@ (backlog task 4, experiment 076) merged under the same
+  authority after CI passed (see JOURNAL.md, "difference-bound matrices").

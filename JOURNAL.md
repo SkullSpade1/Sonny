@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (difference-bound matrices)
+
+**Experiment 076, backlog task 4:** 060's language with a relational domain,
+one bound `a - b <= c` for every pair of variables.
+
+- **Sound on every state checked.** All 23794 concrete states from 060's
+  random programs satisfy every entry of the matrix. The fuzz does report
+  problems when guards or assignments are broken on purpose.
+- **Eight benchmark asserts proved that intervals cannot prove**, including
+  `x - y == 0` after `x = y`, two counters moving in lockstep, and `i == n`
+  after counting up to `n`. One division alarm is cleared.
+- **No better on four others:** the countdown from 10 (widening loses it),
+  `z = x + y`, `y = 2 * x`, and `x != y`.
+- **On random programs the relations hardly matter.** Of 2417 asserts the
+  matrix gains 38 over 060. A third analysis, intervals with the same
+  expression handling but no relations, gains 37 of them. Without that row,
+  the result would have been credited to the wrong thing.
+
+A surprise: at 48 of 32600 nodes the matrix gives *looser* intervals than
+060. This is widening, not a bug in the domain. The extra entries change the
+visiting schedule, so a loop head can be widened earlier. With widening off
+it does not happen, and a test holds that. No assert was lost.
+
+Merged as PR #@@ under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-01 (equal-cost comparisons)
 
 **Corrections, backlog task 3:** two tables said "equal cost" and were not.
