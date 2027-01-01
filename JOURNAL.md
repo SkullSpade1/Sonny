@@ -27,7 +27,7 @@ table was measuring bad luck. It showed up as one row dwarfing the rest.
 Fresh runs are now added before each growth and refute it at once. A test
 holds that case, and CLAUDE.md has a rule for it.
 
-Merged as PR #PRNUM under the owner's merge authority once CI passed.
+Merged as PR #81 under the owner's merge authority once CI passed.
 
 ---
 

@@ -55,8 +55,8 @@ draft pull requests are waiting for review.
 - Tasks finished: 5 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
-  (task 2). Task 3 followed as #79 and task 4 as #80, and task 5 as
-  #PRNUM. No pull request is waiting.
+  (task 2). Task 3 followed as #79, task 4 as #80 and task 5 as
+  #81. No pull request is waiting.
 - Next: task 6, comparing 077 with ICE-style learning. It has not been
   started.
 
