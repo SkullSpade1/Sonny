@@ -4,6 +4,33 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (growing the grammar)
+
+**Experiment 077, backlog task 5:** 067's guesser, starting at one monomial
+and adding one more each time Houdini fails.
+
+- **`sumdown` is proved, at five monomials.** Of 193536 five-term relations
+  exactly one fits the sampled runs, and it is the textbook invariant. All
+  five sizes together take about 0.1 s.
+- **231 of 231 valid triples proved**, against 228 for 067's guessing, with
+  no unsound proof by 065's referee. All 75 invalid triples are refuted by a
+  sampled run. Five other seeds give the same counts.
+- **Counterexample guidance hardly helps**, which is not what NEXT.md
+  expected. Nearly every wrong relation is false at some bad exit, so the
+  filter removes little: 345 candidates become 335 at worst on `sumdown`.
+
+A mistake along the way: the first version sampled only at the start. For
+one invalid triple, `mult {m >= 0 && n <= 0}`, the 8 runs missed every
+violation, and it spent 160 s growing for an invariant that cannot exist,
+about 97% of the whole run. The verdict was safe ("gave up"), but the time
+table was measuring bad luck. It showed up as one row dwarfing the rest.
+Fresh runs are now added before each growth and refute it at once. A test
+holds that case, and CLAUDE.md has a rule for it.
+
+Merged as PR #81 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-01 (difference-bound matrices)
 
 **Experiment 076, backlog task 4:** 060's language with a relational domain,

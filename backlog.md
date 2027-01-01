@@ -22,14 +22,8 @@ A negative result passes a check as long as it is measured and reported.
 
 ### New experiments
 
-5. **Grow 067's guessing grammar when Houdini fails.** *(recorded: NEXT.md
-   item 1, first half)*
-   - **Check:** the new experiment reports whether `sumdown` is proved,
-     with the time and number of candidates at each grammar size. Across
-     all eight benchmarks, 065's exact referee finds no unsound proof.
-
 6. **Compare that with ICE-style learning.** *(recorded: NEXT.md item 1,
-   second half)* Blocked by task 5.
+   second half)* Uses experiment 077.
    - **Check:** one table gives triples proved, time and candidates tried
      for both methods on the same eight benchmarks, with no unsound proof.
 
@@ -102,3 +96,11 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** all 23794 concrete states from 060's random programs
      lie inside the abstract ones, with no violations. The README lists the
      asserts, including `x - y == 0` after `x = y`.
+
+5. **Grow 067's guessing grammar when Houdini fails.** *(recorded: NEXT.md)*
+   Finished 2027-01-01 as experiment 077. `sumdown` is proved at five
+   monomials, and all 231 valid triples are proved against 067's 228.
+   Filtering by the counterexample hardly helps.
+   - **Check passed:** the README gives the time and number of candidates at
+     each size for `sumdown`. Across all eight benchmarks and six seeds the
+     referee finds no unsound proof.
