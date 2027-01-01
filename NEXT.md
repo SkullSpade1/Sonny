@@ -2,13 +2,14 @@
 
 Ranked candidates for the next run.
 
-1. **Guessing with a widening grammar**: 067's guesser stops at three
-   monomials, and `sumdown` needs five. Grow the grammar only when Houdini
-   fails, guided by the exit check's counterexample (which states break
-   the postcondition?), and measure how far this gets before cost explodes.
-   Compare against counterexample-guided synthesis (ICE-style learning from
-   positive, negative and implication examples) with 065's fixpoint as the
-   referee.
+1. **Growing guesses against ICE-style learning**: 077 grows 067's grammar
+   when Houdini fails and proves all 231 valid triples, `sumdown` included.
+   Compare it with counterexample-guided synthesis (ICE-style learning from
+   positive, negative and implication examples) on the same eight benchmarks,
+   with 065's fixpoint as the referee. 077's counterexamples hardly helped,
+   because they only filtered relations after enumerating them. ICE may do
+   better by using them to choose what to try. Four variables at five terms
+   (3 million relations) is where enumeration gets slow.
 2. **Tight error bounds for FFT convolution**: 068's trust rule gives away
    0-6 bits because it sums worst-case magnitudes. Derive the standard
    a-priori bound (error <= c * eps * log2(n) * ||a|| * ||b||) and an

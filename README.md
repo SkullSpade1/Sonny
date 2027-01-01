@@ -118,6 +118,7 @@ experiments/         numbered, self-contained experiments
 | 074 | [taylor](experiments/074-taylor/) | Taylor-series N-body integrator in 40-60 digit Decimal: a Pythagorean reference with 20+ correct digits to t = 70, used to regrade 071 and 072. |
 | 075 | [flow-shadow](experiments/075-flow-shadow/) | Shadowing the Pythagorean three-body orbit: minimum-norm Newton with re-timing finds true orbits that stay near wrong Dormand-Prince runs far past their horizons, refereed at 40 digits. |
 | 076 | [dbm](experiments/076-dbm/) | Difference-bound matrices on 060's language: proves `x - y == 0` after `x = y`, held to the same concrete runs; on random programs the relations add almost nothing. |
+| 077 | [growing](experiments/077-growing/) | 067's guesser, one monomial longer each time Houdini fails: proves `sumdown` at five terms, and shows that growing for a false triple is what costs. |
 
 ## Running things
 

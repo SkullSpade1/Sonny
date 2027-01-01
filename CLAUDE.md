@@ -46,6 +46,9 @@ The repository is public, so keep private information out of rules too.
   run. Fix an unequal row instead of footnoting it. (070, 071)
 - **Disagreements:** when two estimates disagree, sweep the parameter that
   separates them before deciding which one is wrong. (072)
+- **Failed searches:** before enlarging a search that failed, check again,
+  with fresh samples, that there is something to find. Look into any single
+  case that dominates the run time. (077)
 - **Tiny numbers:** keep them in the arithmetic they were computed in
   (Decimal, Fraction). Floats underflow to 0 below 1e-308. (073)
 - **Floats and Decimals:** convert explicitly at the boundary, because

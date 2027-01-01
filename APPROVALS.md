@@ -58,3 +58,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   CI passed (see JOURNAL.md, "equal-cost comparisons").
 - 2027-01-01: PR #80 (backlog task 4, experiment 076) merged under the same
   authority after CI passed (see JOURNAL.md, "difference-bound matrices").
+- 2027-01-01: PR #PRNUM (backlog task 5, experiment 077) merged under the same
+  authority after CI passed (see JOURNAL.md, "growing the grammar").
