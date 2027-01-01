@@ -24,8 +24,8 @@ Ranked candidates for the next run.
    without ever accepting a wrong answer.
 4. **Shadow distance as the accuracy measure for chaotic runs**: 075 showed
    that the same-start error of a chaotic run says little, while the
-   shadow distance stays flat and scales with the tolerance. Compare
-   integrators at equal cost by shadow distance, not same-start error:
+   shadow distance does not grow with time and scales with the tolerance.
+   Compare integrators at equal cost by shadow distance, not same-start error:
    Dormand-Prince, Verlet with encounter-adapted steps, and 070/071's logH
    leapfrog. logH conserves energy, so it may need less re-timing. Push
    the windows through the ejection at t = 60.6, and find out whether every

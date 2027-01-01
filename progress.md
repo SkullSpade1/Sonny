@@ -39,9 +39,14 @@ draft pull requests are waiting for review.
   reference energy error, 1.5e-8, was sampled on a 0.1 grid. Taken at every
   step it is 7.1e-8. Task 1 fixed it, along with two Verlet rows and two
   statements in 072.
-- Tasks finished: 1 of 9. Draft pull requests waiting for review: 2 (the
-  one that adds these files, and task 1). A third stops the run.
-- Next: task 2.
+- Task 2 found that 075's published shadow distances hold at every step,
+  but two statements built on them were wrong. Both are corrected.
+- Tasks finished: 2 of 9. Draft pull requests waiting for review: 3 (the
+  one that adds these files, task 1 and task 2).
+- **Stopped** on 2027-01-01, because three draft pull requests are waiting
+  for review. The definition of done is not met.
+- Next, once the run resumes: task 3, making the equal-cost comparisons in
+  070 and 071 equal. It has not been started.
 
 ## Decisions I made
 

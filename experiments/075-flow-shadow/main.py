@@ -487,7 +487,7 @@ def main(long=False):
         for name, gaps in (('at segment ends', out['to_cheap']),
                            ('at every step', every_step(out['to_cheap'], out['inside']))):
             print(f'    shadow distance {name:<16}max {max(g for _, g in gaps):.1e}, '
-                  f'min {min(g for _, g in gaps):.1e} ({len(gaps)} points)')
+                  f'min {min(g for _, g in gaps):.1e}')
         t, g, apart, pair_gap = min(out['inside'], key=lambda z: z[2])
         print(f'    closest encounter, t = {t:.1f}: bodies {apart:.1e} apart, shadow {g:.1e} away, '
               f'separation off by {pair_gap:.1e}')

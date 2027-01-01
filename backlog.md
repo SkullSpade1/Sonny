@@ -22,15 +22,6 @@ A negative result passes a check as long as it is measured and reported.
 
 ### Corrections to published results
 
-2. **Measure 075's shadow distance between segment ends.** *(inferred)*
-   - From 075's limits: "Between segment ends the comparison is not made."
-     CLAUDE.md says extremes must be taken at every step, so 3.6e-3, 3.4e-4
-     and 3.7e-5 may be too small.
-   - **Check:** for all three tolerances, the demo prints the distance at
-     segment ends and the maximum including points inside segments. A test
-     confirms the second is never smaller than the first. 075's README
-     records the results under a dated note, whether or not they change.
-
 3. **Make the equal-cost comparisons equal.** *(inferred)*
    - In 071's figure-eight table Dormand-Prince spent 1012 force
      evaluations per period against a budget of 600, which its README calls
@@ -67,8 +58,7 @@ A negative result passes a check as long as it is measured and reported.
      is accepted, including products corrupted on purpose.
 
 8. **Shadow 075's runs through the ejection at t = 60.6.** *(recorded:
-   075's limits and NEXT.md item 4)* Blocked by task 2, which settles how
-   the distance is measured.
+   075's limits and NEXT.md item 4)* Uses task 2's every-step distance.
    - **Check:** for each of 075's three tolerances over t = 0..70, the
      output gives converged or not, the shadow distance, and the body
      ejected by the cheap run and by its shadow.
@@ -82,10 +72,13 @@ A negative result passes a check as long as it is measured and reported.
 
 ## Waiting on Me
 
-"Me" is the owner. None of these blocks a task above.
+"Me" is the owner. The run is stopped on the review. The other two
+items do not block a task above.
 
-- **Review** the draft pull request that adds these two files, then the one
-  for task 1, which builds on it.
+- **Review** the three draft pull requests, oldest first, because each
+  builds on the one before: #76 (adds these two files), #77 (task 1), and
+  the one for task 2. Merging them needs the owner's approval. The run is
+  stopped until then.
 - **Answer** the three open questions in [progress.md](progress.md).
 - **Delete merged branches** (optional): `experiment-057-bwt`,
   `experiment-058-ppm`, `experiment-059-hmm`, `experiment-060-absint`,
@@ -105,3 +98,12 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** two new tests in 071 fail on the old code and pass on
      the new. Both READMEs have a dated corrections section, with their
      original text unchanged.
+
+2. **Measure 075's shadow distance between segment ends.** *(inferred)*
+   Finished 2027-01-01. The largest distance is the same at segment ends
+   and at every step: 3.6e-3, 3.4e-4 and 3.7e-5. Two statements in 075's
+   README were wrong and are corrected: the range at rtol 1e-8, and the
+   claim that the rtol 1e-6 run loses its closest encounter.
+   - **Check passed:** the demo prints both for all three tolerances, a
+     test confirms that the second is never smaller, and the README has a
+     dated corrections section.

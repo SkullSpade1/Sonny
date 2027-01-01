@@ -151,9 +151,29 @@ class TestShadowing(unittest.TestCase):
                              [Decimal(x) for x in start], s)
         self.assertAlmostEqual(gap, max(abs(float(a) - b) for a, b in zip(true[:6], q)),
                                delta=1e-12)
-        # and of the closest encounter
-        self.assertEqual(min(z[2] for z in inside),
-                         min(self.sys.min_distance(q) for _, q in seen))
+
+    def test_closest_encounter_matches_direct_integration(self):
+        start = list(self.q) + list(self.v)
+        cheap = M.pseudo_orbit_on(self.sys, self.q, self.v, [2.0], 1e-5)
+        shadow = [[Decimal(x) for x in start]]
+        t, _, apart, pair_gap = min(
+            M.gaps_inside(self.sys, shadow, cheap, [2.0], [2.0], 1e-5, prec=30, order=24),
+            key=lambda z: z[2])
+        seen = []
+        M.dopri5(self.sys.accel, self.q, self.v, 2.0, rtol=1e-5, atol=1e-7,
+                 observe=lambda s, q, v: seen.append((s, q)))
+        s, q = min(seen, key=lambda z: self.sys.min_distance(z[1]))
+        self.assertAlmostEqual(t, s, delta=1e-12)
+        self.assertAlmostEqual(apart, self.sys.min_distance(q), delta=1e-15)
+        true = [float(x) for x in M.taylor_flow(
+            M.Taylor(self.sys.m, prec=30, order=24), shadow[0], s)[:6]]
+        i, j = min(((0, 1), (0, 2), (1, 2)),
+                   key=lambda p: (q[2 * p[0]] - q[2 * p[1]]) ** 2
+                   + (q[2 * p[0] + 1] - q[2 * p[1] + 1]) ** 2)
+        direct = max(abs((true[2 * j + c] - true[2 * i + c]) - (q[2 * j + c] - q[2 * i + c]))
+                     for c in (0, 1))
+        self.assertAlmostEqual(pair_gap, direct, delta=1e-12)
+        self.assertGreater(pair_gap, 1e-9)
 
     def test_a_true_orbit_barely_moves(self):
         truth = M.referee(self.sys, list(self.q) + list(self.v), 1.0, self.dt, prec=30, order=24)

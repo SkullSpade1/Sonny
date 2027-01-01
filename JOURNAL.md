@@ -4,6 +4,32 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (075's shadow distance at every step)
+
+**Corrections, backlog task 2:** 075 compared each cheap run with its shadow
+only at segment ends. It now does so at every integration step of the cheap
+run. The published shadow distances hold: 3.6e-3, 3.4e-4 and 3.7e-5 at
+segment ends and at every step alike. Two statements built on them were
+wrong:
+
+- At rtol 1e-8 the distance ranges from 2.0e-6 to 3.7e-5, not from 4e-6. It
+  does not grow with time, but it varies by a factor of 17 to 31 within a
+  run, so "flat" overstated it. The range had been read off a table printed
+  every 5 time units.
+- The rtol 1e-6 run does follow its closest encounter. 075 compared the
+  largest distance of the whole run (at t = 20) with the 4.1e-4 approach at
+  t = 15.8. At the encounter itself the shadow is 1.2e-4 away, and the
+  separation of the two close bodies is off by 1.8e-5, or 4%.
+
+Both were found by looking at where in the run the largest and smallest
+distances fall, once every step was available. CLAUDE.md's "Extremes" rule
+now covers printed tables, and a new rule says to compare two scales at the
+same moment. Three new tests check the every-step measure, including a
+segment whose largest distance falls inside it. The entry for 075 below is
+left as written.
+
+---
+
 ## 2027-01-01 (correcting 071 and 072)
 
 **Corrections, backlog task 1:** 071 took `max|dE|` for its reference run

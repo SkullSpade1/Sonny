@@ -37,7 +37,10 @@ The repository is public, so keep private information out of rules too.
 - **Extremes:** take minima and maxima (closest approach, worst energy
   error) at every integration step, never only on an output grid or at
   whole periods. When one sampled number proves wrong, recheck every other
-  number taken from the same samples. (069, 071, missed by 074)
+  number taken from the same samples. A printed table is a grid too, so
+  compute ranges from all the data. (069, 071, missed by 074, 075)
+- **Same moment:** compare two scales at the same time and place, not one
+  run's overall maximum with a local minimum. (075)
 - **Budgets:** when a method is tuned to a cost budget, measure the cost
   actually spent and check it against the budget. (070)
 - **Disagreements:** when two estimates disagree, sweep the parameter that

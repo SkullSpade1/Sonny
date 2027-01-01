@@ -144,3 +144,45 @@ distance (3.7e-5) is ten times smaller than the encounter.
   Newton's method, not proofs that no shadow exists.
 - Windows end at 30, 40 and 50, before the ejection at t = 60.6. Longer
   windows and the ejection itself were not tried.
+
+## Later corrections (2027-01-01)
+
+The shadow distance above was taken only at segment ends. The demo now also
+compares the two orbits at every integration step of the cheap run. Each
+step is paired with the shadow at the same fraction of the re-timed segment.
+
+| rtol | max, segment ends | max, every step | min, segment ends | min, every step |
+|---|---|---|---|---|
+| 1e-6 | 3.6e-3 | 3.6e-3 | 1.4e-4 | 1.2e-4 |
+| 1e-7 | 3.4e-4 | 3.4e-4 | 2.0e-5 | 2.0e-5 |
+| 1e-8 | 3.7e-5 | 3.7e-5 | 2.0e-6 | 2.0e-6 |
+
+**The published shadow distances do not change.** The demo's other numbers
+are also the same. Two statements above were wrong, though:
+
+- **The range for rtol 1e-8** is 2.0e-6 to 3.7e-5, not "between 4e-6 and
+  4e-5". The old range was read off the printed table, which has a row only
+  every 5 time units. So the distance does not grow with time, but "flat"
+  and "roughly constant" overstate it: it varies by a factor of 17 to 31
+  within a run.
+- **The closest encounter is followed at rtol 1e-6 too.** The README
+  compared the largest distance of the whole run (3.6e-3, at t = 20) with
+  the 4.1e-4 approach at t = 15.8, and concluded that the encounter's fine
+  geometry was lost. Compared at the encounter itself, it is not:
+
+| rtol | bodies apart | shadow away | separation off by |
+|---|---|---|---|
+| 1e-6 | 4.1e-4 | 1.2e-4 | 1.8e-5 (4%) |
+| 1e-7 | 4.1e-4 | 4.0e-5 | 1.1e-6 (0.3%) |
+| 1e-8 | 4.1e-4 | 3.9e-6 | 6.4e-7 (0.2%) |
+
+"Separation off by" compares the vector between the two close bodies in the
+cheap run and in its shadow, at the cheap run's closest step.
+
+Still not measured: between two steps of the cheap run, where it has no
+value without interpolation. Those steps are up to 0.13 long in quiet
+stretches and very short at encounters.
+
+There are now 13 tests. One uses a single segment through the t = 3.8
+encounter, where the distance peaks inside the segment at more than twice
+its value at the end, and checks that the peak is seen.
