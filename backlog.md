@@ -77,7 +77,7 @@ items do not block a task above.
 
 - **Review** the three draft pull requests, oldest first, because each
   builds on the one before: #76 (adds these two files), #77 (task 1), and
-  the one for task 2. Merging them needs the owner's approval. The run is
+  #78 (task 2). Merging them needs the owner's approval. The run is
   stopped until then.
 - **Answer** the three open questions in [progress.md](progress.md).
 - **Delete merged branches** (optional): `experiment-057-bwt`,
