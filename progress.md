@@ -35,12 +35,13 @@ draft pull requests are waiting for review.
 - Before this run there were no open pull requests or issues.
 - Every file described as a verbatim copy in 067-075 still matches its
   source, apart from the first docstring line.
-- The review found one error that is not recorded anywhere else. 071's
+- The review found one error that was not recorded anywhere else. 071's
   reference energy error, 1.5e-8, was sampled on a 0.1 grid. Taken at every
-  step it is 7.1e-8. 074 corrected the closest approach for the same reason
-  but not this number. It is task 1 and is not fixed yet.
-- Tasks finished: 0 of 9. Draft pull requests waiting for review: 1 (the
-  one that adds these files).
+  step it is 7.1e-8. Task 1 fixed it, along with two Verlet rows and two
+  statements in 072.
+- Tasks finished: 1 of 9. Draft pull requests waiting for review: 2 (the
+  one that adds these files, and task 1). A third stops the run.
+- Next: task 2.
 
 ## Decisions I made
 

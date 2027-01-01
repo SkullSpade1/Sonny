@@ -36,7 +36,8 @@ The repository is public, so keep private information out of rules too.
 
 - **Extremes:** take minima and maxima (closest approach, worst energy
   error) at every integration step, never only on an output grid or at
-  whole periods. (069, 071)
+  whole periods. When one sampled number proves wrong, recheck every other
+  number taken from the same samples. (069, 071, missed by 074)
 - **Budgets:** when a method is tuned to a cost budget, measure the cost
   actually spent and check it against the budget. (070)
 - **Disagreements:** when two estimates disagree, sweep the parameter that

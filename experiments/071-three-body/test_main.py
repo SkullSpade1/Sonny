@@ -9,6 +9,7 @@ import math
 import unittest
 
 from adaptive import dopri5
+from integrators import rk4, verlet, yoshida4
 from main import (
     FIG8_PERIOD, NBody, agreement_horizon, choreography_defect, conservation,
     escaper, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
@@ -145,6 +146,38 @@ class TestPythagorean(unittest.TestCase):
         self.assertEqual(good['horizon'], '5 (all)')  # never left the band
         self.assertGreater(bad['dE'], 1.0)
         self.assertLess(good['dE'], 1e-5)
+
+    def test_fixed_step_energy_error_is_taken_at_every_step(self):
+        E0 = self.sys.energy(self.q0, self.v0)
+        for method, step in (('verlet', verlet), ('rk4', rk4), ('yoshida4', yoshida4)):
+            q, v, worst, on_grid = self.q0, self.v0, 0.0, 0.0
+            for k in range(1, 5001):
+                q, v = step(self.sys.accel, q, v, 1e-3)
+                dE = abs(self.sys.energy(q, v) - E0)
+                worst = max(worst, dE)
+                if k % 100 == 0:
+                    on_grid = max(on_grid, dE)
+            if method == 'verlet':
+                self.assertGreater(worst, 1.05 * on_grid)  # the grid misses it
+            res = pyth_run(self.sys, self.q0, self.v0, method, 1e-3, self.ref, t_end=5.0)
+            self.assertAlmostEqual(res['dE'] / worst, 1.0, places=6, msg=method)
+
+    def test_reference_extremes_are_taken_at_every_step(self):
+        obs, seen = conservation(self.sys, self.q0, self.v0)
+        ref = reference_grid(self.sys, self.q0, self.v0, 5.0, 1e-12, 0.1, observe=obs)
+        self.assertEqual(ref, self.ref)  # observing does not change the run
+        E0 = self.sys.energy(self.q0, self.v0)
+        states = []
+        q, v = self.q0, self.v0
+        for _ in range(50):
+            q, v, _, _ = dopri5(self.sys.accel, q, v, 0.1, rtol=1e-12, atol=1e-14,
+                                observe=lambda t, q, v: states.append((q, v)))
+        self.assertEqual(seen['E'], max(abs(self.sys.energy(q, v) - E0) for q, v in states))
+        self.assertEqual(seen['rmin'], min(self.sys.min_distance(q) for q, v in states))
+        grid_E = max(abs(self.sys.energy(q, v) - E0) for _, q, v in ref)
+        grid_rmin = min(self.sys.min_distance(q) for _, q, _ in ref)
+        self.assertGreater(seen['E'], grid_E)
+        self.assertLess(seen['rmin'], grid_rmin)
 
     def test_escaper(self):
         sys = NBody((3.0, 4.0, 5.0))

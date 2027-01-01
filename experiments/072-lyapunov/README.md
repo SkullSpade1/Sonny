@@ -157,3 +157,19 @@ over a curve that is not a line.
   chaotic phase, and after it `G` should grow only linearly.
 - The window for the shadow orbit is specific to this problem and these
   tolerances, and its lower edge is diagnosed only as rounding-level noise.
+
+## Later corrections (2027-01-01)
+
+- **Closest encounter.** The text above says the closest encounter is "about
+  0.01 apart". That is only the first one, at t = 1.88. At t = 15.8 two
+  bodies come within 4.1e-4 of each other, as 074 found and 071's reference
+  run now confirms. The conclusion stands: a shadow gap of 1e-4 is a quarter
+  of that distance, so it is even less "small next to the close encounters"
+  than the text suggests.
+- **Errors of the 1e-11 run.** They were measured against a 1e-13 reference
+  that has errors of its own. 074 graded both against a 40-60 digit
+  reference and found the 1e-11 errors up to about 10% off. Comparing the
+  two again, the published way gives 2.83e-3 at t = 50 where the true error
+  is 2.59e-3, 9% too high. From t = 5 to 50 it is between 4% too low and 11%
+  too high. In the `log(error / rtol)` table that is at most about 0.1, so
+  no conclusion here changes.

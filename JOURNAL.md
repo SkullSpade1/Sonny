@@ -4,6 +4,29 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (correcting 071 and 072)
+
+**Corrections, backlog task 1:** 071 took `max|dE|` for its reference run
+and its fixed-step runs only on a 0.1 grid, while its Dormand-Prince and
+logH rows used every step. Measured at every step, the reference's energy
+error is 7.1e-8 rather than 1.5e-8. Verlet's is 1.5e3 rather than 1.4e3 at
+h = 1e-3, and 2.3e4 rather than 2.2e4 at h = 1e-4. No finding changes. 072's
+README called the closest encounter "about 0.01 apart", which is the first
+encounter (9.7e-3 at t = 1.88), not the closest (4.1e-4 at t = 15.8). It now
+also mentions 074's finding that its 1e-11 errors are about 10% off.
+
+Why it happened: the grid was there to compare runs at equal times, and the
+extremes were read off it because it was at hand. 074 found the fault
+through the closest approach and corrected only that number, although the
+energy error came from the same samples. It was found by rerunning the
+reference with both measures side by side. The "Extremes" rule in CLAUDE.md
+now says to recheck everything taken from the same samples. Two new tests in
+071 compare its extremes with an independent every-step maximum, and both
+fail on the old code. The copies of 071's `main.py` in 072, 074 and 075 are
+updated to stay verbatim. Their own results do not use the changed numbers.
+
+---
+
 ## 2027-01-01 (progress and backlog files)
 
 **Planning:** progress.md and backlog.md now track a run of work asked for

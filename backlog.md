@@ -22,20 +22,6 @@ A negative result passes a check as long as it is measured and reported.
 
 ### Corrections to published results
 
-1. **Finish correcting 071 and 072.** *(inferred)*
-   - 071 takes its reference run's `max|dE|`, and that of its fixed-step
-     runs, only on a 0.1 grid. Its dopri5 and logH rows use every step, so
-     the column mixes two measures. Measured at every step, the reference
-     is 7.1e-8 rather than 1.5e-8, and Verlet at h = 1e-3 is 1.5e3 rather
-     than 1.4e3.
-   - 072's README still says the closest encounter is "about 0.01 apart".
-     074 showed it is at most 4.1e-4. 074 also found 072's errors for its
-     1e-11 run about 10% off, and 072 does not mention it.
-   - **Check:** a new test in 071 fails on the old code and passes on the
-     new, by comparing `max|dE|` with an every-step maximum. Both READMEs
-     have a "Later corrections" section with the numbers above, as
-     reproduced by the fixed demo, and their original text is unchanged.
-
 2. **Measure 075's shadow distance between segment ends.** *(inferred)*
    - From 075's limits: "Between segment ends the comparison is not made."
      CLAUDE.md says extremes must be taken at every step, so 3.6e-3, 3.4e-4
@@ -98,7 +84,8 @@ A negative result passes a check as long as it is measured and reported.
 
 "Me" is the owner. None of these blocks a task above.
 
-- **Review** the draft pull request that adds these two files.
+- **Review** the draft pull request that adds these two files, then the one
+  for task 1, which builds on it.
 - **Answer** the three open questions in [progress.md](progress.md).
 - **Delete merged branches** (optional): `experiment-057-bwt`,
   `experiment-058-ppm`, `experiment-059-hmm`, `experiment-060-absint`,
@@ -110,4 +97,11 @@ A negative result passes a check as long as it is measured and reported.
 
 ## Done
 
-Nothing yet.
+1. **Finish correcting 071 and 072.** *(inferred)* Finished 2027-01-01.
+   071 now takes `max|dE|` and the closest approach at every step: the
+   reference is 7.1e-8 rather than 1.5e-8, and Verlet is 1.5e3 rather than
+   1.4e3 at h = 1e-3 and 2.3e4 rather than 2.2e4 at h = 1e-4. 072's closest
+   encounter and its 1e-11 errors are corrected.
+   - **Check passed:** two new tests in 071 fail on the old code and pass on
+     the new. Both READMEs have a dated corrections section, with their
+     original text unchanged.
