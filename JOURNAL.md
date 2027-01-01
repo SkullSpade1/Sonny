@@ -4,6 +4,19 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-01 (merging the first three)
+
+**Merges:** the owner gave Claude merge and close authority on all but the
+most critical decisions, so the three stacked drafts were reviewed and
+merged in order: #76 (progress.md and backlog.md), #77 (corrections to 071
+and 072) and #78 (075's shadow distance, and this entry). #77 and #78 were
+pointed at `main` once the one below had merged, and each was checked to
+show only its own changes. They went in as merge commits rather than the
+usual squash, so the branches stacked on top did not need rewriting. No
+branch was deleted.
+
+---
+
 ## 2027-01-01 (075's shadow distance at every step)
 
 **Corrections, backlog task 2:** 075 compared each cheap run with its shadow

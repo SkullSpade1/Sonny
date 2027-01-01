@@ -72,14 +72,9 @@ A negative result passes a check as long as it is measured and reported.
 
 ## Waiting on Me
 
-"Me" is the owner. The run is stopped on the review. The other two
-items do not block a task above.
+"Me" is the owner. Neither item blocks a task above.
 
-- **Review** the three draft pull requests, oldest first, because each
-  builds on the one before: #76 (adds these two files), #77 (task 1), and
-  #78 (task 2). Merging them needs the owner's approval. The run is
-  stopped until then.
-- **Answer** the three open questions in [progress.md](progress.md).
+- **Answer** the two open questions in [progress.md](progress.md).
 - **Delete merged branches** (optional): `experiment-057-bwt`,
   `experiment-058-ppm`, `experiment-059-hmm`, `experiment-060-absint`,
   `experiment-061-knuth-bendix`, `experiment-062-regalloc`,
