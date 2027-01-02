@@ -69,10 +69,12 @@ def cheap_run(sys, q0, v0, rtol, t_end):
 
 
 def shadow_case(sys, q0, v0, rtol, t_end, float_iters=8):
-    """One cheap run, its shadow, and what each ejects."""
+    """One cheap run, its shadow, and what each ejects.  taylor_iters is a
+    limit: refinement stops as soon as it converges.  075's limit of 4 is too
+    low for the longest window."""
     t = time.time()
     steps, cheap = cheap_run(sys, q0, v0, rtol, t_end)
-    res = S.refine_flow(sys, cheap, steps, float_iters=float_iters)
+    res = S.refine_flow(sys, cheap, steps, float_iters=float_iters, taylor_iters=8)
     shadow, seen = true_orbit(sys, res['orbit'][0], res['steps'])
     ends = S.gaps_by_time(shadow, cheap, res['steps'])
     gaps = S.every_step(ends, S.gaps_inside(sys, shadow, cheap, steps, res['steps'], rtol))
@@ -113,7 +115,7 @@ def main(long=False):
             row.append(named(sys, escape_summary(cheap_escapes(sys, cheap, steps, rtol))))
         print(f'  {rtol:>6.0e}  {row[0]:<22}{row[1]}')
     if not long:
-        print('\n(--long looks for the shadows; about 10 minutes on 4 cores)')
+        print('\n(--long looks for the shadows; about 15 minutes on 4 cores)')
         return
     cases = [(r, 70.0) for r in TOLERANCES + (ON_TIME,)] + list(OWN_EJECTION)
     with Pool() as pool:

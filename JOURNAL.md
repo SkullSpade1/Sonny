@@ -4,6 +4,39 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-02 (shadowing through the ejection)
+
+**Experiment 080, backlog task 8:** 075's three cheap runs, continued past the
+time at which the true orbit ejects mass 3.
+
+- **All three are still shadowed at t = 70**, within 8.8e-3, 1.0e-3 and 8.6e-5
+  at rtol 1e-6, 1e-7 and 1e-8. None of them ejects a body by then, and neither
+  do their shadows.
+- **Wrong outcomes are shadowed too.** The three runs eject a body only at
+  t = 84.6, 87.0 and 91.6, and in two cases it is mass 5, not mass 3. Each has
+  a true orbit close by that ejects the same body at the same time. NEXT.md
+  had asked whether only runs that eject the right body are shadowed. They are
+  not the only ones.
+- **The distance grows with the window**, and is largest at the start. At rtol
+  1e-6 it is 3.6e-3 over 30 time units, 8.8e-3 over 70 and 1.2e-2 over 90.
+
+No new method was needed. 075's limit of 4 high-precision iterations was too
+low for the longest window, which needed 5.
+
+A mistake found in 071 and 074: the true orbit first passes the escape test at
+t = 59.76, not 60.6. Both looked only on a 0.1 grid, and the first pass lasts
+0.03. 074 had "confirmed" 071's time by sampling the same way. It came out
+because a tight run here, tested at every step, ejected at 59.7. The same
+recheck moved 074's energy drift from 3e-52 to 4e-52. Task 1 had corrected two
+other numbers from 071's grid and missed this one, because it looked only for
+extremes. Both demos are fixed, both READMEs have a dated correction, and
+tests in 071 and 080 hold the case. The copies in 072, 074 and 075 are updated
+to stay verbatim. CLAUDE.md's "Extremes" rule now also covers first times.
+
+Merged as PR #84 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-02 (trusting FFT products)
 
 **Experiment 079, backlog task 7:** two replacements for 068's trust rule, on
