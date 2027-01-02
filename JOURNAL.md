@@ -46,6 +46,8 @@ To restore one after deleting it, run `git push origin <last commit>:refs/heads/
 the commit is missing locally, `git fetch origin refs/pull/<number>/head` gets
 it from the pull request. For #64 to #75 it is on `main`.
 
+Merged as PR #86 under the owner's merge authority once CI passed.
+
 ---
 
 ## 2027-01-02 (integrators by shadow distance)
