@@ -12,7 +12,7 @@ from adaptive import dopri5
 from integrators import rk4, verlet, yoshida4
 from main import (
     FIG8_PERIOD, NBody, adaptive_rk, agreement_horizon, choreography_defect,
-    conservation, dopri_rtol_for, escaper, fig8_run, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
+    conservation, dopri_rtol_for, escape_watch, escaper, fig8_run, figure_eight, fixed, logh_nbody, pyth_run, pythagorean,
     reference_grid, return_defect,
 )
 
@@ -206,6 +206,20 @@ class TestPythagorean(unittest.TestCase):
         # same, but body 3 falling back in: not escaping
         v2 = (-5.0,) + v[1:]
         self.assertIsNone(escaper(sys, q, v2))
+
+    def test_escape_watch_sees_an_escape_between_grid_points(self):
+        # from t = 59.4 on, the test first passes for only 0.03 time units
+        _, q, v = reference_grid(self.sys, self.q0, self.v0, 59.4, 1e-12, 0.1)[-1]
+        watch, first = escape_watch(self.sys, 0.1)
+        grid = reference_grid(self.sys, q, v, 2.0, 1e-12, 0.1, observe=watch)
+        on_grid = next(t for t, a, b in grid if escaper(self.sys, a, b) is not None)
+        states, k = [], 0
+        for k in range(20):
+            q, v, _, _ = dopri5(self.sys.accel, q, v, 0.1, rtol=1e-12, atol=1e-14,
+                                observe=lambda t, a, b: states.append((k * 0.1 + t, a, b)))
+        direct = next(t for t, a, b in states if escaper(self.sys, a, b) is not None)
+        self.assertEqual(first[0], direct)
+        self.assertLess(direct, on_grid - 0.5)
 
 
 if __name__ == '__main__':

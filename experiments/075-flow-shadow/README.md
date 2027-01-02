@@ -186,3 +186,10 @@ stretches and very short at encounters.
 There are now 13 tests. One uses a single segment through the t = 3.8
 encounter, where the distance peaks inside the segment at more than twice
 its value at the end, and checks that the peak is seen.
+
+## Later corrections (2027-01-02)
+
+The true orbit first passes the escape test at t = 59.76, not at the 60.6
+given under Limits (see 071 and 074). 080 takes these three runs through to
+t = 70 and beyond. All three are still shadowed, and none of them ejects a
+body by then.

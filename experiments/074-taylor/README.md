@@ -131,3 +131,18 @@ about 10% too high or low. That does not change any of 072's conclusions.
   12 ms per step.
 - The closest approach is the minimum over step endpoints, not over the
   continuous orbit.
+
+## Later corrections (2027-01-02)
+
+Two numbers above were taken from grid samples. The demo now takes both at
+every Taylor step:
+
+- **Ejection time.** The escape test first passes at t = 59.76, not 60.6. It
+  holds for 0.03 time units and then fails until t = 60.58, so a 0.1 grid
+  misses it. "Confirming" 071's time only repeated 071's sampling. The ejected
+  body, mass 3, is confirmed.
+- **Energy drift** at 60 digits is 4e-52, not 3e-52. It had been sampled once
+  per time unit.
+
+080 tests the ejection time. The copies in 075 (`taylor.py`) have the same
+change, and its results do not use these numbers.

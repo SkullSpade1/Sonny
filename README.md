@@ -121,6 +121,7 @@ experiments/         numbered, self-contained experiments
 | 077 | [growing](experiments/077-growing/) | 067's guesser, one monomial longer each time Houdini fails: proves `sumdown` at five terms, and shows that growing for a false triple is what costs. |
 | 078 | [ice](experiments/078-ice/) | 077 against ICE-style learning from counterexamples: the same 231 proofs from fewer candidates, but only when it also gets sampled runs. |
 | 079 | [fft-trust](experiments/079-fft-trust/) | Which FFT products can be trusted: 068's rule accepts some wrong ones, a proven error bound costs 3 to 10 bits, and a random-point residue check recovers them all. |
+| 080 | [ejection](experiments/080-ejection/) | 075's runs followed through the ejection: even a run that ejects the wrong body is shadowed by a true orbit that ejects the same one at the same time. |
 
 ## Running things
 

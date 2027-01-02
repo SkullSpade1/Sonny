@@ -222,3 +222,17 @@ Two new tests check that every row is within 5% of budget over 10 periods,
 and that sampling does not change the run (16 tests in all). The copies of
 `main.py` in 072, 074 and 075 (`threebody.py`) have the same change. They do
 not use the figure-eight table, so their results are not affected.
+
+## Later corrections (2027-01-02, ejection time)
+
+The reference is "first unbound" at t = 59.77, not 60.6. That number was the
+third one taken from the 0.1-spaced grid. The escape test first passes for
+only 0.03 time units, between two grid points, then fails again until about
+t = 60.6. It compares the body's distance with the size of the pair it leaves
+behind, so it flickers as the pair moves in and out along its own orbit. 074
+finds t = 59.76 on the true orbit, and 080 lists the later intervals.
+
+The ejected body, mass 3, is the same. The demo now applies the test at every
+integration step, and a test holds the case the grid misses (17 tests in
+all). The copies of `main.py` in 072, 074 and 075 have the same change, and
+none of their results use it.

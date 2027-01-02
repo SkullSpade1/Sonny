@@ -29,7 +29,7 @@ draft pull requests are waiting for review.
 ## Current state
 
 - When this run started, 75 experiments (001-075) were merged into `main` at
-  `4dbca5a`. Experiments 076 to 079 have been added since.
+  `4dbca5a`. Experiments 076 to 080 have been added since.
 - All 75 test suites passed on that commit: 1489 tests, about a minute in total,
   run on 2027-01-01 with Python 3.13. CI on the same commit is green with
   Python 3.12.
@@ -61,13 +61,17 @@ draft pull requests are waiting for review.
   recovers every bit the arithmetic gets right, 1 to 6 over 068's rule. A
   proven a-priori bound costs 3 to 10. It also found that the rule in 064 and
   068 accepts some wrong products, now corrected in both.
-- Tasks finished: 7 of 9. The run stopped on 2027-01-01 with three drafts
+- Task 8 added experiment 080. 075's three runs are shadowed to t = 70, and
+  past their own ejections, even when they eject the wrong body. It also found
+  that 071 and 074 gave the ejection time 0.8 too late, now corrected.
+- Tasks finished: 8 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
   (task 2). Task 3 followed as #79, task 4 as #80, task 5 as
-  #81, task 6 as #82 and task 7 as #83. No pull request is waiting.
-- Next: task 8, shadowing 075's runs through the ejection. It has not been
-  started.
+  #81, task 6 as #82, task 7 as #83 and task 8 as #84. No pull request is
+  waiting.
+- Next: task 9, comparing integrators by shadow distance at equal cost. It has
+  not been started.
 
 ## Decisions I made
 

@@ -22,14 +22,8 @@ A negative result passes a check as long as it is measured and reported.
 
 ### New experiments
 
-8. **Shadow 075's runs through the ejection at t = 60.6.** *(recorded:
-   075's limits and NEXT.md item 1)* Uses task 2's every-step distance.
-   - **Check:** for each of 075's three tolerances over t = 0..70, the
-     output gives converged or not, the shadow distance, and the body
-     ejected by the cheap run and by its shadow.
-
 9. **Compare integrators by shadow distance at equal cost.** *(recorded:
-   NEXT.md item 1)* Blocked by task 8.
+   NEXT.md item 1)* No longer blocked: task 8 is done.
    - **Check:** one table gives the cost actually spent (within 5% of each
      other) and the shadow distance for Dormand-Prince, encounter-adapted
      Verlet and logH, and says whether the runs that eject the right body
@@ -112,3 +106,13 @@ A negative result passes a check as long as it is measured and reported.
      Neither new rule accepted a wrong product. Only the residue check is
      tested on the 880 corrupted ones, because the a-priori bound never sees
      the product.
+
+8. **Shadow 075's runs through the ejection.** *(recorded: 075's limits and
+   NEXT.md)* Finished 2027-01-02 as experiment 080. All three runs are
+   shadowed to t = 70. None of them ejects a body by then, and neither do
+   their shadows. Followed further, each run ejects the same body as its
+   shadow, including the two that eject the wrong one. The true ejection is
+   first seen at t = 59.76, not 60.6, and 071 and 074 are corrected.
+   - **Check passed:** for each tolerance the output gives convergence (yes
+     for all three), the shadow distance (8.8e-3, 1.0e-3 and 8.6e-5) and the
+     body ejected by the run and by its shadow.
