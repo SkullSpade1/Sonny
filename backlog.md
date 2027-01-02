@@ -24,16 +24,11 @@ Nothing. All nine tasks are done.
 
 ## Waiting on Me
 
-"Me" is the owner. Neither item blocks a task.
+Nothing blocks a task. The open questions were answered on 2027-01-02.
 
-- **Answer** the two open questions in [progress.md](progress.md).
-- **Delete merged branches** (optional): `experiment-057-bwt`,
-  `experiment-058-ppm`, `experiment-059-hmm`, `experiment-060-absint`,
-  `experiment-061-knuth-bendix`, `experiment-062-regalloc`,
-  `experiment-063-maxflow` and `claude/project-thread-soa6xr`. Their pull
-  requests are merged and nothing has been added to them since. An earlier
-  session was refused permission to delete branches (see
-  [NEEDS-HUMAN.md](NEEDS-HUMAN.md)).
+- **Delete 17 merged branches** (optional). The owner approved it, but
+  Claude's sessions are refused permission. See
+  [NEEDS-HUMAN.md](NEEDS-HUMAN.md).
 
 ## Done
 

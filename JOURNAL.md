@@ -4,6 +4,52 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-02 (closing the run)
+
+**The run is finished.** The owner confirmed the definition of done. All nine
+tasks are merged, CI is green on `main`, and all 81 suites passed there.
+
+**README corrected.** It said Sonny was "built on Nous Research's stack", and
+had since the first commit. The owner explained that Nous Research's Hermes
+Agent was the intended way to automate the work, and that Claude is also
+acceptable. The README now gives that intent, and what the history shows about
+who did the work.
+
+**Merged branches: not deleted.** The owner gave full authority over branches,
+but the session's GitHub access refused the deletion with HTTP 403, as it did
+on 2026-12-21. All 17 remain, and removing them is in NEEDS-HUMAN.md. They are
+safe to delete. Each one's pull requests are all merged, and its
+last commit is either the one that was merged or, for #64 to #75, already on
+`main`:
+
+| Pull request | Branch | Last commit |
+|---|---|---|
+| #57 | `experiment-057-bwt` | `c83c2e2b26ba0414003d3636b2625ba944b0f935e85d7eed447c573ce1865f02` |
+| #58 | `experiment-058-ppm` | `b321039189098098b59aa0b17ff5c34c376fdef797019cd3adb274e2ad63706a` |
+| #59 | `experiment-059-hmm` | `f7a4dacb3fd50734ad358e64a2367ae57abcfd4e94b69b4927ecf205efb017e3` |
+| #60 | `experiment-060-absint` | `c9c5566c649dd5fddd297605558014a3d299b580141071f427204007c5d6133c` |
+| #61 | `experiment-061-knuth-bendix` | `daca9d9b95cc95f9fae59c61f0ed2a5f5bb9abada802402981ff54b0ecc37352` |
+| #62 | `experiment-062-regalloc` | `0181081fa455453763853153e78b91bb509c1cb3e5301193fc5d80a44ce7cb31` |
+| #63 | `experiment-063-maxflow` | `d3686c7a95bf258bdbe3023da2bfff22b1a7d77d4116ed56e9292c3aaedf7f75` |
+| #64 to #75 | `claude/project-thread-soa6xr` | `4dbca5ae28f2140d8a641c82bc5613eec4f3805670ddd014ff19f6429b8bea48` |
+| #77 | `claude/project-thread-naoe9u` | `b1c0b50403488f9f68e4eab67544ba0619f237f76c88514ce3a2d3f324becd47` |
+| #78 | `claude/project-thread-08683b` | `24ca0b6845c62a3dddedc050fa67b8bd69823ed6386b21952f9359199589a798` |
+| #79 | `claude/project-thread-12ejfo` | `d2b5138955dbb37abe3219a41be3a4fbee873bd3399f50af70462e34e64e77a6` |
+| #80 | `claude/project-thread-xm0gc4` | `9610bcc8ea2b6b928a887599561f52560d0db4a1467d46680e450332925b78fd` |
+| #81 | `claude/project-thread-nvz7eg` | `947141d5fdea081adb0ad3105fc64ac46bf7e2121a343443671324f3e10c3e70` |
+| #82 | `claude/project-thread-7ttri6` | `10fe1bd43a8ce11b2e898a8a90bb97e139a0573b1da3b36e047f6d5093ed8663` |
+| #83 | `claude/project-thread-w139dp` | `dbc1f367269eb1bd06d5231f0d81d7bd507bdd5721afb535d5ff7eab27b6d303` |
+| #84 | `claude/project-thread-na9dd3` | `5d5e06903c7481831042a9aab10acc74db336b2e5e5d6bb261ce3175dd01bc4c` |
+| #85 | `claude/project-thread-czmcno` | `27a653b1f2919637a335cb3090727a8fa3d48f9be282397039d40e7187792fc5` |
+
+To restore one after deleting it, run `git push origin <last commit>:refs/heads/<branch>`. If
+the commit is missing locally, `git fetch origin refs/pull/<number>/head` gets
+it from the pull request. For #64 to #75 it is on `main`.
+
+Merged as PR #86 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-02 (integrators by shadow distance)
 
 **Experiment 081, backlog task 9:** Dormand-Prince, encounter-adapted Verlet

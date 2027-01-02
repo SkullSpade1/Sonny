@@ -11,6 +11,10 @@ working branches, and cleaning up merged ones. The condition is a documented
 record: every merge or branch change is noted in `JOURNAL.md` (what, why, and
 which PR) or in the pull request itself.
 
+On 2027-01-02 the owner widened this to **full authority over branches**,
+including deleting them, on the same condition of a documented record. The
+limit on force-pushes below is unchanged.
+
 Unattended (cron) runs are still blocked from merging by the runner's
 approval gate (`approvals.cron_mode: deny`). This grant does not lift that
 gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
@@ -68,3 +72,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   authority after CI passed (see JOURNAL.md, "shadowing through the ejection").
 - 2027-01-02: PR #85 (backlog task 9, experiment 081) merged under the same
   authority after CI passed (see JOURNAL.md, "integrators by shadow distance").
+- 2027-01-02: PR #86 (closing the run) merged under the same authority after
+  CI passed (see JOURNAL.md, "closing the run").
