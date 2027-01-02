@@ -22,20 +22,14 @@ A negative result passes a check as long as it is measured and reported.
 
 ### New experiments
 
-7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md item 1)*
-   - **Check:** the new experiment gives the bits recovered over 068's
-     rule by the a-priori bound and by the residue check, for each method
-     and length in 068's table. Against the exact oracle, no wrong product
-     is accepted, including products corrupted on purpose.
-
 8. **Shadow 075's runs through the ejection at t = 60.6.** *(recorded:
-   075's limits and NEXT.md item 2)* Uses task 2's every-step distance.
+   075's limits and NEXT.md item 1)* Uses task 2's every-step distance.
    - **Check:** for each of 075's three tolerances over t = 0..70, the
      output gives converged or not, the shadow distance, and the body
      ejected by the cheap run and by its shadow.
 
 9. **Compare integrators by shadow distance at equal cost.** *(recorded:
-   NEXT.md item 2)* Blocked by task 8.
+   NEXT.md item 1)* Blocked by task 8.
    - **Check:** one table gives the cost actually spent (within 5% of each
      other) and the shadow distance for Dormand-Prince, encounter-adapted
      Verlet and logH, and says whether the runs that eject the right body
@@ -108,3 +102,13 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** one table in the README gives triples proved, time and
      candidates tried for both methods on the eight benchmarks. The referee
      finds no unsound proof.
+
+7. **Tighter trust rules for FFT convolution.** *(recorded: NEXT.md)*
+   Finished 2027-01-02 as experiment 079. The residue check recovers 1 to 6
+   bits over 068's rule, which is everything the arithmetic gets right. The
+   proven a-priori bound loses 3 to 10. 068's rule itself was found to accept
+   wrong products, and 064 and 068 are corrected.
+   - **Check passed:** the README gives both gains for each method and length.
+     Neither new rule accepted a wrong product. Only the residue check is
+     tested on the 880 corrupted ones, because the a-priori bound never sees
+     the product.

@@ -109,7 +109,7 @@ experiments/         numbered, self-contained experiments
 | 065 | [hoare](experiments/065-hoare/) | Weakest preconditions three ways -- formulas, set fixpoints, execution -- decided exhaustively over machine words. |
 | 066 | [houdini](experiments/066-houdini/) | Loop invariants inferred by Houdini, held to 065's exact fixpoints: sound, optimal for its pool, and only as good as its vocabulary. |
 | 067 | [templates](experiments/067-templates/) | Where invariant candidates come from -- fixed, mined from the program, or guessed from runs -- all pruned by Houdini and refereed exactly. |
-| 068 | [fft-split](experiments/068-fft-split/) | Packing and split limbs: how many bits each FFT repair buys back, held to an exact big-int oracle; never a wrong answer returned. |
+| 068 | [fft-split](experiments/068-fft-split/) | Packing and split limbs: how many bits each FFT repair buys back, held to an exact big-int oracle. Its trust rule turned out to accept some wrong products (see 079). |
 | 069 | [integrators](experiments/069-integrators/) | Euler, Verlet, RK4, Yoshida on Kepler orbits: order vs conservation, exact shadow energies, and RK4's equal-cost collapse. |
 | 070 | [adaptive](experiments/070-adaptive/) | Adaptive Dormand-Prince vs naive adaptive Verlet vs the logH leapfrog on e = 0.99 orbits: adapting through time keeps symplecticity and hits roundoff. |
 | 071 | [three-body](experiments/071-three-body/) | Figure-eight and Pythagorean three-body problems: an oracle built from symmetry and agreement, and chaos as a prediction horizon. |
@@ -120,6 +120,7 @@ experiments/         numbered, self-contained experiments
 | 076 | [dbm](experiments/076-dbm/) | Difference-bound matrices on 060's language: proves `x - y == 0` after `x = y`, held to the same concrete runs; on random programs the relations add almost nothing. |
 | 077 | [growing](experiments/077-growing/) | 067's guesser, one monomial longer each time Houdini fails: proves `sumdown` at five terms, and shows that growing for a false triple is what costs. |
 | 078 | [ice](experiments/078-ice/) | 077 against ICE-style learning from counterexamples: the same 231 proofs from fewer candidates, but only when it also gets sampled runs. |
+| 079 | [fft-trust](experiments/079-fft-trust/) | Which FFT products can be trusted: 068's rule accepts some wrong ones, a proven error bound costs 3 to 10 bits, and a random-point residue check recovers them all. |
 
 ## Running things
 
