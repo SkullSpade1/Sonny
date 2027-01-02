@@ -122,6 +122,16 @@ growth paying off, not a trend. "Gave up" would not mean invalid.
 `hoare.py`, `houdini.py` and `templates.py` are verbatim copies of 065's,
 066's and 067's `main.py`.
 
+## Later corrections (2027-01-01, from 078)
+
+Finding 2 says that almost all of the failed `mult` search's time goes on
+enumerating relations. That was not measured, and it is wrong. Timed in 078,
+173 of 181 s went on building masks: evaluating each relation that fits the
+samples in all 4096 states. Enumerating the 3075072 relations of size five
+takes about 1 s. The guided filter does not save this time because it needs
+the mask to test a relation against the bad exits. The counts and verdicts
+above are unaffected.
+
 ## What is checked
 
 - The size formula, and the relations up to three terms, against 067's.

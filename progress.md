@@ -29,7 +29,7 @@ draft pull requests are waiting for review.
 ## Current state
 
 - When this run started, 75 experiments (001-075) were merged into `main` at
-  `4dbca5a`. Experiments 076 and 077 have been added since.
+  `4dbca5a`. Experiments 076 to 078 have been added since.
 - All 75 test suites passed on that commit: 1489 tests, about a minute in total,
   run on 2027-01-01 with Python 3.13. CI on the same commit is green with
   Python 3.12.
@@ -52,12 +52,17 @@ draft pull requests are waiting for review.
 - Task 5 added experiment 077, which grows 067's guesses one monomial at a
   time. It proves `sumdown` and every other valid triple (231 of 231), with
   no unsound proof. Using the counterexample as a filter hardly helps.
-- Tasks finished: 5 of 9. The run stopped on 2027-01-01 with three drafts
+- Task 6 added experiment 078, 077 against ICE-style learning. With the same
+  sampled runs both prove all 231 valid triples, and ICE tries fewer
+  candidates. Without them ICE gives up on 35 invalid triples. It also
+  found a wrong claim in 077's README about where the time goes, now
+  corrected.
+- Tasks finished: 6 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
-  (task 2). Task 3 followed as #79, task 4 as #80 and task 5 as
-  #81. No pull request is waiting.
-- Next: task 6, comparing 077 with ICE-style learning. It has not been
+  (task 2). Task 3 followed as #79, task 4 as #80, task 5 as
+  #81 and task 6 as #82. No pull request is waiting.
+- Next: task 7, tighter trust rules for FFT convolution. It has not been
   started.
 
 ## Decisions I made
