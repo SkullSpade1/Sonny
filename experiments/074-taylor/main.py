@@ -337,8 +337,15 @@ def main(long=False):
     for prec, order in ((40, 32), (60, 48)):
         tay = Taylor(system.m, prec=prec, order=order)
         rmin = [float('inf')]
+        first = [None]  # when the escape test first passes, at any step
+        drift = [Decimal(0)]
+        E0 = energy(system.m, to_dec(q0), to_dec(v0))
 
         def obs(t, q, v):
+            if first[0] is None and escaper(system, [float(x) for x in q],
+                                            [float(x) for x in v]) is not None:
+                first[0] = float(t)
+            drift[0] = max(drift[0], abs(energy(system.m, q, v) - E0))
             r = system.min_distance([float(x) for x in q])
             if r < rmin[0]:
                 rmin[0] = r
@@ -353,15 +360,10 @@ def main(long=False):
     for t in (10, 30, 50, 70):
         print(f'  t = {t}: the two agree to {float(agree[t * 10][1]):.0e}')
     truth = runs[60]
-    E0 = energy(system.m, to_dec(q0), to_dec(v0))
-    dE = max(abs(energy(system.m, q, v) - E0) for _, q, v in truth[::10])
-    print(f'  energy drift (60 digits) {float(dE):.0e}')
-    t_esc = next((float(t) for t, q, v in truth
-                  if escaper(system, [float(x) for x in q], [float(x) for x in v]) is not None),
-                 None)
+    print(f'  energy drift (60 digits) {float(drift[0]):.0e}')
     _, qf, vf = truth[-1]
     who = escaper(system, [float(x) for x in qf], [float(x) for x in vf])
-    print(f'  escape test first fires at t = {t_esc}; ejected at t = 70: mass '
+    print(f'  escape test first fires at t = {first[0]:.2f}; ejected at t = 70: mass '
           f'{system.m[who] if who is not None else None}')
 
     print()

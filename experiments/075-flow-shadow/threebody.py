@@ -261,6 +261,23 @@ def escaper(sys, q, v):
     return None
 
 
+def escape_watch(sys, dt_grid, observe=None):
+    """An observer for reference_grid that notes when the escape test first
+    passes, at any integration step: it can pass and fail again between two
+    grid points.  Returns (observer, [time or None]); calls observe too."""
+    first, k, last = [None], [0], [0.0]
+
+    def watch(t, q, v):
+        if t <= last[0]:  # t counts from the last grid point
+            k[0] += 1
+        last[0] = t
+        if first[0] is None and escaper(sys, q, v) is not None:
+            first[0] = k[0] * dt_grid + t
+        if observe:
+            observe(t, q, v)
+    return watch, first
+
+
 # ---------------------------------------------------------------------------
 # Demo
 
@@ -305,14 +322,15 @@ def main(long=False):
     sys, q0, v0 = pythagorean()
     print(f'  E = {sys.energy(q0, v0):.6f}')
     obs, worst = conservation(sys, q0, v0)  # of the 1e-13 run, at every step
+    watch, t_esc = escape_watch(sys, 0.1, obs)
     grids = {1e-10: reference_grid(sys, q0, v0, 70.0, 1e-10, 0.1),
-             1e-13: reference_grid(sys, q0, v0, 70.0, 1e-13, 0.1, observe=obs)}
+             1e-13: reference_grid(sys, q0, v0, 70.0, 1e-13, 0.1, observe=watch)}
     hz = agreement_horizon(grids[1e-10], grids[1e-13], 1e-3)
     print(f'  references at rtol 1e-10 and 1e-13 agree to 1e-3 until t = '
           f'{hz if hz is not None else "70 (all of it)"}')
     _, qf, vf = grids[1e-13][-1]
-    t_esc = next((t for t, q, v in grids[1e-13] if escaper(sys, q, v) is not None), None)
-    print(f'  reference (1e-13): first unbound at t = {t_esc}')
+    print('  reference (1e-13): first unbound at t = '
+          + (f'{t_esc[0]:.2f}' if t_esc[0] is not None else 'never'))
     print(f'  reference (1e-13): ejected body = mass '
           f'{sys.m[escaper(sys, qf, vf)] if escaper(sys, qf, vf) is not None else "none"}, '
           f'closest approach {worst["rmin"]:.1e}, max|dE| {worst["E"]:.1e}')
