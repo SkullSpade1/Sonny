@@ -122,6 +122,7 @@ experiments/         numbered, self-contained experiments
 | 078 | [ice](experiments/078-ice/) | 077 against ICE-style learning from counterexamples: the same 231 proofs from fewer candidates, but only when it also gets sampled runs. |
 | 079 | [fft-trust](experiments/079-fft-trust/) | Which FFT products can be trusted: 068's rule accepts some wrong ones, a proven error bound costs 3 to 10 bits, and a random-point residue check recovers them all. |
 | 080 | [ejection](experiments/080-ejection/) | 075's runs followed through the ejection: even a run that ejects the wrong body is shadowed by a true orbit that ejects the same one at the same time. |
+| 081 | [shadow-cost](experiments/081-shadow-cost/) | Integrators compared by shadow distance at equal cost: Dormand-Prince wins once the budget allows, logH beats Verlet, and the ejected body says nothing about being shadowed. |
 
 ## Running things
 

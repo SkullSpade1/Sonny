@@ -49,7 +49,9 @@ The repository is public, so keep private information out of rules too.
   separates them before deciding which one is wrong. (072)
 - **Failed searches:** before enlarging a search that failed, check again,
   with fresh samples, that there is something to find. Look into any single
-  case that dominates the run time. (077)
+  case that dominates the run time. A search stopped by an iteration limit or
+  a stall rule while still improving has not failed: resume it, or report it
+  as cut off. (077, 080, 081)
 - **Where time goes:** time the parts of a slow run before saying which one
   is slow. (077, found by 078)
 - **Tiny numbers:** keep them in the arithmetic they were computed in

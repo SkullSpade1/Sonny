@@ -4,6 +4,36 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-02 (integrators by shadow distance)
+
+**Experiment 081, backlog task 9:** Dormand-Prince, encounter-adapted Verlet
+and logH on the Pythagorean problem to t = 70, at 50,000, 100,000 and 200,000
+force evaluations.
+
+- **Dormand-Prince wins once the budget allows.** At 200,000 its shadow is
+  6.5e-7 or 9.7e-8 away, depending on the setting, against 9e-6 for logH and
+  1e-4 for Verlet. At 50,000 it is level with logH.
+- **The ejected body does not tell which runs are shadowed.** All four runs
+  that eject mass 3 are, and so are seven of the eight that do not.
+- **One run has no shadow that could be found:** Verlet at 50,000. It is
+  shadowed to t = 50. Over the full window refinement stalls at an encounter
+  at t = 53.4.
+- **Equal cost is a slippery target.** The cost of a chaotic run is chaotic
+  too, and a run that ejects a body pays for the tight pair it leaves behind.
+
+Two mistakes were caught before publishing. Trial runs reported two shadowed
+runs as not shadowed. One had hit 080's limit of 8 iterations and the other
+075's stall rule, both while still converging. It showed in the printed error
+histories, which were still falling at the end. 080 had met the same kind of
+limit and only raised it. Refinement now resumes while it gains and reports
+"cut off" when it runs out, with tests for both, and CLAUDE.md's "Failed
+searches" rule covers it. The published runs of 075 and 080 with their fixes in
+place all converged, so they are not affected.
+
+Merged as PR #85 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-02 (shadowing through the ejection)
 
 **Experiment 080, backlog task 8:** 075's three cheap runs, continued past the

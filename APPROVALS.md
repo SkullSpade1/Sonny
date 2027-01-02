@@ -66,3 +66,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   authority after CI passed (see JOURNAL.md, "trusting FFT products").
 - 2027-01-02: PR #84 (backlog task 8, experiment 080) merged under the same
   authority after CI passed (see JOURNAL.md, "shadowing through the ejection").
+- 2027-01-02: PR #85 (backlog task 9, experiment 081) merged under the same
+  authority after CI passed (see JOURNAL.md, "integrators by shadow distance").
