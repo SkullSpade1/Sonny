@@ -56,7 +56,8 @@ Two things go beyond 075's three runs to t = 70:
 - **Shadowing says nothing about the right answer.** A shadowed run is a
   faithful picture of *some* orbit near the chosen start. Which body leaves,
   and when, still needs a run accurate enough to follow the chosen start
-  itself, such as the one at 1e-11.
+  itself until then. At 1e-11 a run loses the right body on time, although it
+  is already about 0.1 off at t = 60 (074).
 - **The distance is largest at the very start**, in every window, and it grows
   with the window. For 075's shorter windows it was 3.6e-3, 3.4e-4 and 3.7e-5.
   Along a run it falls and then levels off. After t = 30 it is never more than
