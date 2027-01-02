@@ -121,9 +121,10 @@ verdict is held to an exact big-integer product.
    product in 93, as 068 reported. But just under its magnitude limit doubles
    are 1/2 apart, so an output that is off by exactly 1 has rounding distance
    0. In a long product some other output probably lands on a half and gives it
-   away (that reason was not tested). Short ones have few others: 133 of 80000 such products were wrong and accepted. The
-   split methods inherit this when the low digits are zero. None was found
-   for `packed`, which is not a proof that there are none.
+   away (that reason was not tested). Short ones have few others: 133 of
+   80000 such products were wrong and accepted. The split methods inherit
+   this when the low digits are zero. None was found for `packed`, which is
+   not a proof that there are none.
 4. **A residue check modulo one small prime is not enough.** NEXT.md proposed
    comparing with an NTT product mod p. That misses an error divisible by p
    every time, and costs more than evaluating at one point:
