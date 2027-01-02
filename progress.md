@@ -14,8 +14,9 @@ record of what worked and what failed.
 
 ## Definition of done
 
-*Inferred. The owner has not set one, and the project itself has no fixed
-endpoint, so this covers only this run.* The run is done when:
+Proposed by Claude and confirmed by the owner on 2027-01-02. It covers only
+this run, because the project itself has no fixed endpoint. The run is done
+when:
 
 1. every task in backlog.md is either finished, with its check observed to
    pass, or listed under "Waiting on Me";
@@ -76,9 +77,9 @@ draft pull requests are waiting for review.
   pull request is waiting.
 - All 81 test suites passed on the task 9 branch: 1574 tests, run on
   2027-01-02 with Python 3.13.
-- The definition of done above is met, once CI passes on #85 and it is merged.
-  That definition is still inferred (see open question 1). The backlog holds no
-  other task, so the run stops here.
+- **The run is finished.** #85 is merged and CI is green on `main` at
+  `974c08c`. All 81 suites passed there again on 2027-01-02, 1574 tests with
+  Python 3.13. The backlog holds no other task.
 
 ## Decisions I made
 
@@ -91,6 +92,11 @@ draft pull requests are waiting for review.
 - Claude may merge and close pull requests, for "all but the most critical
   decisions" (2027-01-01). This replaces the merge approval first set for
   this run.
+- Claude has full authority over branches, including deleting them, as long
+  as the work is documented (2027-01-02).
+- The definition of done above is right (2027-01-02).
+- Sonny was meant to be automated with Nous Research's Hermes Agent. Using
+  Claude for it is also acceptable (2027-01-02).
 - These still need the owner's approval: force-pushing, deleting data,
   changing CI or permissions, spending money or using paid APIs,
   publishing, deploying, contacting anyone, changing the goal, scope or
@@ -116,6 +122,5 @@ draft pull requests are waiting for review.
 
 ## Open questions
 
-1. Is the definition of done above right?
-2. The root README says Sonny is built on Nous Research's stack. Is that
-   still true? Nothing in the repository confirms or contradicts it.
+None. The last two, about the definition of done and the README's Nous
+Research line, were answered on 2027-01-02 and are recorded above.
