@@ -20,18 +20,11 @@ A negative result passes a check as long as it is measured and reported.
 
 ## To do
 
-### New experiments
-
-9. **Compare integrators by shadow distance at equal cost.** *(recorded:
-   NEXT.md item 1)* No longer blocked: task 8 is done.
-   - **Check:** one table gives the cost actually spent (within 5% of each
-     other) and the shadow distance for Dormand-Prince, encounter-adapted
-     Verlet and logH, and says whether the runs that eject the right body
-     are the ones that are shadowed.
+Nothing. All nine tasks are done.
 
 ## Waiting on Me
 
-"Me" is the owner. Neither item blocks a task above.
+"Me" is the owner. Neither item blocks a task.
 
 - **Answer** the two open questions in [progress.md](progress.md).
 - **Delete merged branches** (optional): `experiment-057-bwt`,
@@ -116,3 +109,13 @@ A negative result passes a check as long as it is measured and reported.
    - **Check passed:** for each tolerance the output gives convergence (yes
      for all three), the shadow distance (8.8e-3, 1.0e-3 and 8.6e-5) and the
      body ejected by the run and by its shadow.
+
+9. **Compare integrators by shadow distance at equal cost.** *(recorded:
+   NEXT.md)* Finished 2027-01-02 as experiment 081. Dormand-Prince is closest
+   to a true orbit from 100,000 evaluations up, and level with logH at 50,000.
+   Verlet is last, and at 50,000 no shadow was found for it past t = 50.
+   - **Check passed:** one table in the README gives the cost spent and the
+     shadow distance for all three methods. Rows of one budget are within 5%
+     of each other, held by a test. The runs that eject the right body are not
+     the ones that are shadowed: all four of them are, but so are seven of the
+     eight others.

@@ -29,7 +29,7 @@ draft pull requests are waiting for review.
 ## Current state
 
 - When this run started, 75 experiments (001-075) were merged into `main` at
-  `4dbca5a`. Experiments 076 to 080 have been added since.
+  `4dbca5a`. Experiments 076 to 081 have been added since.
 - All 75 test suites passed on that commit: 1489 tests, about a minute in total,
   run on 2027-01-01 with Python 3.13. CI on the same commit is green with
   Python 3.12.
@@ -64,14 +64,21 @@ draft pull requests are waiting for review.
 - Task 8 added experiment 080. 075's three runs are shadowed to t = 70, and
   past their own ejections, even when they eject the wrong body. It also found
   that 071 and 074 gave the ejection time 0.8 too late, now corrected.
-- Tasks finished: 8 of 9. The run stopped on 2027-01-01 with three drafts
+- Task 9 added experiment 081. At equal cost Dormand-Prince stays closest to a
+  true orbit from 100,000 evaluations up, then logH, then Verlet. Which body a
+  run ejects does not say whether it is shadowed. For one Verlet run no shadow
+  was found.
+- Tasks finished: 9 of 9. The run stopped on 2027-01-01 with three drafts
   waiting for review. The owner then gave Claude merge authority, and the
   three were merged in order: #76 (these files), #77 (task 1) and #78
   (task 2). Task 3 followed as #79, task 4 as #80, task 5 as
-  #81, task 6 as #82, task 7 as #83 and task 8 as #84. No pull request is
-  waiting.
-- Next: task 9, comparing integrators by shadow distance at equal cost. It has
-  not been started.
+  #81, task 6 as #82, task 7 as #83, task 8 as #84 and task 9 as #85. No
+  pull request is waiting.
+- All 81 test suites passed on the task 9 branch: 1574 tests, run on
+  2027-01-02 with Python 3.13.
+- The definition of done above is met, once CI passes on #85 and it is merged.
+  That definition is still inferred (see open question 1). The backlog holds no
+  other task, so the run stops here.
 
 ## Decisions I made
 

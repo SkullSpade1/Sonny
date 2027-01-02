@@ -1,5 +1,6 @@
 import unittest
 from multiprocessing import Pool
+from unittest import mock
 
 import flow_shadow as S
 import main as M
@@ -137,6 +138,38 @@ class TestGrowingWindows(unittest.TestCase):
         self.assertAlmostEqual(b['reached'], 2.0, delta=0.05)
         self.assertEqual(b['moved'], S.position_gap(b['orbit'], cheap))
         self.assertLess(abs(a['moved'] - b['moved']), 0.1 * a['moved'])
+
+
+class TestResuming(unittest.TestCase):
+    """075's refinement stops when one iteration gains less than 2x, even while
+    it is still getting somewhere.  Stub it to control what each pass gains."""
+
+    def passes(self, errors):
+        sys, q, v = pythagorean()
+        calls = []
+
+        def stub(sys, orbit, steps, **_):
+            calls.append(orbit[0][0])
+            e = errors[len(calls) - 1]
+            return {'orbit': [[x + 1e-6 for x in p] for p in orbit], 'steps': steps,
+                    'history': [('double', e, 0), ('taylor', e, 0)],
+                    'max_error': e, 'converged': e < 1e-22}
+        p = list(q) + list(v)
+        with mock.patch.object(S, 'refine_flow', stub):
+            return M.refine(sys, [p, p], [0.1]), calls
+
+    def test_goes_on_from_the_last_orbit_while_the_error_falls(self):
+        res, calls = self.passes([1e-9, 1e-11, 1e-23])
+        self.assertTrue(res['converged'])
+        self.assertEqual(len(calls), 3)
+        self.assertAlmostEqual(calls[2] - calls[0], 2e-6, places=9)
+        self.assertEqual(len(res['history']), 6)
+        self.assertAlmostEqual(res['moved'], 3e-6, places=9)
+
+    def test_stops_when_a_pass_gains_nothing(self):
+        res, calls = self.passes([1e-3, 9e-4, 1e-23])
+        self.assertFalse(res['converged'])
+        self.assertEqual(len(calls), 2)
 
 
 class TestGaps(unittest.TestCase):

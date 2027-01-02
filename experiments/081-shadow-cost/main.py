@@ -134,11 +134,13 @@ def gaps(sys, shadow, path, cuts, lengths, prec=40, order=32):
 GROW = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0)   # shorter windows for a second try
 
 
-def refine(sys, cheap, lengths, limit=20, grow=()):
+def refine(sys, cheap, lengths, limit=40, grow=()):
     """075's refinement, started from the cheap run itself, or with grow from
     the refined orbits of ever longer windows: each window's orbit replaces
     the cheap run up to there before the next is tried.  reached is the last
-    window refined to 1e-7, which is not yet a shadow.  Distances and clock
+    window refined to 1e-7, which is not yet a shadow.  075's refinement stops
+    when an iteration gains less than 2x, so it is resumed from its best orbit
+    for as long as a whole pass at least halves the error.  Distances and clock
     shifts are always taken from the cheap run."""
     ends = S.grid_times(lengths, len(lengths))
     orbit, steps, reached = list(cheap), list(lengths), 0.0
@@ -151,8 +153,17 @@ def refine(sys, cheap, lengths, limit=20, grow=()):
             if r['max_error'] > 1e-7:
                 break
             reached = ends[n]
-    res = S.refine_flow(sys, orbit, steps, float_iters=8, taylor_iters=limit)
-    used = sum(name == 'taylor' for name, _, _ in res['history']) - 1
+    history, before = [], math.inf
+    while True:
+        res = S.refine_flow(sys, orbit, steps, float_iters=8, taylor_iters=limit)
+        history += res['history']
+        used = sum(name == 'taylor' for name, _, _ in res['history']) - 1
+        if res['converged'] or used == limit or res['max_error'] > before / 2:
+            break
+        before = res['max_error']
+        orbit = [[float(x) for x in p] for p in res['orbit']]
+        steps = [float(h) for h in res['steps']]
+    res['history'] = history
     res['reached'] = reached
     res['moved'] = S.position_gap(res['orbit'], cheap)
     res['retimed'] = max(abs(a - b) for a, b in zip(S.grid_times(res['steps'], len(lengths)), ends))
@@ -161,7 +172,7 @@ def refine(sys, cheap, lengths, limit=20, grow=()):
     return res
 
 
-def shadow_case(method, setting, t_end, limit=20, grow=GROW):
+def shadow_case(method, setting, t_end, limit=40, grow=GROW):
     """One run, what it spent and ejected, and its shadow if one is found.
     A run that cannot be refined directly is tried again over growing windows.
     Refinement stops when it converges or stops gaining.  If it was still going
@@ -224,7 +235,7 @@ def main(long=False):
         with Pool() as pool:
             for (m, x, b), evals, dE, seen in pool.imap(_outcome, ROWS, chunksize=1):
                 print(f'  {b:>7} {m:<7} {x:>8.2e} {evals:>7} {dE:>8.1e}  {named(sys, seen)}')
-        print('\n(--long looks for the shadows; about 20 minutes on 4 cores)')
+        print('\n(--long looks for the shadows; over an hour on 4 cores)')
         return
     print(f'  {"budget":>7} {"method":<7} {"setting":>8} {"spent":>7} {"max|dE|":>8}  shadowed  '
           f'{"distance":>8} {"at t":>5} {"clock":>8}  {"run ejects":<19}shadow ejects')
