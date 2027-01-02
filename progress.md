@@ -93,7 +93,8 @@ draft pull requests are waiting for review.
   decisions" (2027-01-01). This replaces the merge approval first set for
   this run.
 - Claude has full authority over branches, including deleting them, as long
-  as the work is documented (2027-01-02).
+  as the work is documented (2027-01-02). GitHub access still refuses
+  deletions, see [NEEDS-HUMAN.md](NEEDS-HUMAN.md).
 - The definition of done above is right (2027-01-02).
 - Sonny was meant to be automated with Nous Research's Hermes Agent. Using
   Claude for it is also acceptable (2027-01-02).

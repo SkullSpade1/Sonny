@@ -4,7 +4,7 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
-## 2027-01-02 (closing the run and clearing merged branches)
+## 2027-01-02 (closing the run)
 
 **The run is finished.** The owner confirmed the definition of done. All nine
 tasks are merged, CI is green on `main`, and all 81 suites passed there.
@@ -15,8 +15,10 @@ Agent was the intended way to automate the work, and that Claude is also
 acceptable. The README now gives that intent, and what the history shows about
 who did the work.
 
-**Merged branches.** The owner gave full authority over branches. These 17
-were selected for deletion. Each one's pull requests are all merged, and its
+**Merged branches: not deleted.** The owner gave full authority over branches,
+but the session's GitHub access refused the deletion with HTTP 403, as it did
+on 2026-12-21. All 17 remain, and removing them is in NEEDS-HUMAN.md. They are
+safe to delete. Each one's pull requests are all merged, and its
 last commit is either the one that was merged or, for #64 to #75, already on
 `main`:
 
@@ -40,7 +42,7 @@ last commit is either the one that was merged or, for #64 to #75, already on
 | #84 | `claude/project-thread-na9dd3` | `5d5e06903c7481831042a9aab10acc74db336b2e5e5d6bb261ce3175dd01bc4c` |
 | #85 | `claude/project-thread-czmcno` | `27a653b1f2919637a335cb3090727a8fa3d48f9be282397039d40e7187792fc5` |
 
-To restore one, run `git push origin <last commit>:refs/heads/<branch>`. If
+To restore one after deleting it, run `git push origin <last commit>:refs/heads/<branch>`. If
 the commit is missing locally, `git fetch origin refs/pull/<number>/head` gets
 it from the pull request. For #64 to #75 it is on `main`.
 

@@ -24,7 +24,11 @@ Nothing. All nine tasks are done.
 
 ## Waiting on Me
 
-Nothing. The open questions were answered on 2027-01-02.
+Nothing blocks a task. The open questions were answered on 2027-01-02.
+
+- **Delete 17 merged branches** (optional). The owner approved it, but
+  Claude's sessions are refused permission. See
+  [NEEDS-HUMAN.md](NEEDS-HUMAN.md).
 
 ## Done
 
