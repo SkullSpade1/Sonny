@@ -62,3 +62,5 @@ gate; such runs open PRs and list them in `NEEDS-HUMAN.md`.
   authority after CI passed (see JOURNAL.md, "growing the grammar").
 - 2027-01-01: PR #82 (backlog task 6, experiment 078) merged under the same
   authority after CI passed (see JOURNAL.md, "ICE-style learning").
+- 2027-01-02: PR #83 (backlog task 7, experiment 079) merged under the same
+  authority after CI passed (see JOURNAL.md, "trusting FFT products").

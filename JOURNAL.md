@@ -4,6 +4,36 @@ Dated log of work in this repository. Newest entries at the top.
 
 ---
 
+## 2027-01-02 (trusting FFT products)
+
+**Experiment 079, backlog task 7:** two replacements for 068's trust rule, on
+the same four methods and lengths.
+
+- **The residue check recovers everything.** Comparing at one random point
+  modulo 2^521 - 1 accepts exactly as far as the arithmetic is right, 1 to 6
+  bits past 068's rule. A wrong product passes with probability below 2^-508.
+  None did, out of 93 in the sweep and 880 corrupted on purpose.
+- **The proven a-priori bound is stricter than 068's rule**, by 3 to 10 bits.
+  NEXT.md expected it to recover bits. It is safe but pessimistic.
+- **An NTT check modulo one prime is not enough.** It accepts every error
+  divisible by that prime.
+
+A mistake found in 064 and 068: their trust rule accepts wrong products, and
+068's README said that it guarantees correctness. The rule had only been tried
+on random products of length 16 and up. It came out when the proven bound
+turned out stricter than the rule, which raised the question of what covered
+the gap. A search over short products just under the 2^52 limit answered it:
+133 of 80000 were wrong and accepted. Both READMEs have a correction, a test
+holds the example, and CLAUDE.md has a rule to attack a check at its limits.
+
+The first version of the demo ran past two minutes. Timing the parts showed
+068's exact oracle, not the FFTs, taking most of it. A linear-time version,
+checked against the old one, brought the demo to 50 s.
+
+Merged as PR #83 under the owner's merge authority once CI passed.
+
+---
+
 ## 2027-01-01 (ICE-style learning)
 
 **Experiment 078, backlog task 6:** 077's guess-and-prune search against a

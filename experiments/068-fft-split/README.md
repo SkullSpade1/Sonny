@@ -93,6 +93,17 @@ correctness. No Karatsuba-style 3-product split for `split2`, no real-to-
 complex half-length transforms, and no error-free (double-double)
 arithmetic.
 
+## Later corrections (2027-01-02, from 079)
+
+Finding 3 says the trust rule "was never fooled", and the limits say that it
+"is what guarantees correctness". It does not guarantee it. 079 found short
+products just under the 2^52 magnitude limit where `plain`, `split2` and
+`split3` return a wrong coefficient and the rule accepts it, for example
+`[35219893, 31661999, 35375057] * [36178434, 31899578, 35550099]`. The sweep
+here used only random products of length 64 and up, and its numbers stand. The
+code is unchanged, because 079 measures against it. Use one of 079's rules
+instead.
+
 ## Run it
 
 ```sh

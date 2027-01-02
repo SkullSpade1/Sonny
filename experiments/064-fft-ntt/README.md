@@ -103,6 +103,15 @@ the speed. Only radix-2 lengths, no real-input packing or split-limb tricks
 (the usual fixes that buy the FFT back a few bits), and the trust rule's
 threshold is measured, not derived from a rigorous error bound.
 
+## Later corrections (2027-01-02, from 079)
+
+Finding 3 says of `fft_trustworthy` that none of the trusted results was wrong,
+"an empirical result over this battery, not a proof". It is in fact not safe:
+079 found short products just under the 2^52 magnitude limit that are wrong and
+still pass, and so does `fft_mul_checked`. The battery's shortest length was 16
+and it never aimed at that limit. Its numbers stand. Use one of 079's rules
+instead.
+
 ## Run it
 
 ```sh

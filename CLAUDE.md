@@ -68,6 +68,10 @@ The repository is public, so keep private information out of rules too.
 - **Right inputs:** build an oracle or candidate set from the exact object
   being checked, not from a neighbouring one (for example, the
   precondition being proved, not the benchmark's default). (067)
+- **Attack checks at their limits:** a check that passed a random battery is
+  not a guarantee. Before calling it one, prove it, or search for failures at
+  the edge of what it allows (shortest inputs, largest permitted values).
+  (064, 068, found by 079)
 
 ### Reporting
 
